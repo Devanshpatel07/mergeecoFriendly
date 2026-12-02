@@ -2,16 +2,19 @@
   "nav": {
     "home": "Home",
     "products": "Products",
+    "candles": "Candles",
+    "soaps": "Soaps",
+    "glass": "Glass Products",
     "about": "About Us",
-    "factory": "Our Factory",
+    "factory": "Manufacturing Unit",
     "contact": "Contact Us",
     "orderNow": "Order Now",
     "langToggle": "हिन्दी"
   },
   "hero": {
-    "badge": "Women-Led Manufacturing • Bhopal, India",
+    "badge": "Women-Led Manufacturing Unit • Bhopal, India",
     "headline": "Sustainable Choices, Greener Future",
-    "subtext": "Manufactured with pride in Bhopal by local women. Food-grade disposable paper cups, natural cold-process soaps, and hand-poured soy wax candles for homes, cafés, and wholesale businesses.",
+    "subtext": "Manufactured with pride in Bhopal by local women. Zero Plastic food-grade disposable paper cups alongside Rosette handmade natural cold-process soaps and Rosette hand-poured soy wax candles for homes, cafés, and wholesale businesses.",
     "shopBtn": "Explore Products",
     "instaBtn": "Order on Instagram",
     "whatsappBtn": "WhatsApp Inquiry",
@@ -23,7 +26,7 @@
     }
   },
   "badges": {
-    "plasticFree": "Plastic-Free",
+    "plasticFree": "Zero Plastic",
     "recyclable": "100% Recyclable",
     "handmadeBhopal": "Handmade in Bhopal",
     "womenLed": "Women-Led Enterprise",
@@ -32,27 +35,32 @@
   },
   "categories": {
     "title": "Our Product Categories",
-    "subtitle": "Mindfully crafted everyday essentials for sustainable hospitality and conscious living.",
+    "subtitle": "Mindfully crafted everyday essentials for Zero Plastic hospitality and Rosette conscious living.",
     "cups": {
       "title": "Disposable Paper Cups",
-      "desc": "Food-grade cups for tea, coffee, and water, engineered for zero leakage and thermal comfort.",
+      "desc": "Zero Plastic food-grade cups for tea, coffee, and water, engineered for zero leakage and thermal comfort.",
       "cta": "View Paper Cups"
     },
     "soaps": {
-      "title": "Handmade Natural Soaps",
-      "desc": "Cold-process bars cured for 4 weeks with neem, coffee, raw honey, and skin-loving botanicals.",
-      "cta": "View Natural Soaps"
+      "title": "Rosette Handmade Natural Soaps",
+      "desc": "By Rosette — cold-process bars cured for 4 weeks with neem, coffee, raw honey, and skin-loving botanicals.",
+      "cta": "View Rosette Soaps"
     },
     "candles": {
-      "title": "Handmade Soy Candles",
-      "desc": "100% soy wax candles hand-poured with aromatherapy essential oils and clean cotton wicks.",
-      "cta": "View Soy Candles"
+      "title": "Rosette Handmade Soy Candles",
+      "desc": "By Rosette — 100% soy wax candles hand-poured with aromatherapy essential oils and clean cotton wicks.",
+      "cta": "View Rosette Candles"
+    },
+    "decor": {
+      "title": "Rosette Jasmonite Home Decor",
+      "desc": "By Rosette — handcrafted trinket trays, carved platters, storage boxes, and festive accents.",
+      "cta": "View Home Decor"
     }
   },
   "featured": {
     "badge": "Primary Manufactured Product",
     "title": "The 250 ml Paper Cup",
-    "subtitle": "The dependable, leak-proof paper cup chosen by caterers, offices, and tea stalls across central India.",
+    "subtitle": "The dependable, Zero Plastic leak-proof paper cup chosen by caterers, offices, and tea stalls across central India.",
     "trueSizeLabel": "True Size Comparison",
     "trueSizeDesc": "Calibrated to standard tea & coffee servings. 92mm height with comfortable palm grip.",
     "specTitle": "Product Specifications",
@@ -64,53 +72,53 @@
   "women": {
     "badge": "Empowering Local Livelihoods",
     "title": "Made by the Women of Bhopal",
-    "subtitle": "Every paper cup formed and every bar of soap cured creates dignifying employment and skill development for women in our community.",
+    "subtitle": "Every Zero Plastic paper cup formed and every Rosette soap bar cured creates dignifying employment and skill development for women in our community.",
     "founderTitle": "Founder's Vision",
     "readMore": "Read Our Story"
   },
   "factory": {
-    "badge": "Manufacturing & Standards",
-    "title": "Our Factory & Machinery",
+    "badge": "Manufacturing Unit & Standards",
+    "title": "Our Manufacturing Unit & Machinery",
     "subtitle": "Combining high-speed automated forming precision with rigorous hygiene and quality inspection.",
     "processTitle": "4-Stage Manufacturing Process",
     "steps": {
-      "1": { "name": "Raw Materials", "desc": "Virgin food-grade certified paper reels and pure botanical oils." },
-      "2": { "name": "Manufacturing", "desc": "High-speed automated cup forming and small-batch soap curing." },
+      "1": { "name": "Raw Materials", "desc": "Virgin food-grade certified paper reels and pure Rosette botanical oils." },
+      "2": { "name": "Manufacturing", "desc": "High-speed automated cup forming and small-batch Rosette soap & candle crafting." },
       "3": { "name": "Quality Checks", "desc": "Boiling temperature leak tests and rim stress assessments." },
-      "4": { "name": "Hygienic Packaging", "desc": "Moisture-sealed carton packaging for local and national transit." }
+      "4": { "name": "Hygienic Packaging", "desc": "Moisture-sealed Zero Plastic carton packaging for local and national transit." }
     },
-    "videoTitle": "Watch Our Factory in Action",
-    "videoDesc": "See how our women-led team manufactures eco-friendly paper cups in Bhopal."
+    "videoTitle": "Watch Our Manufacturing Unit in Action",
+    "videoDesc": "See how our women-led team operates our Bhopal manufacturing unit to produce eco-friendly paper cups and Rosette products."
   },
   "why": {
     "badge": "Why Partner With Us",
     "title": "Why Choose Merge Eco-Friendly?",
-    "subtitle": "Reliable supply, genuine sustainability, and uncompromising quality for your business.",
+    "subtitle": "Reliable supply, genuine Zero Plastic sustainability, and uncompromising quality for your business.",
     "cards": {
-      "1": { "title": "Eco-Friendly Products", "desc": "Say goodbye to single-use plastic with biodegradable paper and organic ingredients." },
+      "1": { "title": "Zero Plastic Products", "desc": "Embrace a Zero Plastic lifestyle with biodegradable paper and organic Rosette ingredients." },
       "2": { "title": "Consistent Quality", "desc": "Ultrasonic sealing ensures every 250ml cup delivers zero sogginess and zero leakage." },
-      "3": { "title": "Diverse Product Range", "desc": "From daily beverage disposables to artisan personal care and gifting items." },
+      "3": { "title": "Diverse Product Range", "desc": "From daily beverage disposables to Rosette artisanal personal care and gifting candles." },
       "4": { "title": "Wholesale & Bulk Supply", "desc": "Flexible order slabs, reliable delivery schedules, and custom branding options." },
       "5": { "title": "Customer-First Support", "desc": "Direct WhatsApp assistance, transparent billing, and dedicated order tracking." }
     }
   },
   "wholesale": {
     "badge": "B2B & Bulk Inquiries",
-    "title": "Power Your Business With Sustainable Disposables",
-    "subtitle": "Supplying cafes, restaurants, hotels, wedding caterers, and corporate offices with custom-printed or plain paper cups at wholesale factory rates.",
+    "title": "Power Your Business With Zero Plastic Disposables",
+    "subtitle": "Supplying cafés, restaurants, hotels, wedding caterers, and corporate offices with custom-printed or plain paper cups at direct manufacturing unit rates.",
     "cta": "Request Wholesale Quote",
     "callCta": "Call +91 93037 44922"
   },
   "reviews": {
     "badge": "Customer Testimonials",
     "title": "Trusted by Businesses & Homes",
-    "subtitle": "Hear what tea vendors, café owners, and mindful consumers say about Merge Eco-Friendly."
+    "subtitle": "Hear what tea vendors, café owners, and Rosette customers say about Merge Eco-Friendly."
   },
   "instagram": {
     "badge": "Connect on Social Media",
     "title": "Follow Our Daily Journey",
     "handle": "@mergeecofriendlypvtltd",
-    "subtitle": "Behind-the-scenes at our factory, artisan creations, and customer stories.",
+    "subtitle": "Behind-the-scenes at our manufacturing unit, Rosette artisan creations, and customer stories.",
     "followBtn": "View Profile on Instagram"
   },
   "howToOrder": {
@@ -118,7 +126,7 @@
     "title": "How to Order in 4 Easy Steps",
     "subtitle": "We make ordering seamless through WhatsApp and direct messaging.",
     "steps": {
-      "1": { "title": "1. Choose Products", "desc": "Select your paper cups, soaps, or candles from our catalog." },
+      "1": { "title": "1. Choose Products", "desc": "Select paper cups or Rosette soaps and candles from our catalog." },
       "2": { "title": "2. Message Us", "desc": "Tap 'Order on WhatsApp' or Instagram with prefilled quantities." },
       "3": { "title": "3. Confirm & Pay", "desc": "Receive instant quote, confirm order, and pay securely via UPI." },
       "4": { "title": "4. Fast Delivery", "desc": "Quick local dispatch in Bhopal or express shipping pan-India." }
@@ -142,7 +150,7 @@
   },
   "contact": {
     "title": "Get in Touch",
-    "addressTitle": "Factory & Office Address",
+    "addressTitle": "Manufacturing Unit & Office Address",
     "address": "Shop No. 362 B, E8, Trilanga, Shahpura, Bhopal, Madhya Pradesh, India",
     "phoneTitle": "Phone & WhatsApp",
     "emailTitle": "Email Address",
@@ -151,12 +159,55 @@
   },
   "footer": {
     "tagline": "Sustainable Choices, Greener Future",
-    "description": "Merge Eco-Friendly Pvt. Ltd. is a women-led manufacturing enterprise based in Bhopal, MP, delivering certified food-grade paper cups, handmade natural soaps, and soy wax candles.",
+    "description": "Merge Eco-Friendly Pvt. Ltd. is a women-led manufacturing unit in Bhopal, MP, delivering certified Zero Plastic paper cups alongside Rosette handmade natural soaps and Rosette candles.",
     "quickLinks": "Quick Links",
     "products": "Products",
     "legal": "Legal & Compliance",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
     "rights": "All Rights Reserved."
+  },
+  "catalog": {
+    "priceComingSoon": "Price coming soon",
+    "comingSoon": "Coming soon",
+    "comingSoonUpper": "COMING SOON",
+    "handmadeBy": "Handmade by",
+    "candlesBadge": "Rosette Collection",
+    "candlesTitle": "Rosette Handcrafted Candles",
+    "candlesSubtitle": "Sculpted floral trays, rose pillars, and festive candles crafted by women artisans in Bhopal.",
+    "soapsBadge": "Rosette Bath Care",
+    "soapsTitle": "Rosette Natural Soaps",
+    "soapsSubtitle": "Handcrafted small-batch bathing bars prepared by artisans in Bhopal.",
+    "soapsEmptyTitle": "Rosette Soaps - Coming Soon",
+    "soapsEmptyDesc": "Our Rosette handmade soap photographs and product listings are arriving soon. Please check back shortly or contact us on WhatsApp for enquiries.",
+    "glassBadge": "Upcoming Line",
+    "glassTitle": "Glass Products",
+    "glassBannerTitle": "Glass Products - Coming Soon",
+    "glassBannerSubtitle": "Handmade glass candle holders and decor are on the way.",
+    "glassEmptyDesc": "We are preparing our handcrafted glass collection. Tap below to get notified or send an enquiry on WhatsApp.",
+    "glassTeaserTitle": "Glass - Coming Soon",
+    "glassTeaserDesc": "Handmade glass candle holders and decor are on the way.",
+    "notifyWhatsapp": "Notify me / Enquire on WhatsApp",
+    "brandSectionBadge": "Complete Rosette & Eco Line",
+    "brandSectionTitle": "Rosette & Merge Eco Collections by Category",
+    "brandSectionSubtitle": "Browse all products grouped cleanly by category — Candles, Soaps, Glass, and Home Decor.",
+    "groupCandles": "Candles",
+    "groupSoaps": "Soaps",
+    "groupGlass": "Glass",
+    "groupDecor": "Home Decor",
+    "decorEmptyDesc": "Handcrafted Jasmonite home decor trays and pieces are coming soon.",
+    "galleryView": "Studio Gallery",
+    "cutoutView": "Transparent Studio View",
+    "selectVariant": "Select Color / Variant",
+    "backToCollection": "Back to Collection",
+    "viewDetails": "View Details",
+    "exploreCandles": "Explore All Candles",
+    "exploreDecor": "Explore Home Decor",
+    "allProductsTab": "All Products",
+    "cupsTab": "Paper Cups",
+    "specTitle": "Specifications",
+    "specDimensions": "Item Dimensions",
+    "specWeight": "Weight",
+    "specColors": "Available Colours"
   }
 }

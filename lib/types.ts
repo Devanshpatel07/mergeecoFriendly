@@ -3,6 +3,7 @@ export type ProductCategory = 'cups' | 'soaps' | 'candles';
 export interface Product {
   slug: string;
   category: ProductCategory;
+  brand?: string;
   name: {
     en: string;
     hi: string;

@@ -24,12 +24,12 @@ export async function generateMetadata({
   const isHindi = locale === 'hi';
 
   const title = isHindi
-    ? 'मर्ज इको-फ्रेंडली प्रा. लि. — 250 मिली पेपर कप, प्राकृतिक साबुन एवं मोमबत्तियां'
-    : 'Merge Eco-Friendly Pvt. Ltd. — Paper Cups, Natural Soaps & Candles | Bhopal';
+    ? 'मर्ज इको-फ्रेंडली प्रा. लि. — 250 मिली पेपर कप, रोसेट प्राकृतिक साबुन एवं मोमबत्तियां'
+    : 'Merge Eco-Friendly Pvt. Ltd. — Paper Cups, Rosette Natural Soaps & Candles | Bhopal';
 
   const description = isHindi
-    ? 'भोपाल की महिलाओं द्वारा संचालित पर्यावरण-अनुकूल निर्माण इकाई। 250 मिली फूड-ग्रेड पेपर कप, प्राकृतिक हस्तनिर्मित साबुन और सोया वैक्स मोमबत्तियां।'
-    : 'Women-led eco-friendly manufacturer in Bhopal, India. Certified 250 ml food-grade paper cups, cold-process natural soaps, and soy wax candles for homes and wholesale.';
+    ? 'भोपाल की महिलाओं द्वारा संचालित पर्यावरण-अनुकूल विनिर्माण इकाई। शून्य प्लास्टिक 250 मिली फूड-ग्रेड पेपर कप, रोसेट हस्तनिर्मित साबुन और रोसेट सोया वैक्स मोमबत्तियां।'
+    : 'Women-led eco-friendly manufacturing unit in Bhopal, India. Certified Zero Plastic 250 ml food-grade paper cups, Rosette cold-process natural soaps, and Rosette soy wax candles.';
 
   return {
     title: {
@@ -41,11 +41,11 @@ export async function generateMetadata({
       'paper cups manufacturer bhopal',
       '250 ml paper cup',
       'food grade paper cups india',
-      'handmade natural soaps bhopal',
-      'soy wax candles madhya pradesh',
-      'women led business bhopal',
+      'rosette handmade soaps bhopal',
+      'rosette soy wax candles madhya pradesh',
+      'women led manufacturing unit bhopal',
       'merge eco friendly pvt ltd',
-      'plastic free disposables',
+      'zero plastic disposables',
       'eco friendly tableware bhopal',
     ],
     authors: [{ name: 'Merge Eco-Friendly Pvt. Ltd.' }],

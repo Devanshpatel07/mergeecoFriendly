@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
+  webpack: (config, { dev }) => {
+    if (dev) {
+      // Avoid stale .next/cache/webpack pack files on Windows paths with "#",
+      // which can trigger "Cannot find module" / "missing required error components".
+      config.cache = { type: 'memory' };
+    }
+    return config;
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

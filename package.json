@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "check-path": "node scripts/check-path.js",
-    "predev": "node scripts/check-path.js",
-    "prebuild": "node scripts/check-path.js",
+    "predev": "node scripts/clean-next-mode.js dev",
     "dev": "next dev",
+    "prebuild": "node scripts/clean-next-mode.js build",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

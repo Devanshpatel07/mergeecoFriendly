@@ -1,11 +1,11 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { Sparkles, Leaf, Recycle, MapPin, Heart, Clock } from 'lucide-react';
+import { Leaf, Recycle, MapPin, Heart, Clock, CheckCircle2 } from 'lucide-react';
 
 interface BadgeProps {
   label: string;
   variant?: 'forest' | 'leaf' | 'earth' | 'cream' | 'gold' | 'muted';
-  icon?: 'leaf' | 'recycle' | 'bhopal' | 'women' | 'sparkles' | 'clock';
+  icon?: 'leaf' | 'recycle' | 'bhopal' | 'women' | 'clock';
   className?: string;
 }
 
@@ -32,9 +32,8 @@ export function Badge({ label, variant = 'forest', icon, className }: BadgeProps
         return <Heart className={iconClass} />;
       case 'clock':
         return <Clock className={iconClass} />;
-      case 'sparkles':
       default:
-        return <Sparkles className={iconClass} />;
+        return <CheckCircle2 className={iconClass} />;
     }
   };
 

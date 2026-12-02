@@ -11,28 +11,28 @@ interface FactoryGalleryProps {
 export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
   const machines = [
     {
-      title: 'Automatic Paper Cup Machine (NESSCO)',
+      title: 'Automatic Paper Cup Forming Unit',
       desc: 'Precision bottom-curling and ultrasonic side-sealing for 250ml cups.',
-      image: '/images/factory/factory-forming-machine.webp',
-      badge: 'NESSCO Forming Unit',
+      image: '/images/website-ready-images/04_Manufacturing_Unit/roshat-paper-cup-forming-unit.webp',
+      badge: 'Main Forming Unit',
     },
     {
       title: 'Manufacturing Shopfloor Overview',
       desc: 'Multiple active lines for continuous high-capacity food-grade cup production.',
-      image: '/images/factory/factory-shopfloor-overview.webp',
+      image: '/images/website-ready-images/04_Manufacturing_Unit/roshat-manufacturing-shopfloor.webp',
       badge: 'Bhopal Shopfloor',
     },
     {
       title: 'Cup Fan Die-Cutting & Print Station',
       desc: 'Precision die-cut virgin food-grade paperboard blanks with botanical designs.',
-      image: '/images/factory/factory-die-cutting.webp',
+      image: '/images/website-ready-images/04_Manufacturing_Unit/roshat-cup-die-cutting-station.webp',
       badge: 'Precision Die-Cut',
     },
     {
-      title: 'Women Artisan Studio (Soaps & Candles)',
-      desc: 'Hand-pouring soy wax candles and curing cold-process botanical soaps.',
-      image: '/images/team/artisan-candle-making.webp',
-      badge: 'Artisan Collective',
+      title: 'Women Artisan Studio (Rosette Soaps & Candles)',
+      desc: 'Hand-pouring Rosette candles and preparing small-batch artisanal products.',
+      image: '/images/website-ready-images/04_Manufacturing_Unit/roshat-artisan-candle-studio.webp',
+      badge: 'Rosette Collective',
     },
   ];
 
@@ -109,24 +109,24 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
         <div className="rounded-3xl bg-forest-deep text-cream p-6 sm:p-10 lg:p-12 shadow-2xl border-4 border-forest">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream/10 text-leaf text-xs font-bold uppercase tracking-wider">
-                <PlayCircle className="w-4 h-4 text-earth" />
-                <span>Bhopal Plant Video</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream/10 text-leaf-light text-xs font-bold uppercase tracking-wider">
+                <PlayCircle className="w-4 h-4 text-earth-light" />
+                <span>Bhopal Manufacturing Unit</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-cream">
                 {dict.factory.videoTitle}
               </h3>
-              <p className="text-sm text-cream/80 leading-relaxed">
-                {dict.factory.videoDesc} Take a tour of our high-speed paper cup machines, hygienic packing bays, and artisan studios.
+              <p className="text-sm text-cream/85 leading-relaxed">
+                {dict.factory.videoDesc} Take a tour of our high-speed paper cup machines, hygienic packing bays, and Rosette artisan studios.
               </p>
-              <div className="pt-2 flex flex-col gap-2 text-xs text-cream/70">
+              <div className="pt-2 flex flex-col gap-2 text-xs text-cream/80">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-leaf shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-earth-light shrink-0" />
                   <span>Shop No. 362 B, E8, Trilanga, Shahpura, Bhopal</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-leaf shrink-0" />
-                  <span>ISO 9001:2015 & Food-Grade Hygiene Compliance</span>
+                  <ShieldCheck className="w-4 h-4 text-earth-light shrink-0" />
+                  <span>ISO 9001:2015 &amp; Food-Grade Hygiene Compliance</span>
                 </div>
               </div>
             </div>
@@ -138,7 +138,7 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                 <iframe
                   className="absolute inset-0 w-full h-full"
                   src="https://www.youtube-nocookie.com/embed/videoseries?list=UUz6rN38nB96E_v62XmU9vXg"
-                  title="Merge Eco-Friendly Factory Video Tour"
+                  title="Merge Eco-Friendly Manufacturing Unit Video Tour"
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen

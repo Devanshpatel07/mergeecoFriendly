@@ -33,10 +33,10 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
             <h3 className="font-serif font-bold text-2xl text-forest-dark mb-3">
               2. Products & Specifications
             </h3>
-            <ul className="list-disc pl-5 space-y-2 text-sm">
-              <li><strong>Paper Cups (250 ml):</strong> Manufactured from certified food-grade virgin paperboard suitable for hot and cold beverages (up to 95°C). All dimensions (92mm height, 75mm top diameter, 53mm bottom diameter) are subject to standard manufacturing tolerances (±2%).</li>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-ink">
+              <li><strong>Paper Cups (250 ml):</strong> Manufactured from certified Zero Plastic food-grade virgin paperboard suitable for hot and cold beverages (up to 95°C). All dimensions (92mm height, 75mm top diameter, 53mm bottom diameter) are subject to standard manufacturing tolerances (±2%).</li>
               <li><strong>Custom Branding:</strong> Custom logo printing on paper cups requires high-resolution vector artwork (AI/EPS/PDF) and minimum run confirmation (10,000 units). Production begins upon written artwork approval.</li>
-              <li><strong>Handmade Soaps & Candles:</strong> Being handcrafted in small batches in Bhopal, minor natural variations in soap bar texture, natural scent intensity, and hand-cut weights (approx. 100g ±5%) are hallmarks of authentic artisanal production.</li>
+              <li><strong>Rosette Handmade Soaps &amp; Candles:</strong> Being handcrafted in small batches in Bhopal under our Rosette brand, minor natural variations in soap bar texture, natural scent intensity, and hand-cut weights (approx. 100g ±5%) are hallmarks of authentic artisanal production.</li>
             </ul>
           </section>
 

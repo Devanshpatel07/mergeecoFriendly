@@ -59,7 +59,7 @@ export function getProductJsonLd(product: Product, locale: 'en' | 'hi' = 'en') {
     category: product.category,
     brand: {
       '@type': 'Brand',
-      name: 'Merge Eco-Friendly',
+      name: product.brand || (product.category === 'cups' ? 'Merge Eco-Friendly' : 'Rosette'),
     },
     offers: {
       '@type': 'Offer',

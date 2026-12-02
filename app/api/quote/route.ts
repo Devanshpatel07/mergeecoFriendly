@@ -94,16 +94,16 @@ Message / Notes: ${data.message || 'N/A'}
 Timestamp: ${new Date().toISOString()}
         `,
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #2F5D3A; border-radius: 12px; background: #FAF6EE;">
-            <h2 style="color: #2F5D3A; border-bottom: 2px solid #C9703F; padding-bottom: 8px;">New Quote Request — Merge Eco-Friendly</h2>
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #7E47C2; border-radius: 12px; background: #FAF6EE;">
+            <h2 style="color: #5A279B; border-bottom: 2px solid #2E7D32; padding-bottom: 8px;">New Quote Request — Merge Eco-Friendly</h2>
             <p><strong>Name:</strong> ${safe.name}</p>
             <p><strong>Business:</strong> ${safe.businessName}</p>
             <p><strong>Phone:</strong> <a href="tel:${safe.phone}">${safe.phone}</a></p>
             <p><strong>Email:</strong> ${safe.email}</p>
-            <p><strong>Category:</strong> <span style="background: #2F5D3A; color: #FAF6EE; padding: 2px 8px; border-radius: 4px;">${safe.category}</span></p>
+            <p><strong>Category:</strong> <span style="background: #7E47C2; color: #FAF6EE; padding: 2px 8px; border-radius: 4px;">${safe.category}</span></p>
             <p><strong>Quantity Range:</strong> ${safe.quantityRange}</p>
             <p><strong>Message:</strong></p>
-            <blockquote style="background: #fff; padding: 12px; border-left: 4px solid #7BAE5A;">${safe.message}</blockquote>
+            <blockquote style="background: #fff; padding: 12px; border-left: 4px solid #9370DB;">${safe.message}</blockquote>
             <hr style="border: none; border-top: 1px solid #ccc; margin: 20px 0;" />
             <p style="font-size: 11px; color: #666;">This inquiry was submitted from mergeecofriendlypvtltd.com</p>
           </div>

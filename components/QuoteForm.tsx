@@ -204,9 +204,9 @@ export function QuoteForm({ locale, dict }: QuoteFormProps) {
                 {...register('category')}
                 className="w-full px-4 py-3 rounded-xl border border-forest/20 bg-cream text-ink text-sm focus:outline-none focus:ring-2 focus:ring-forest"
               >
-                <option value="Paper Cups">250 ml Paper Cups & Disposables</option>
-                <option value="Handmade Soaps">Handmade Natural Soaps</option>
-                <option value="Handmade Candles">Handmade Soy Wax Candles</option>
+                <option value="Paper Cups">250 ml Zero Plastic Paper Cups & Disposables</option>
+                <option value="Handmade Soaps">Rosette Handmade Natural Soaps</option>
+                <option value="Handmade Candles">Rosette Handmade Soy Wax Candles</option>
                 <option value="Wholesale Combo">Wholesale / Corporate Gifting Combo</option>
               </select>
             </div>

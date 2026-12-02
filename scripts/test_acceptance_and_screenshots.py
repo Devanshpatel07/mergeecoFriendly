@@ -21,15 +21,15 @@ time.sleep(3)
 
 print('\n--- 1. Testing Pages & Subpaths ---')
 routes_to_test = [
-    ('/en', ['Merge Eco-Friendly', '250 ml Paper Cup', 'Order on WhatsApp', 'Order on Instagram', 'Made by the Women of Bhopal', 'Shop No. 362 B, E8, Trilanga']),
-    ('/hi', ['मर्ज इको-फ्रेंडली', '250 मिली पेपर कप', 'भोपाल की महिलाओं द्वारा निर्मित']),
-    ('/en/products', ['Product Catalog', 'Paper Cups', 'Handmade Soaps', 'Handmade Candles']),
+    ('/en', ['Merge Eco-Friendly', '250 ml Paper Cup', 'Rosette', 'Manufacturing Unit', 'Zero Plastic', 'Order on WhatsApp', 'Order on Instagram', 'Made by the Women of Bhopal', 'Shop No. 362 B, E8, Trilanga']),
+    ('/hi', ['मर्ज इको-फ्रेंडली', '250 मिली पेपर कप', 'रोसेट', 'हमारी विनिर्माण इकाई', 'भोपाल की महिलाओं द्वारा निर्मित']),
+    ('/en/products', ['Product Catalog', 'Paper Cups', 'Rosette Soaps', 'Rosette Candles']),
     ('/hi/products', ['उत्पाद', '250 मिली फूड-ग्रेड पेपर कप']),
     ('/en/products/250ml-paper-cup', ['250 ml Food-Grade Paper Cup', 'True Size Visual Guide', '92 mm Height', 'Technical Specifications', 'Master Carton of 1,000']),
-    ('/en/products/coffee-scrub-handmade-soap', ['Artisanal Coffee Scrub Natural Soap', 'Pure Cold-Pressed Coconut Oil', '₹149']),
-    ('/en/products/festive-modak-candles-set', ['Fluted Festive Modak Candles', '₹299']),
-    ('/en/about', ['About Us', 'Women-Led', 'Bhopal', 'Trilanga']),
-    ('/en/factory', ['Our Factory', 'Automatic Paper Cup Machine', '4-Stage Manufacturing Process']),
+    ('/en/products/coffee-scrub-handmade-soap', ['Rosette Artisanal Coffee Scrub Natural Soap', 'Pure Cold-Pressed Coconut Oil', '₹149']),
+    ('/en/products/festive-modak-candles-set', ['Rosette Fluted Festive Modak Candles', '₹299']),
+    ('/en/about', ['About Us', 'Women-Led', 'Rosette', 'Zero Plastic', 'Bhopal', 'Trilanga']),
+    ('/en/factory', ['Manufacturing Unit', 'Automatic Paper Cup Machine', '4-Stage Manufacturing Process']),
     ('/en/contact', ['Contact Us', '+91 93037 44922', 'mergeecofriendlypvt@gmail.com', 'Request a Quote']),
     ('/en/privacy', ['Privacy Policy', 'Digital Personal Data Protection Act, 2023']),
     ('/en/terms', ['Terms &amp; Conditions', 'Bhopal, Madhya Pradesh']),
@@ -76,7 +76,7 @@ viewports = [
 pages_to_screenshot = [
     (f'{BASE_URL}/en', 'home'),
     (f'{BASE_URL}/en/products', 'products'),
-    (f'{BASE_URL}/en/products/250ml-paper-cup', 'product-detail'),
+    (f'{BASE_URL}/en/about', 'about'),
     (f'{BASE_URL}/en/contact', 'contact')
 ]
 

@@ -11,12 +11,12 @@ interface InstagramGridProps {
 
 export function InstagramGrid({ locale, dict }: InstagramGridProps) {
   const posts = [
-    { image: '/images/instagram/insta-1.webp', caption: 'Freshly formed 250ml cups stacked for dispatch' },
-    { image: '/images/instagram/insta-2.webp', caption: 'Hand-cutting herbal neem soap cured for 4 weeks' },
-    { image: '/images/instagram/insta-3.webp', caption: 'Aromatherapy soy wax candle glow in ceramic jar' },
-    { image: '/images/instagram/insta-4.webp', caption: 'Bhopal cafe partner serving tea in Merge cups' },
-    { image: '/images/instagram/insta-5.webp', caption: 'Responsibly sourced herbal ingredients from MP forests' },
-    { image: '/images/instagram/insta-6.webp', caption: 'Wholesale order packed by our Bhopal women team' },
+    { image: '/images/instagram/insta-1.webp', caption: 'Rosette festive modak candles on eco-friendly kraft box' },
+    { image: '/images/instagram/insta-2.webp', caption: 'Rosette pastel bubble cube soy wax candles' },
+    { image: '/images/instagram/insta-3.webp', caption: 'Rosette garden daisy botanical wax melts crafted in Bhopal' },
+    { image: '/images/instagram/insta-4.webp', caption: 'Rosette hand-carved ombre peony soy candles' },
+    { image: '/images/instagram/insta-5.webp', caption: 'Rosette floating lotus ceramic boat candle' },
+    { image: '/images/instagram/insta-6.webp', caption: 'Rosette artisanal sunflower & rose candle trays' },
   ];
 
   return (

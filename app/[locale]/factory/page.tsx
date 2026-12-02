@@ -4,11 +4,11 @@ import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
 import { FactoryGallery } from '@/components/FactoryGallery';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
-import { ShieldCheck, CheckCircle2, Cog, Flame, Sparkles, MapPin } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Cog } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Our Factory & Machines — Bhopal Manufacturing Facility',
-  description: 'Inside Merge Eco-Friendly Pvt. Ltd. manufacturing unit in Bhopal. Inspect our automated paper cup forming units, soap curing racks, and strict quality assurance bench.',
+  title: 'Our Manufacturing Unit & Machines — Bhopal Production Facility',
+  description: 'Inside Merge Eco-Friendly Pvt. Ltd. manufacturing unit in Bhopal. Inspect our automated Zero Plastic paper cup forming units, Rosette soap curing racks, and strict quality assurance bench.',
 };
 
 export default function FactoryPage({ params }: { params: { locale: string } }) {
@@ -19,9 +19,9 @@ export default function FactoryPage({ params }: { params: { locale: string } }) 
     <div className="py-12 md:py-20 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="Manufacturing Excellence"
+          badge="Manufacturing Unit Excellence"
           title={dict.nav.factory}
-          subtitle="Precision engineering meets hygienic food-grade manufacturing standards in Trilanga, Bhopal."
+          subtitle="Precision engineering meets hygienic food-grade manufacturing standards at our Bhopal manufacturing unit in Trilanga."
         />
 
         {/* Facility Highlights Banner */}
@@ -52,7 +52,7 @@ export default function FactoryPage({ params }: { params: { locale: string } }) 
 
           <div className="p-6 rounded-3xl bg-cream-warm border border-forest/15 shadow-sm flex items-start gap-4">
             <div className="p-3 rounded-2xl bg-leaf-dark text-cream shrink-0">
-              <Sparkles className="w-6 h-6" />
+              <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
               <h3 className="font-serif font-bold text-lg text-forest-dark">Hygienic Packing</h3>

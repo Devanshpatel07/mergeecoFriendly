@@ -29,15 +29,15 @@ export function Footer({ locale, dict }: FooterProps) {
                 />
               </div>
               <div>
-                <span className="font-serif font-black text-2xl text-cream tracking-tight block">
+                <span className="font-serif font-black text-2xl text-gold-light tracking-tight block">
                   MERGE
                 </span>
-                <span className="text-xs font-bold text-leaf tracking-widest block uppercase">
+                <span className="text-xs font-bold text-gold-light/90 tracking-widest block uppercase">
                   Eco-Friendly Pvt. Ltd.
                 </span>
               </div>
             </div>
-            <p className="text-sm text-cream/75 leading-relaxed">
+            <p className="text-sm text-cream/85 leading-relaxed">
               {dict.footer.description}
             </p>
             <div className="flex items-center gap-3 pt-2">
@@ -110,22 +110,27 @@ export function Footer({ locale, dict }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products/coffee-scrub-handmade-soap`} className="hover:text-leaf transition-colors">
-                  Artisanal Coffee Scrub Soap
+                <Link href={`/${locale}/candles`} className="hover:text-leaf-light transition-colors">
+                  {dict.nav.candles} (Rosette)
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products/neem-tulsi-herbal-soap`} className="hover:text-leaf transition-colors">
-                  Neem & Tulsi Purifying Soap
+                <Link href={`/${locale}/products?category=decor`} className="hover:text-leaf-light transition-colors">
+                  {dict.catalog.groupDecor} (Rosette)
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products/soy-wax-aromatherapy-candle`} className="hover:text-leaf transition-colors">
-                  Pure Soy Wax Aromatherapy Candle
+                <Link href={`/${locale}/soaps`} className="hover:text-leaf-light transition-colors">
+                  {dict.nav.soaps} (Rosette)
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products`} className="hover:text-leaf transition-colors text-leaf font-semibold">
+                <Link href={`/${locale}/glass`} className="hover:text-leaf-light transition-colors">
+                  {dict.nav.glass}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/products`} className="hover:text-leaf-light transition-colors text-leaf-light font-semibold">
                   View Full Catalog →
                 </Link>
               </li>

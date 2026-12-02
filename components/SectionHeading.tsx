@@ -49,7 +49,7 @@ export function SectionHeading({
         <p
           className={cn(
             'mt-4 text-base md:text-lg leading-relaxed',
-            light ? 'text-cream/80' : 'text-ink-muted'
+            light ? 'text-cream/85' : 'text-ink'
           )}
         >
           {subtitle}

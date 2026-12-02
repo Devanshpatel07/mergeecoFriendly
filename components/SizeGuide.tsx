@@ -49,20 +49,20 @@ export function SizeGuide({ cupCapacity = '250 ml', className = '' }: SizeGuideP
               {/* Cup body with gradient */}
               <defs>
                 <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#2F5D3A" />
-                  <stop offset="50%" stopColor="#3E7B4D" />
-                  <stop offset="100%" stopColor="#2F5D3A" />
+                  <stop offset="0%" stopColor="#7E47C2" />
+                  <stop offset="50%" stopColor="#9370DB" />
+                  <stop offset="100%" stopColor="#7E47C2" />
                 </linearGradient>
               </defs>
               {/* Cup rim */}
-              <ellipse cx="50" cy="18" rx="38" ry="8" fill="#FAF6EE" stroke="#C9703F" strokeWidth="2.5" />
+              <ellipse cx="50" cy="18" rx="38" ry="8" fill="#FAF6EE" stroke="#2E7D32" strokeWidth="2.5" />
               {/* Cup walls */}
-              <path d="M 14,20 L 26,105 C 26,108 40,112 50,112 C 60,112 74,108 74,105 L 86,20 Z" fill="url(#cupGrad)" stroke="#1B2E21" strokeWidth="2" />
+              <path d="M 14,20 L 26,105 C 26,108 40,112 50,112 C 60,112 74,108 74,105 L 86,20 Z" fill="url(#cupGrad)" stroke="#361361" strokeWidth="2" />
               {/* Cup bottom curve */}
-              <ellipse cx="50" cy="105" rx="24" ry="5" fill="#142819" />
+              <ellipse cx="50" cy="105" rx="24" ry="5" fill="#361361" />
               {/* Decorative Kraft band */}
               <path d="M 20,50 L 23,75 C 33,78 67,78 77,75 L 80,50 Z" fill="#E8DAC0" opacity="0.9" />
-              <text x="50" y="65" fontSize="10" fontWeight="bold" fill="#2F5D3A" textAnchor="middle">250 ml</text>
+              <text x="50" y="65" fontSize="10" fontWeight="bold" fill="#5A279B" textAnchor="middle">250 ml</text>
             </svg>
           </div>
           <span className="text-[11px] font-bold text-forest mt-1">★ 250 ml Cup (92mm)</span>

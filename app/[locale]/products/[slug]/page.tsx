@@ -8,13 +8,15 @@ import { Badge } from '@/components/Badge';
 import { SizeGuide } from '@/components/SizeGuide';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import { ProductCard } from '@/components/ProductCard';
+import { CatalogProductDetailView } from '@/components/CatalogProductDetailView';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
 import { getProductJsonLd } from '@/lib/seo';
+import { getAllCatalogProducts } from '@/lib/catalog-scanner';
 import productsData from '@/data/products.json';
 import faqData from '@/data/faq.json';
 import { Product, FAQItem } from '@/lib/types';
-import { MessageCircle, Instagram, CheckCircle2, ArrowLeft, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
+import { MessageCircle, Instagram, CheckCircle2, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
 
 interface ProductDetailPageProps {
   params: {
@@ -25,24 +27,50 @@ interface ProductDetailPageProps {
 
 export async function generateStaticParams() {
   const paths: { locale: string; slug: string }[] = [];
+  const seen = new Set<string>();
+  const catalogProducts = getAllCatalogProducts();
+
   locales.forEach((locale) => {
+    catalogProducts.forEach((product) => {
+      const key = `${locale}:${product.slug}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        paths.push({ locale, slug: product.slug });
+      }
+    });
     productsData.forEach((product) => {
-      paths.push({
-        locale,
-        slug: product.slug,
-      });
+      const key = `${locale}:${product.slug}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        paths.push({ locale, slug: product.slug });
+      }
     });
   });
+
   return paths;
 }
 
 export async function generateMetadata({
   params,
 }: ProductDetailPageProps): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+
+  const catalogProduct = getAllCatalogProducts().find((p) => p.slug === params.slug);
+  if (catalogProduct) {
+    return {
+      title: `${catalogProduct.name} — ${catalogProduct.brand}`,
+      description: catalogProduct.description,
+      openGraph: {
+        title: `${catalogProduct.name} handmade by ${catalogProduct.brand}`,
+        description: catalogProduct.description,
+        images: [{ url: catalogProduct.mainImage }],
+      },
+    };
+  }
+
   const product = productsData.find((p) => p.slug === params.slug);
   if (!product) return {};
 
-  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
   const name = product.name[locale] || product.name.en;
   const description = product.shortDescription[locale] || product.shortDescription.en;
 
@@ -60,6 +88,25 @@ export async function generateMetadata({
 export default function ProductDetailPage({ params }: ProductDetailPageProps) {
   const locale = params.locale || 'en';
   const dict = getDictionary(locale);
+
+  // 1. Check new scanned `/data/products.ts` catalog first
+  const allCatalog = getAllCatalogProducts();
+  const catalogProduct = allCatalog.find((p) => p.slug === params.slug);
+  if (catalogProduct) {
+    const related = allCatalog
+      .filter((p) => p.slug !== catalogProduct.slug && p.category === catalogProduct.category)
+      .slice(0, 4);
+    return (
+      <CatalogProductDetailView
+        product={catalogProduct}
+        relatedProducts={related}
+        locale={locale}
+        dict={dict}
+      />
+    );
+  }
+
+  // 2. Fallback to existing `products.json` entries (250ml paper cup etc.)
   const product = productsData.find((p) => p.slug === params.slug) as unknown as Product;
 
   if (!product) {
@@ -136,28 +183,27 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
           <div className="lg:col-span-6 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-earth mb-2">
-                <span>{product.category}</span>
+                <span>{product.category === 'cups' ? product.category : `Rosette • ${product.category}`}</span>
                 <span>•</span>
                 <span className="text-leaf-dark">Made in Bhopal</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-forest-dark leading-tight">
                 {product.name[locale as 'en' | 'hi'] || product.name.en}
               </h1>
-              <div className="mt-3 text-2xl font-bold text-forest-dark flex items-baseline gap-3">
-                <span>{product.price}</span>
+              <div className="mt-3 flex items-baseline gap-3">
                 {product.inStock ? (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-forest/10 text-forest font-semibold">
+                  <span className="text-xs px-3 py-1 rounded-full bg-forest/10 text-forest-dark font-semibold">
                     In Stock • Ready to Dispatch
                   </span>
                 ) : (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-earth/10 text-earth font-semibold">
+                  <span className="text-xs px-3 py-1 rounded-full bg-earth/10 text-earth font-semibold">
                     {product.comingSoon ? 'Coming Soon' : 'Wholesale on Request'}
                   </span>
                 )}
               </div>
             </div>
 
-            <p className="text-base text-ink-light leading-relaxed">
+            <p className="text-base text-ink leading-relaxed">
               {product.description[locale as 'en' | 'hi'] || product.description.en}
             </p>
 
@@ -165,9 +211,9 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             {product.ingredients && product.ingredients.length > 0 && (
               <div className="p-5 rounded-2xl bg-cream-warm border border-forest/15 space-y-3">
                 <h3 className="font-serif font-bold text-sm text-forest-dark uppercase tracking-wider">
-                  Pure Botanicals & Ingredients
+                  Pure Botanicals &amp; Ingredients
                 </h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-ink-light">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-ink">
                   {product.ingredients.map((ing, i) => (
                     <li key={i} className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-leaf shrink-0" />
@@ -242,8 +288,8 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                 <span className="text-[10px] font-bold text-forest-dark">Pan-India Transit</span>
               </div>
               <div className="flex flex-col items-center p-2 rounded-xl bg-cream/70">
-                <RefreshCw className="w-4 h-4 text-leaf mb-1" />
-                <span className="text-[10px] font-bold text-forest-dark">Zero-Plastic Packing</span>
+                <RefreshCw className="w-4 h-4 text-earth mb-1" />
+                <span className="text-[10px] font-bold text-forest-dark">Zero Plastic Packing</span>
               </div>
             </div>
           </div>

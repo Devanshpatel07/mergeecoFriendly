@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Coffee, Sparkles, Flame } from 'lucide-react';
+import { ArrowRight, Coffee, Droplets, Flame, Home } from 'lucide-react';
 import { SectionHeading } from '@/components/SectionHeading';
 
 interface CategoryCardsProps {
@@ -27,22 +27,34 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
       title: dict.categories.soaps.title,
       desc: dict.categories.soaps.desc,
       cta: dict.categories.soaps.cta,
-      href: `/${locale}/products?category=soaps`,
+      href: `/${locale}/soaps`,
       image: '/images/products/soap-neem-tulsi.webp',
-      icon: Sparkles,
+      icon: Droplets,
       color: 'earth',
-      badge: 'Cold-Process Herbal',
+      badge: 'Rosette Bath Care',
     },
     {
       id: 'candles',
       title: dict.categories.candles.title,
       desc: dict.categories.candles.desc,
       cta: dict.categories.candles.cta,
-      href: `/${locale}/products?category=candles`,
-      image: '/images/products/candle-festive-modak.webp',
+      href: `/${locale}/candles`,
+      image: '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-rose-pillar-candle-blush-pink-thumb.webp',
       icon: Flame,
       color: 'leaf',
-      badge: 'Pure Soy Wax',
+      badge: 'Rosette Candles',
+    },
+    {
+      id: 'decor',
+      title: dict.categories.decor?.title || 'Rosette Jasmonite Home Decor',
+      desc: dict.categories.decor?.desc || 'Handcrafted Jasmonite trinket trays, carved plates, and seasonal sculptures.',
+      cta: dict.categories.decor?.cta || 'View Home Decor',
+      href: `/${locale}/products?category=decor`,
+      image:
+        '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/thumbnails-600x600/roshat-starfish-trinket-tray-thumb.webp',
+      icon: Home,
+      color: 'forest',
+      badge: 'Rosette Home Decor',
     },
   ];
 
@@ -55,7 +67,7 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
           subtitle={dict.categories.subtitle}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
           {categories.map((cat) => {
             const Icon = cat.icon;
             return (

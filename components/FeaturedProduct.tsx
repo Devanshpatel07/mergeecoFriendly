@@ -111,9 +111,6 @@ export function FeaturedProduct({ locale, dict }: FeaturedProductProps) {
                 <p className="text-sm text-ink-muted leading-snug">
                   {product.moq}
                 </p>
-                <div className="mt-2 text-xs font-extrabold text-forest">
-                  Pricing: {product.price}
-                </div>
               </div>
             </div>
 

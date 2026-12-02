@@ -34,6 +34,7 @@ export function Header({ locale, dict }: HeaderProps) {
   const navLinks = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/products`, label: dict.nav.products },
+    { href: `/${locale}/glass`, label: dict.nav.glass },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/factory`, label: dict.nav.factory },
     { href: `/${locale}/contact`, label: dict.nav.contact },
@@ -72,27 +73,27 @@ export function Header({ locale, dict }: HeaderProps) {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif font-black text-xl md:text-2xl text-forest tracking-tight leading-none group-hover:text-forest-light transition-colors">
+              <span className="font-serif font-black text-xl md:text-2xl text-gold tracking-tight leading-none group-hover:text-gold-dark transition-colors">
                 MERGE
               </span>
-              <span className="text-[10px] md:text-xs font-bold text-leaf-dark uppercase tracking-widest leading-tight mt-0.5">
+              <span className="text-[10px] md:text-xs font-bold text-gold-dark uppercase tracking-widest leading-tight mt-0.5">
                 Eco-Friendly Pvt. Ltd.
               </span>
-              <span className="text-[9px] text-ink-muted font-medium hidden sm:inline">
+              <span className="text-[9px] text-gold-dark/90 font-semibold hidden sm:inline">
                 Bhopal, India
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
+                  className={`whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
                     active
                       ? 'text-cream bg-forest shadow-sm'
                       : 'text-ink hover:text-forest hover:bg-forest/5'
@@ -105,7 +106,7 @@ export function Header({ locale, dict }: HeaderProps) {
           </nav>
 
           {/* Actions: Lang toggle & Order Now */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <LanguageToggle currentLocale={locale} />
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -113,15 +114,15 @@ export function Header({ locale, dict }: HeaderProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-cream bg-earth hover:bg-earth-dark shadow-sm hover:shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth"
+              className="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-cream bg-earth hover:bg-earth-dark shadow-sm hover:shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth"
             >
               <PhoneCall className="w-4 h-4" />
               <span>{dict.nav.orderNow}</span>
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile & Tablet Menu Button */}
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
             <LanguageToggle currentLocale={locale} />
             <button
               type="button"
@@ -136,9 +137,9 @@ export function Header({ locale, dict }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile & Tablet Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-forest/10 bg-cream/98 px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden border-t border-forest/10 bg-cream/98 px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);

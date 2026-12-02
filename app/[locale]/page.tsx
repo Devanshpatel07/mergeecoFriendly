@@ -1,7 +1,9 @@
 import React from 'react';
 import { getDictionary } from '@/lib/i18n';
+import { getAllCatalogProducts, getHeroSlidesFromDisk } from '@/lib/catalog-scanner';
 import { Hero } from '@/components/Hero';
 import { CategoryCards } from '@/components/CategoryCards';
+import { BrandShowcase } from '@/components/BrandShowcase';
 import { FeaturedProduct } from '@/components/FeaturedProduct';
 import { WomenSection } from '@/components/WomenSection';
 import { FactoryGallery } from '@/components/FactoryGallery';
@@ -23,6 +25,8 @@ export default function HomePage({
   const locale = params.locale || 'en';
   const dict = getDictionary(locale);
   const jsonLd = getLocalBusinessJsonLd();
+  const heroSlides = getHeroSlidesFromDisk();
+  const catalogProducts = getAllCatalogProducts();
 
   return (
     <>
@@ -32,11 +36,14 @@ export default function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 2. Hero Section */}
-      <Hero locale={locale} dict={dict} />
+      {/* 2. Hero Auto-Rotating Slider */}
+      <Hero locale={locale} dict={dict} slides={heroSlides} />
 
       {/* 3. Product Categories (3 Cards) */}
       <CategoryCards locale={locale} dict={dict} />
+
+      {/* 3b. Brand Collections Grouped by Category + Glass Coming Soon Teaser */}
+      <BrandShowcase products={catalogProducts} locale={locale} dict={dict} />
 
       {/* 4. Featured Product: 250 ml Paper Cup */}
       <FeaturedProduct locale={locale} dict={dict} />
@@ -44,7 +51,7 @@ export default function HomePage({
       {/* 5. Made by Women of Bhopal */}
       <WomenSection locale={locale} dict={dict} />
 
-      {/* 6. Our Factory and Machines */}
+      {/* 6. Our Manufacturing Unit and Machines */}
       <FactoryGallery locale={locale} dict={dict} />
 
       {/* 7. Why Choose Merge (5 Icon Cards) */}

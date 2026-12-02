@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Phone, MessageCircle, Sparkles, Building2 } from 'lucide-react';
+import { Phone, MessageCircle, Building2 } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 interface BulkOrderCTAProps {

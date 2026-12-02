@@ -7,8 +7,8 @@
       "hi": "क्या आपके 250 मिली पेपर कप गर्म चाय और कॉफी के लिए सुरक्षित हैं?"
     },
     "answer": {
-      "en": "Yes, absolutely. Our 250 ml paper cups are crafted from certified virgin food-grade paperboard with ultrasonic heat-sealing. They can withstand temperatures up to 95°C without leaking, softening, or emitting any odors.",
-      "hi": "हाँ, बिल्कुल। हमारे 250 मिली पेपर कप प्रमाणित वर्जिन फूड-ग्रेड पेपरबोर्ड से बने हैं और 95°C तक के तापमान को बिना किसी रिसाव या गंध के झेल सकते हैं।"
+      "en": "Yes, absolutely. Our 250 ml Zero Plastic paper cups are crafted from certified virgin food-grade paperboard with ultrasonic heat-sealing. They can withstand temperatures up to 95°C without leaking, softening, or emitting any odors.",
+      "hi": "हाँ, बिल्कुल। हमारे 250 मिली शून्य प्लास्टिक पेपर कप प्रमाणित वर्जिन फूड-ग्रेड पेपरबोर्ड से बने हैं और 95°C तक के तापमान को बिना किसी रिसाव या गंध के झेल सकते हैं।"
     }
   },
   {
@@ -27,12 +27,12 @@
     "id": "faq-3",
     "category": "soaps",
     "question": {
-      "en": "What makes your handmade soaps different from commercial bars?",
-      "hi": "आपके हस्तनिर्मित साबुन बाजार के सामान्य साबुनों से कैसे अलग हैं?"
+      "en": "What makes Rosette handmade soaps different from commercial bars?",
+      "hi": "रोसेट (Rosette) हस्तनिर्मित साबुन बाजार के सामान्य साबुनों से कैसे अलग हैं?"
     },
     "answer": {
-      "en": "Unlike commercial bars that strip natural glycerin and use synthetic detergents (SLS/parabens), our soaps are made using the traditional cold-process method with virgin coconut oil, cold-pressed neem, and forest honey, cured naturally for 4 full weeks.",
-      "hi": "हमारे साबुन पारंपरिक कोल्ड-प्रोसेस विधि से 100% प्राकृतिक तेलों, नीम और वन शहद से बनते हैं। इनमें कोई हानिकारक रसायन, एसएलएस या पैराबेन नहीं होता।"
+      "en": "Unlike commercial bars that strip natural glycerin and use synthetic detergents (SLS/parabens), Rosette soaps are made using the traditional cold-process method with virgin coconut oil, cold-pressed neem, and forest honey, cured naturally for 4 full weeks.",
+      "hi": "रोसेट (Rosette) साबुन पारंपरिक कोल्ड-प्रोसेस विधि से 100% प्राकृतिक तेलों, नीम और वन शहद से बनते हैं। इनमें कोई हानिकारक रसायन, एसएलएस या पैराबेन नहीं होता।"
     }
   },
   {

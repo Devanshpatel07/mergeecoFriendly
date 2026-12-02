@@ -40,7 +40,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
             <p>We only collect information voluntarily provided by you when requesting quotations, placing wholesale orders, or contacting our team:</p>
             <ul className="list-disc pl-5 space-y-2 text-sm">
               <li><strong>Contact Information:</strong> Full name, business/organization name, phone/WhatsApp number, and email address.</li>
-              <li><strong>Commercial Inquiries:</strong> Product selections (e.g. 250ml paper cup volumes, soap variants, custom logo branding requirements), estimated batch quantities, and delivery pin codes.</li>
+              <li><strong>Commercial Inquiries:</strong> Product selections (e.g. 250ml Zero Plastic paper cup volumes, Rosette soap and candle variants, custom logo branding requirements), estimated batch quantities, and delivery pin codes.</li>
               <li><strong>Direct Communications:</strong> Message transcripts exchanged on WhatsApp or Instagram for fulfilling your order.</li>
               <li><strong>Technical Data:</strong> Basic anonymized performance telemetry (Vercel Speed Insights and Analytics) to optimize page loading speeds across mobile devices.</li>
             </ul>

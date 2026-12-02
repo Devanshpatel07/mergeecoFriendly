@@ -7,11 +7,12 @@
 :root {
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-poppins: 'Poppins', system-ui, sans-serif;
-  --color-forest: #2F5D3A;
-  --color-leaf: #7BAE5A;
-  --color-earth: #C9703F;
+  --color-forest: #7E47C2;
+  --color-leaf: #9370DB;
+  --color-earth: #2E7D32;
+  --color-gold: #B8860B;
   --color-cream: #FAF6EE;
-  --color-ink: #2B2B2B;
+  --color-ink: #000000;
 }
 
 @layer base {
@@ -30,6 +31,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-playfair), Georgia, serif;
+    color: #5A279B;
   }
 
   *:focus-visible {
@@ -40,7 +42,7 @@
 
 .kraft-paper-bg {
   background-color: #FAF6EE;
-  background-image: radial-gradient(#C9703F15 1px, transparent 1px);
+  background-image: radial-gradient(#2E7D3215 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

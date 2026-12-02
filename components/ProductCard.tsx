@@ -59,8 +59,8 @@ export function ProductCard({ product, locale }: ProductCardProps) {
         <div>
           {/* Category & Status */}
           <div className="flex items-center justify-between text-xs font-semibold text-leaf-dark uppercase tracking-wider mb-1.5">
-            <span>{product.category}</span>
-            <span className={product.inStock ? 'text-forest' : 'text-earth'}>
+            <span>{product.category === 'cups' ? product.category : `Rosette • ${product.category}`}</span>
+            <span className={product.inStock ? 'text-forest-dark' : 'text-earth'}>
               {product.inStock ? 'In Stock' : isComingSoon ? 'Coming Soon' : 'On Request'}
             </span>
           </div>
@@ -77,23 +77,17 @@ export function ProductCard({ product, locale }: ProductCardProps) {
             {product.shortDescription[locale as 'en' | 'hi'] || product.shortDescription.en}
           </p>
 
-          {/* Price / MOQ snippet */}
-          <div className="mt-4 pt-3 border-t border-forest/10 flex items-center justify-between">
-            <div>
-              <span className="text-[11px] text-ink-soft block uppercase font-medium">Price</span>
-              <span className="text-base font-bold text-forest-dark">{product.price}</span>
+          {/* Size snippet without price rate */}
+          {product.sizes && product.sizes.length > 0 && (
+            <div className="mt-4 pt-3 border-t border-forest/10 flex items-center justify-between">
+              <span className="text-xs px-2.5 py-1 rounded-md bg-cream-warm text-ink font-semibold border border-forest/10">
+                {product.sizes[0]}
+              </span>
+              <span className="text-xs font-semibold text-forest-dark">
+                View Details &rarr;
+              </span>
             </div>
-            {product.weight && (
-              <span className="text-xs px-2.5 py-1 rounded-md bg-cream-warm text-ink font-semibold border border-forest/10">
-                {product.weight}
-              </span>
-            )}
-            {product.waxType && (
-              <span className="text-xs px-2.5 py-1 rounded-md bg-cream-warm text-ink font-semibold border border-forest/10">
-                {product.waxType.split(' ')[0]} Wax
-              </span>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Dual Order Action Buttons */}
