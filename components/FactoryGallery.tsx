@@ -169,16 +169,18 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
               </div>
             </div>
 
-            
+
 <div className="lg:col-span-7">
-  {/* Responsive 16:9 Video Container */}
+  {/* Responsive 16:9 Auto-Play Video Container */}
   <div className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-cream/20 bg-black shadow-lg">
     <video
       className="absolute inset-0 h-full w-full object-contain"
-      controls
+      autoPlay
+      muted
+      loop
       playsInline
-      preload="metadata"
-      controlsList="nodownload"
+      controls
+      preload="auto"
       title="Merge Eco-Friendly Manufacturing Unit Video Tour"
     >
       <source
@@ -189,8 +191,7 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
     </video>
   </div>
 </div>
-
-          </div>
+    </div>
         </div>
       </div>
     </section>
