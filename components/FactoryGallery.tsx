@@ -174,7 +174,7 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
               <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-lg border-2 border-cream/20 bg-black/40">
                 <iframe
                   className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube-nocookie.com/embed/videoseries?list=UUz6rN38nB96E_v62XmU9vXg"
+                  src="https://res.cloudinary.com/yvvwjri4/video/upload/v1796398916/mergeeco-friendly_video.mp4"
                   title="Merge Eco-Friendly Manufacturing Unit Video Tour"
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
