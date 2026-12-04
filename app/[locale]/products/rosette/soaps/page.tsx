@@ -10,7 +10,11 @@ import { ComingSoonBanner } from '@/components/ComingSoonBanner';
 import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog-scanner';
-import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCollectionPageJsonLd,
+} from '@/lib/seo';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 export async function generateMetadata({
@@ -30,6 +34,19 @@ export async function generateMetadata({
       locale === 'hi'
         ? 'रोसेट प्राकृतिक हस्तनिर्मित साबुन (नीम, कॉफी और वन शहद) की तस्वीरें और उत्पाद सूची शीघ्र उपलब्ध होगी।'
         : 'Rosette handmade natural bathing bars crafted by artisans in Bhopal. Botanical photos and online catalog arriving soon.',
+    keywords:
+      locale === 'hi'
+        ? [
+            'रोसेट प्राकृतिक साबुन भोपाल',
+            'हस्तनिर्मित हर्बल साबुन',
+            'नीम और शहद साबुन भारत',
+          ]
+        : [
+            'rosette natural soaps bhopal',
+            'handmade cold process soap india',
+            'herbal bathing bar bhopal',
+            'artisan soaps madhya pradesh',
+          ],
   });
 }
 
@@ -56,11 +73,27 @@ export default function RosetteSoapsPage({
     locale
   );
 
+  const collectionJsonLd = getCollectionPageJsonLd({
+    locale,
+    path: '/products/rosette/soaps',
+    name: dict.catalog.soapsTitle,
+    description: dict.catalog.soapsSubtitle,
+    items: soaps.map((s) => ({
+      name: s.name,
+      path: `/products/${s.slug}`,
+      image: s.mainImage,
+    })),
+  });
+
   return (
     <div className="py-12 md:py-16 bg-cream">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

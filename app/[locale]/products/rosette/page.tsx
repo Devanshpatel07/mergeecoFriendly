@@ -10,7 +10,11 @@ import { CatalogFilterChips } from '@/components/CatalogFilterChips';
 import { ComingSoonBanner } from '@/components/ComingSoonBanner';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog-scanner';
-import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCollectionPageJsonLd,
+} from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -31,6 +35,21 @@ export async function generateMetadata({
         : 'Explore Rosette by Merge Eco-Friendly — handcrafted soy wax candles, sculpted Jasmonite home decor trays, and upcoming natural bath soaps made in Bhopal.',
     imagePath:
       '/images/website-ready-images/01_Hero_Images/roshat-hero-candles-collection.webp',
+    keywords:
+      locale === 'hi'
+        ? [
+            'रोसेट संग्रह भोपाल',
+            'रोसेट हस्तनिर्मित मोमबत्तियां',
+            'रोसेट जैस्मोनाइट होम डेकोर',
+            'रोसेट प्राकृतिक साबुन',
+          ]
+        : [
+            'rosette by merge eco friendly',
+            'rosette handcrafted candles bhopal',
+            'rosette jasmonite home decor india',
+            'rosette natural soaps bhopal',
+            'women crafted decor gifts mp',
+          ],
   });
 }
 
@@ -54,6 +73,18 @@ export default function RosetteLandingPage({
     ],
     locale
   );
+
+  const collectionJsonLd = getCollectionPageJsonLd({
+    locale,
+    path: '/products/rosette',
+    name: dict.catalog.rosetteTitle,
+    description: dict.catalog.rosetteSubtitle,
+    items: [
+      { name: dict.catalog.candlesTitle, path: '/products/rosette/candles', image: candles[0]?.mainImage },
+      { name: dict.catalog.decorTitle, path: '/products/rosette/home-decor', image: decor[0]?.mainImage },
+      { name: dict.catalog.soapsTitle, path: '/products/rosette/soaps' },
+    ],
+  });
 
   const childCollections = [
     {
@@ -103,6 +134,10 @@ export default function RosetteLandingPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -5,7 +5,11 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingOrderBar } from '@/components/FloatingOrderBar';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
-import { SITE_URL } from '@/lib/seo';
+import {
+  SITE_URL,
+  getOrganizationJsonLd,
+  getWebSiteJsonLd,
+} from '@/lib/seo';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -48,10 +52,35 @@ export async function generateMetadata({
       'merge eco friendly pvt ltd',
       'eco friendly disposables',
       'eco friendly tableware bhopal',
+      'paper cup wholesale madhya pradesh',
+      'rosette candles india',
+      'jasmonite home decor india',
+      'bhopal paper cup factory',
+      'पेपर कप निर्माता भोपाल',
+      'रोसेट मोमबत्तियां',
     ],
     authors: [{ name: 'Merge Eco-Friendly Pvt. Ltd.' }],
     creator: 'Merge Eco-Friendly Pvt. Ltd.',
+    publisher: 'Merge Eco-Friendly Pvt. Ltd.',
     metadataBase: new URL(SITE_URL),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? {
+          verification: {
+            google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          },
+        }
+      : {}),
     openGraph: {
       type: 'website',
       locale: isHindi ? 'hi_IN' : 'en_IN',
@@ -83,10 +112,20 @@ export default function LocaleLayout({
   }
   const locale = params.locale;
   const dict = getDictionary(locale);
+  const organizationJsonLd = getOrganizationJsonLd();
+  const webSiteJsonLd = getWebSiteJsonLd(locale);
 
   return (
     <html lang={locale}>
       <body className="min-h-screen flex flex-col bg-cream text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 px-4 py-2 bg-forest text-cream rounded-md text-sm font-semibold shadow-lg"

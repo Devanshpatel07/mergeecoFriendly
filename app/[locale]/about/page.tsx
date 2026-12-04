@@ -2,9 +2,14 @@ import React from 'react';
 import { Metadata } from 'next';
 import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { WomenSection } from '@/components/WomenSection';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getAboutPageJsonLd,
+  getBreadcrumbJsonLd,
+} from '@/lib/seo';
 import { Users, Leaf, Target, MapPin, ShieldCheck, Flame } from 'lucide-react';
 
 export async function generateMetadata({
@@ -24,6 +29,19 @@ export async function generateMetadata({
       locale === 'hi'
         ? 'मर्ज इको-फ्रेंडली प्रा. लि., हमारी भोपाल महिला-संचालित विनिर्माण इकाई, रोसेट हस्तशिल्प और पर्यावरण-अनुकूल आजीविका के बारे में जानें।'
         : 'Learn about Merge Eco-Friendly Pvt. Ltd., our Bhopal women-led manufacturing unit story, Rosette soaps & candles, and vision for eco-friendly sustainable livelihoods.',
+    keywords:
+      locale === 'hi'
+        ? [
+            'मर्ज इको-फ्रेंडली प्रा. लि. भोपाल',
+            'महिला संचालित विनिर्माण इकाई',
+            'रोसेट स्टूडियो भोपाल',
+          ]
+        : [
+            'merge eco friendly pvt ltd bhopal',
+            'women led manufacturing company bhopal',
+            'rosette artisan studio madhya pradesh',
+            'paper cup company trilanga shahpura',
+          ],
   });
 }
 
@@ -31,10 +49,32 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
   const locale = params.locale === 'hi' ? 'hi' : 'en';
   const isHi = locale === 'hi';
   const dict = getDictionary(locale);
+  const aboutJsonLd = getAboutPageJsonLd(locale);
+  const breadcrumbJsonLd = getBreadcrumbJsonLd(
+    [
+      { name: dict.catalog.breadcrumbs.home, path: '' },
+      { name: dict.nav.about, path: '/about' },
+    ],
+    locale
+  );
 
   return (
     <div className="py-12 md:py-20 bg-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+            { label: dict.nav.about },
+          ]}
+        />
         <SectionHeading
           as="h1"
           badge={isHi ? 'हमारी कहानी और उद्देश्य' : 'Our Story & Purpose'}

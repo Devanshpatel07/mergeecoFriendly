@@ -7,7 +7,11 @@ import { CatalogFilterChips } from '@/components/CatalogFilterChips';
 import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog-scanner';
-import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCollectionPageJsonLd,
+} from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -28,6 +32,22 @@ export async function generateMetadata({
         : 'Explore Rosette handcrafted rose pillar candles, seashell candles, daisy tins, and floral trays poured by women artisans in Bhopal.',
     imagePath:
       '/images/website-ready-images/02_Candle_Products/product-1200x1200/roshat-rose-pillar-candle-blush-pink.webp',
+    keywords:
+      locale === 'hi'
+        ? [
+            'रोसेट हस्तनिर्मित सोया मोमबत्तियां',
+            'रोज़ पिलर मोमबत्ती भोपाल',
+            'फूलों वाली सजावटी मोमबत्तियां',
+            'रिटर्न गिफ्ट कैंडल्स भारत',
+          ]
+        : [
+            'handcrafted soy wax candles bhopal',
+            'rosette floral candles india',
+            'rose pillar candle gift',
+            'seashell floral candles',
+            'daisy candles wedding return gift india',
+            'sculpted soy candles madhya pradesh',
+          ],
   });
 }
 
@@ -50,11 +70,27 @@ export default function RosetteCandlesPage({
     locale
   );
 
+  const collectionJsonLd = getCollectionPageJsonLd({
+    locale,
+    path: '/products/rosette/candles',
+    name: dict.catalog.candlesTitle,
+    description: dict.catalog.candlesSubtitle,
+    items: candles.map((c) => ({
+      name: c.name,
+      path: `/products/${c.slug}`,
+      image: c.mainImage,
+    })),
+  });
+
   return (
     <div className="py-12 md:py-16 bg-cream">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

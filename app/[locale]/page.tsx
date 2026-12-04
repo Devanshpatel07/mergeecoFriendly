@@ -35,6 +35,26 @@ export async function generateMetadata({
         : 'Women-led eco-friendly manufacturing unit in Bhopal, India. Eco-friendly 250 ml food-grade paper cups alongside Rosette handcrafted candles, Jasmonite home decor, and natural soaps.',
     imagePath:
       '/images/website-ready-images/01_Hero_Images/roshat-hero-candles-collection.webp',
+    keywords:
+      locale === 'hi'
+        ? [
+            'पेपर कप निर्माता भोपाल',
+            '250 मिली पेपर कप थोक',
+            'पर्यावरण-अनुकूल डिस्पोजेबल कप भारत',
+            'रोसेट हस्तनिर्मित मोमबत्तियां भोपाल',
+            'रोसेट जैस्मोनाइट होम डेकोर',
+            'मर्ज इको-फ्रेंडली भोपाल',
+          ]
+        : [
+            'paper cup manufacturer bhopal',
+            '250 ml paper cup wholesale bhopal',
+            'disposable tea coffee cups madhya pradesh',
+            'eco friendly paper cups supplier india',
+            'rosette handmade soy candles bhopal',
+            'jasmonite home decor trays india',
+            'women led manufacturing unit bhopal',
+            'merge eco friendly pvt ltd',
+          ],
   });
 }
 
@@ -45,7 +65,7 @@ export default function HomePage({
 }) {
   const locale = params.locale || 'en';
   const dict = getDictionary(locale);
-  const jsonLd = getLocalBusinessJsonLd();
+  const jsonLd = getLocalBusinessJsonLd(locale);
 
   return (
     <>

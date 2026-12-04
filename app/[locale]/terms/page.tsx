@@ -18,6 +18,10 @@ export async function generateMetadata({
         : 'Terms & Conditions — Merge Eco-Friendly Pvt. Ltd.',
     description:
       'Commercial terms of supply, wholesale orders, dispatch, payments, and warranties for paper cups and eco-friendly products in Bhopal, India.',
+    keywords: [
+      'merge eco friendly terms and conditions',
+      'paper cup wholesale terms bhopal',
+    ],
   });
 }
 

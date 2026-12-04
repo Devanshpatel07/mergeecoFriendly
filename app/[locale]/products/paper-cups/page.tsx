@@ -6,7 +6,11 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CatalogFilterChips } from '@/components/CatalogFilterChips';
 import { ProductCard } from '@/components/ProductCard';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
-import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCollectionPageJsonLd,
+} from '@/lib/seo';
 import productsData from '@/data/products.json';
 import { Product } from '@/lib/types';
 
@@ -27,6 +31,21 @@ export async function generateMetadata({
       locale === 'hi'
         ? 'भोपाल की महिलाओं द्वारा संचालित इकाई में निर्मित पर्यावरण-अनुकूल फूड-ग्रेड 250 मिली पेपर कप।'
         : 'Eco-friendly food-grade 250 ml paper cups engineered in Bhopal for chai stalls, cafés, events, and wholesale buyers.',
+    keywords:
+      locale === 'hi'
+        ? [
+            '250 मिली पेपर कप भोपाल',
+            'डिस्पोजेबल चाय कॉफी कप थोक',
+            'पेपर कप निर्माता मध्य प्रदेश',
+            'फूड ग्रेड पेपर कप भारत',
+          ]
+        : [
+            '250 ml paper cup manufacturer bhopal',
+            'disposable tea coffee paper cups wholesale',
+            'food grade paper cups madhya pradesh',
+            'custom printed paper cups india',
+            'catering disposable cups bhopal',
+          ],
   });
 }
 
@@ -50,11 +69,26 @@ export default function PaperCupsPage({
     locale
   );
 
+  const collectionJsonLd = getCollectionPageJsonLd({
+    locale,
+    path: '/products/paper-cups',
+    name: dict.catalog.paperCupsTitle,
+    description: dict.catalog.paperCupsSubtitle,
+    items: paperCups.map((p) => ({
+      name: p.name[locale] || p.name.en,
+      path: `/products/${p.slug}`,
+    })),
+  });
+
   return (
     <div className="py-12 md:py-16 bg-cream">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -11,7 +11,11 @@ import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { ComingSoonBanner } from '@/components/ComingSoonBanner';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
 import { getAllCatalogProducts } from '@/lib/catalog-scanner';
-import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCollectionPageJsonLd,
+} from '@/lib/seo';
 import productsData from '@/data/products.json';
 import { Product } from '@/lib/types';
 
@@ -34,6 +38,23 @@ export async function generateMetadata({
         : 'Browse eco-friendly paper cups manufactured by Merge Eco-Friendly alongside the Rosette collection of handcrafted candles, Jasmonite home decor, and natural soaps.',
     imagePath:
       '/images/website-ready-images/02_Candle_Products/product-1200x1200/roshat-rose-pillar-candle-blush-pink.webp',
+    keywords:
+      locale === 'hi'
+        ? [
+            'पेपर कप उत्पाद सूची भोपाल',
+            'रोसेट हस्तनिर्मित मोमबत्तियां',
+            'जैस्मोनाइट होम डेकोर',
+            'रोसेट प्राकृतिक साबुन',
+            'मर्ज इको-फ्रेंडली कैटलॉग',
+          ]
+        : [
+            'merge eco friendly product catalog',
+            '250 ml disposable paper cups bhopal',
+            'rosette soy wax candles collection',
+            'rosette jasmonite home decor trays',
+            'rosette handmade soaps bhopal',
+            'eco friendly wholesale products india',
+          ],
   });
 }
 
@@ -61,11 +82,33 @@ export default function ProductsPage({
     locale
   );
 
+  const collectionJsonLd = getCollectionPageJsonLd({
+    locale,
+    path: '/products',
+    name: dict.catalog.productsHubTitle,
+    description: dict.catalog.productsHubSubtitle,
+    items: [
+      ...paperCupProducts.map((cup) => ({
+        name: cup.name[locale] || cup.name.en,
+        path: `/products/${cup.slug}`,
+      })),
+      ...catalogProducts.map((item) => ({
+        name: item.name,
+        path: `/products/${item.slug}`,
+        image: item.mainImage,
+      })),
+    ],
+  });
+
   return (
     <div className="py-12 md:py-16 bg-cream">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

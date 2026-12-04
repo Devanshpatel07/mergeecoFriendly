@@ -18,6 +18,10 @@ export async function generateMetadata({
         : 'Privacy Policy — Merge Eco-Friendly Pvt. Ltd.',
     description:
       'Our data privacy and protection practices in compliance with the Digital Personal Data Protection (DPDP) Act 2023 and Information Technology Act 2000 of India.',
+    keywords: [
+      'merge eco friendly privacy policy',
+      'dpdp act 2023 compliance bhopal',
+    ],
   });
 }
 

@@ -17,6 +17,7 @@ import {
   buildPageMetadata,
   getBreadcrumbJsonLd,
   getCatalogProductJsonLd,
+  getFaqJsonLd,
   getProductJsonLd,
 } from '@/lib/seo';
 import { getAllCatalogProducts } from '@/lib/catalog-scanner';
@@ -64,11 +65,31 @@ export async function generateMetadata({
 
   const catalogProduct = getAllCatalogProducts().find((p) => p.slug === params.slug);
   if (catalogProduct) {
+    const categoryKeywords =
+      catalogProduct.category === 'candles'
+        ? [
+            'handcrafted soy wax candles bhopal',
+            'rosette candles india',
+            'sculpted gifting candles mp',
+          ]
+        : [
+            'jasmonite home decor india',
+            'handcrafted trinket tray bhopal',
+            'rosette home decor gifts',
+          ];
+
     return buildPageMetadata({
       locale,
       path: `/products/${catalogProduct.slug}`,
       title: `${catalogProduct.name} — ${catalogProduct.brandLabel}`,
       description: catalogProduct.description,
+      keywords: [
+        catalogProduct.name.toLowerCase(),
+        catalogProduct.brandLabel.toLowerCase(),
+        'rosette bhopal',
+        'merge eco friendly bhopal',
+        ...categoryKeywords,
+      ],
       ogTitle: `${catalogProduct.name} handmade by ${catalogProduct.brandLabel}`,
       imagePath: catalogProduct.mainImage,
     });
@@ -85,6 +106,13 @@ export async function generateMetadata({
     path: `/products/${product.slug}`,
     title: `${name} — Merge Eco-Friendly`,
     description,
+    keywords: [
+      name.toLowerCase(),
+      '250 ml paper cup bhopal',
+      'food grade paper cup manufacturer madhya pradesh',
+      'disposable tea coffee paper cups wholesale india',
+      'merge eco friendly pvt ltd',
+    ],
     ogTitle: `${name} | Merge Eco-Friendly Bhopal`,
     imagePath: product.images?.[0],
   });
@@ -213,12 +241,14 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
     (f) =>
       f.category === (isCups ? 'cups' : product.category) || f.category === 'general'
   );
+  const faqJsonLd =
+    relevantFaqs.length > 0 ? getFaqJsonLd(relevantFaqs, locale) : null;
 
   const showPhotoBanner = product.photoComingSoon || !product.images || product.images.length === 0;
 
   return (
     <article className="py-12 md:py-16 bg-cream">
-      {/* Product & Breadcrumb JSON-LD */}
+      {/* Product, Breadcrumb & FAQ JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -227,6 +257,12 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />

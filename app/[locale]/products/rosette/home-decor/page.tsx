@@ -7,7 +7,11 @@ import { CatalogFilterChips } from '@/components/CatalogFilterChips';
 import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog-scanner';
-import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCollectionPageJsonLd,
+} from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -28,6 +32,22 @@ export async function generateMetadata({
         : 'Explore Rosette handcrafted Jasmonite trinket trays, bubble platters, carved platters, storage jars, and festive decor crafted in Bhopal.',
     imagePath:
       '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/product-1200x1200/roshat-starfish-trinket-tray.webp',
+    keywords:
+      locale === 'hi'
+        ? [
+            'रोसेट जैस्मोनाइट होम डेकोर',
+            'ट्रिंकेट ट्रे भारत',
+            'सजावटी थाली भोपाल',
+            'हस्तनिर्मित होम डेकोर उपहार',
+          ]
+        : [
+            'jasmonite home decor india',
+            'handcrafted trinket trays bhopal',
+            'starfish trinket tray',
+            'round bubble decoration tray',
+            'lotus jewellery storage box jasmonite',
+            'rosette aesthetic home decor gifts',
+          ],
   });
 }
 
@@ -50,11 +70,27 @@ export default function RosetteHomeDecorPage({
     locale
   );
 
+  const collectionJsonLd = getCollectionPageJsonLd({
+    locale,
+    path: '/products/rosette/home-decor',
+    name: dict.catalog.decorTitle,
+    description: dict.catalog.decorSubtitle,
+    items: decor.map((d) => ({
+      name: d.name,
+      path: `/products/${d.slug}`,
+      image: d.mainImage,
+    })),
+  });
+
   return (
     <div className="py-12 md:py-16 bg-cream">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

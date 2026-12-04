@@ -2,9 +2,14 @@ import React from 'react';
 import { Metadata } from 'next';
 import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { FactoryGallery } from '@/components/FactoryGallery';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getFactoryPageJsonLd,
+} from '@/lib/seo';
 import { ShieldCheck, CheckCircle2, Cog } from 'lucide-react';
 
 export async function generateMetadata({
@@ -24,21 +29,61 @@ export async function generateMetadata({
       locale === 'hi'
         ? 'भोपाल स्थित मर्ज इको-फ्रेंडली की विनिर्माण इकाई। स्वचालित पर्यावरण-अनुकूल पेपर कप मशीनरी, रोसेट साबुन क्योरिंग रैक और गुणवत्ता परीक्षण देखें।'
         : 'Inside Merge Eco-Friendly Pvt. Ltd. manufacturing unit in Bhopal. Inspect our automated eco-friendly paper cup forming units, Rosette soap curing racks, and strict quality assurance bench.',
+    keywords:
+      locale === 'hi'
+        ? [
+            'पेपर कप विनिर्माण इकाई भोपाल',
+            'ऑटोमैटिक पेपर कप मशीनरी मध्य प्रदेश',
+            'मर्ज इको-फ्रेंडली फैक्ट्री त्रिलंगा',
+          ]
+        : [
+            'paper cup manufacturing unit bhopal',
+            'paper cup forming factory madhya pradesh',
+            'ultrasonic sealed paper cups bhopal',
+            'rosette artisan workshop shahpura bhopal',
+          ],
   });
 }
 
 export default function FactoryPage({ params }: { params: { locale: string } }) {
-  const locale = params.locale || 'en';
+  const locale = params.locale === 'hi' ? 'hi' : 'en';
+  const isHi = locale === 'hi';
   const dict = getDictionary(locale);
+  const factoryJsonLd = getFactoryPageJsonLd(locale);
+  const breadcrumbJsonLd = getBreadcrumbJsonLd(
+    [
+      { name: dict.catalog.breadcrumbs.home, path: '' },
+      { name: dict.nav.factory, path: '/factory' },
+    ],
+    locale
+  );
 
   return (
     <div className="py-12 md:py-20 bg-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(factoryJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+            { label: dict.nav.factory },
+          ]}
+        />
         <SectionHeading
           as="h1"
-          badge="Manufacturing Unit Excellence"
+          badge={isHi ? 'विनिर्माण इकाई उत्कृष्टता' : 'Manufacturing Unit Excellence'}
           title={dict.nav.factory}
-          subtitle="Precision engineering meets hygienic food-grade manufacturing standards at our Bhopal manufacturing unit in Trilanga."
+          subtitle={
+            isHi
+              ? 'त्रिलंगा, भोपाल स्थित हमारी विनिर्माण इकाई में आधुनिक मशीनरी और स्वच्छ गुणवत्ता मानकों का संगम।'
+              : 'Precision engineering meets hygienic food-grade manufacturing standards at our Bhopal manufacturing unit in Trilanga.'
+          }
         />
 
         {/* Facility Highlights Banner */}

@@ -2,8 +2,13 @@ import React from 'react';
 import { Metadata } from 'next';
 import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { QuoteForm } from '@/components/QuoteForm';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getContactPageJsonLd,
+} from '@/lib/seo';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Youtube } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 import { getInstagramProfileUrl, getYouTubeUrl } from '@/lib/instagram';
@@ -25,21 +30,61 @@ export async function generateMetadata({
       locale === 'hi'
         ? 'भोपाल स्थित मर्ज इको-फ्रेंडली प्रा. लि. से जुड़ें। पेपर कप, रोसेट मोमबत्तियां और होम डेकोर के थोक कोटेशन के लिए अनुरोध करें या व्हाट्सएप पर चैट करें।'
         : 'Connect with Merge Eco-Friendly Pvt. Ltd. in Bhopal. Request wholesale quotes for 250 ml paper cups, Rosette candles and home decor, or chat directly on WhatsApp.',
+    keywords:
+      locale === 'hi'
+        ? [
+            'मर्ज इको-फ्रेंडली संपर्क भोपाल',
+            'पेपर कप थोक कोटेशन',
+            'त्रिलंगा शाहपुरा भोपाल पता',
+          ]
+        : [
+            'contact merge eco friendly bhopal',
+            'wholesale paper cup quote madhya pradesh',
+            'bulk order rosette candles india',
+            'paper cup supplier phone bhopal',
+          ],
   });
 }
 
 export default function ContactPage({ params }: { params: { locale: string } }) {
-  const locale = params.locale || 'en';
+  const locale = params.locale === 'hi' ? 'hi' : 'en';
+  const isHi = locale === 'hi';
   const dict = getDictionary(locale);
+  const contactJsonLd = getContactPageJsonLd(locale);
+  const breadcrumbJsonLd = getBreadcrumbJsonLd(
+    [
+      { name: dict.catalog.breadcrumbs.home, path: '' },
+      { name: dict.nav.contact, path: '/contact' },
+    ],
+    locale
+  );
 
   return (
     <div className="py-12 md:py-20 bg-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+            { label: dict.nav.contact },
+          ]}
+        />
         <SectionHeading
           as="h1"
-          badge="Direct Inquiries"
+          badge={isHi ? 'सीधी पूछताछ' : 'Direct Inquiries'}
           title={dict.nav.contact}
-          subtitle="Reach out for wholesale quotes, customized paper cup printing, or local Bhopal delivery schedules."
+          subtitle={
+            isHi
+              ? 'थोक कोटेशन, कस्टम पेपर कप प्रिंटिंग और भोपाल डिलीवरी समय के लिए संपर्क करें।'
+              : 'Reach out for wholesale quotes, customized paper cup printing, or local Bhopal delivery schedules.'
+          }
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
