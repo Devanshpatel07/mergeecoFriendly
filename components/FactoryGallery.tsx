@@ -172,14 +172,19 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
             <div className="lg:col-span-7">
               {/* 16:9 Responsive Video Container */}
               <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-lg border-2 border-cream/20 bg-black/40">
-                <iframe
-                  className="absolute inset-0 w-full h-full"
-                  src="https://res.cloudinary.com/yvvwjri4/video/upload/v1796398916/mergeeco-friendly_video.mp4"
-                  title="Merge Eco-Friendly Manufacturing Unit Video Tour"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                
+<video
+  className="absolute inset-0 w-full h-full object-cover"
+  src="https://res.cloudinary.com/yvvwjri4/video/upload/v1796398916/mergeeco-friendly_video.mp4"
+  title="Merge Eco-Friendly Manufacturing Unit Video Tour"
+  controls
+  playsInline
+  preload="metadata"
+  poster=""
+>
+  Your browser does not support the video tag.
+</video>
+
               </div>
             </div>
           </div>
