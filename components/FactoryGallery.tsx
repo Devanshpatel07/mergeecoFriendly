@@ -285,7 +285,7 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                     }}
                   >
                     <source
-                      src={videoUrl}
+                      src={https://res.cloudinary.com/yvvwjri4/video/upload/v1796398916/mergeeco-friendly_video.mp4?utm_source=chatgpt.com}
                       type="video/mp4"
                     />
 
