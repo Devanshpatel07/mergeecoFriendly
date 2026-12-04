@@ -4,12 +4,28 @@ import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
 import { FactoryGallery } from '@/components/FactoryGallery';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
+import { buildPageMetadata } from '@/lib/seo';
 import { ShieldCheck, CheckCircle2, Cog } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Our Manufacturing Unit & Machines — Bhopal Production Facility',
-  description: 'Inside Merge Eco-Friendly Pvt. Ltd. manufacturing unit in Bhopal. Inspect our automated Zero Plastic paper cup forming units, Rosette soap curing racks, and strict quality assurance bench.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  return buildPageMetadata({
+    locale,
+    path: '/factory',
+    title:
+      locale === 'hi'
+        ? 'हमारी विनिर्माण इकाई एवं मशीनरी — भोपाल उत्पादन केंद्र'
+        : 'Our Manufacturing Unit & Machines — Bhopal Production Facility',
+    description:
+      locale === 'hi'
+        ? 'भोपाल स्थित मर्ज इको-फ्रेंडली की विनिर्माण इकाई। स्वचालित पर्यावरण-अनुकूल पेपर कप मशीनरी, रोसेट साबुन क्योरिंग रैक और गुणवत्ता परीक्षण देखें।'
+        : 'Inside Merge Eco-Friendly Pvt. Ltd. manufacturing unit in Bhopal. Inspect our automated eco-friendly paper cup forming units, Rosette soap curing racks, and strict quality assurance bench.',
+  });
+}
 
 export default function FactoryPage({ params }: { params: { locale: string } }) {
   const locale = params.locale || 'en';
@@ -19,6 +35,7 @@ export default function FactoryPage({ params }: { params: { locale: string } }) 
     <div className="py-12 md:py-20 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           badge="Manufacturing Unit Excellence"
           title={dict.nav.factory}
           subtitle="Precision engineering meets hygienic food-grade manufacturing standards at our Bhopal manufacturing unit in Trilanga."

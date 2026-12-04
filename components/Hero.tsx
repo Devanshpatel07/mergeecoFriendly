@@ -1,6 +1,4 @@
-'use client';
-
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Instagram, ShieldCheck, Leaf, Heart } from 'lucide-react';
@@ -9,160 +7,164 @@ import { getInstagramProfileUrl } from '@/lib/instagram';
 interface HeroProps {
   locale: string;
   dict: any;
-  slides?: string[];
 }
 
-const DEFAULT_HERO_SLIDES = [
-  '/images/website-ready-images/01_Hero_Images/roshat-hero-candles-collection.webp',
-  '/images/website-ready-images/01_Hero_Images/roshat-hero-floral-gifting.webp',
-  '/images/website-ready-images/01_Hero_Images/roshat-hero-festive-trays.webp',
-  '/images/website-ready-images/01_Hero_Images/roshat-hero-manufacturing-unit.webp',
+interface HeroTile {
+  slug: string;
+  src: string;
+  titleEn: string;
+  titleHi: string;
+  altEn: string;
+  altHi: string;
+}
+
+const HERO_TILES: HeroTile[] = [
+  {
+    slug: 'rose-pillar-candle-blush-pink',
+    src: '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-rose-pillar-candle-blush-pink-thumb.webp',
+    titleEn: 'Rose Pillar Candle',
+    titleHi: 'रोज़ पिलर मोमबत्ती',
+    altEn: 'Rosette blush pink carved Rose Pillar Soy Candle handcrafted in Bhopal',
+    altHi: 'भोपाल में हस्तनिर्मित रोसेट ब्लश पिंक रोज़ पिलर सोया मोमबत्ती',
+  },
+  {
+    slug: 'starfish-trinket-tray',
+    src: '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/thumbnails-600x600/roshat-starfish-trinket-tray-thumb.webp',
+    titleEn: 'Starfish Trinket Tray',
+    titleHi: 'स्टारफिश ट्रिंकेट ट्रे',
+    altEn: 'Rosette pastel speckled Jasmonite Starfish Trinket Tray home decor',
+    altHi: 'रोसेट पेस्टल जैस्मोनाइट स्टारफिश ट्रिंकेट ट्रे होम डेकोर',
+  },
+  {
+    slug: 'new-year-numbers-2027',
+    src: '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/thumbnails-600x600/roshat-new-year-numbers-2027-thumb.webp',
+    titleEn: '2027 Number Platter',
+    titleHi: '2027 नंबर थाली',
+    altEn: 'Rosette handcrafted 2027 sculptural number platter for festive gifting',
+    altHi: 'त्योहारों और उपहार के लिए रोसेट हस्तनिर्मित 2027 सजावटी नंबर सेट',
+  },
+  {
+    slug: 'seashell-shaped-floral-candles',
+    src: '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-seashell-shaped-floral-candles-thumb.webp',
+    titleEn: 'Seashell Floral Candles',
+    titleHi: 'सीप फूल मोमबत्तियां',
+    altEn: 'Rosette coastal seashell-shaped floral soy wax candles',
+    altHi: 'रोसेट सीप के आकार की फूलों वाली सोया वैक्स मोमबत्तियां',
+  },
+  {
+    slug: 'round-bubble-decoration-tray',
+    src: '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/thumbnails-600x600/roshat-round-bubble-decoration-tray-thumb.webp',
+    titleEn: 'Round Bubble Tray',
+    titleHi: 'राउंड बबल ट्रे',
+    altEn: 'Rosette cream spherical edge Round Bubble Jasmonite decoration tray',
+    altHi: 'रोसेट गोल बबल किनारे वाली जैस्मोनाइट सजावटी ट्रे',
+  },
+  {
+    slug: 'floral-candles-assorted',
+    src: '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-floral-candles-assorted-pastel-thumb.webp',
+    titleEn: 'Assorted Floral Candles',
+    titleHi: 'रंग-बिरंगी फूल मोमबत्तियां',
+    altEn: 'Rosette assorted pastel floral handcrafted soy candles gift set',
+    altHi: 'रोसेट रंग-बिरंगी फूलों वाली हस्तनिर्मित सोया मोमबत्तियां',
+  },
 ];
 
-export function Hero({ locale, dict, slides }: HeroProps) {
-  const slideImages = slides && slides.length > 0 ? slides : DEFAULT_HERO_SLIDES;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (isPaused || slideImages.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slideImages.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isPaused, slideImages.length]);
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
-    if (touchStartX.current === null || slideImages.length <= 1) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(deltaX) < 40) return;
-    if (deltaX < 0) {
-      setActiveIndex((prev) => (prev + 1) % slideImages.length);
-    } else {
-      setActiveIndex((prev) => (prev - 1 + slideImages.length) % slideImages.length);
-    }
-  };
+export function Hero({ locale, dict }: HeroProps) {
+  const isHi = locale === 'hi';
 
   return (
     <section
-      className="relative overflow-hidden bg-cream py-12 md:py-20 lg:py-24 border-b border-forest/15 min-h-[540px] md:min-h-[600px] flex items-center"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      aria-roledescription="carousel"
+      className="relative overflow-hidden bg-cream py-12 md:py-16 lg:py-20 border-b border-forest/15"
       aria-label="Merge Eco-Friendly Hero Showcase"
     >
-      {/* Background Auto-Rotating Hero Image Slides (Left side open for heading overlay) */}
-      <div className="absolute inset-0 z-0">
-        {slideImages.map((src, idx) => (
-          <div
-            key={src}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}
-            aria-hidden={idx !== activeIndex}
-          >
-            <Image
-              src={src}
-              alt={`Merge Eco-Friendly & Rosette showcase slide ${idx + 1}`}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
-              className="object-cover object-right md:object-center"
-            />
-          </div>
-        ))}
-        {/* Subtle left-side scrim on mobile/tablet so text stays sharp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-cream/95 via-cream/85 to-cream/15 lg:from-cream/80 lg:via-cream/40 lg:to-transparent pointer-events-none" />
-      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-warm border border-forest/20 shadow-sm text-forest-dark text-xs sm:text-sm font-semibold tracking-wide">
+              <span className="w-2 h-2 rounded-full bg-earth" />
+              <span>{dict.hero.badge}</span>
+            </div>
 
-      {/* Existing Heading Text Layered on Left */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="max-w-2xl space-y-6 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-warm/95 border border-forest/25 shadow-sm text-forest-dark text-xs sm:text-sm font-semibold tracking-wide">
-            <span className="w-2 h-2 rounded-full bg-earth animate-ping" />
-            <span>{dict.hero.badge}</span>
-          </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-black text-forest-dark tracking-tight leading-[1.12]">
+              {dict.hero.headline}
+            </h1>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-black text-forest-dark tracking-tight leading-[1.12]">
-            {dict.hero.headline}
-          </h1>
+            <p className="text-base sm:text-lg text-ink leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              {dict.hero.subtext}
+            </p>
 
-          <p className="text-base sm:text-lg md:text-xl text-ink leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            {dict.hero.subtext}
-          </p>
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+              <Link
+                href={`/${locale}/products`}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-bold text-cream bg-forest hover:bg-forest-dark shadow-kraft hover:shadow-kraft-lg hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+              >
+                <span>{dict.hero.shopBtn}</span>
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+              <a
+                href={getInstagramProfileUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-bold text-forest-dark bg-cream-warm hover:bg-forest/10 border-2 border-forest/20 shadow-sm hover:shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+              >
+                <Instagram className="w-5 h-5 text-earth" />
+                <span>{dict.hero.instaBtn}</span>
+              </a>
+            </div>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-            <Link
-              href={`/${locale}/candles`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-bold text-cream bg-forest hover:bg-forest-dark shadow-kraft hover:shadow-kraft-lg hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
-            >
-              <span>{dict.hero.shopBtn}</span>
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a
-              href={getInstagramProfileUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-bold text-forest-dark bg-cream-warm/95 hover:bg-forest/10 border-2 border-forest/25 shadow-sm hover:shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
-            >
-              <Instagram className="w-5 h-5 text-earth" />
-              <span>{dict.hero.instaBtn}</span>
-            </a>
+            {/* Trust Badges */}
+            <div className="pt-5 border-t border-forest/15 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream-light border border-forest/15 shadow-sm">
+                <ShieldCheck className="w-5 h-5 text-forest shrink-0" />
+                <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.cups}</span>
+              </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream-light border border-forest/15 shadow-sm">
+                <Leaf className="w-5 h-5 text-earth shrink-0" />
+                <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.plasticFree}</span>
+              </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream-light border border-forest/15 shadow-sm">
+                <Heart className="w-5 h-5 text-earth shrink-0" />
+                <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.local}</span>
+              </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream-light border border-forest/15 shadow-sm">
+                <span className="w-2.5 h-2.5 rounded-full bg-forest shrink-0" />
+                <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.community}</span>
+              </div>
+            </div>
           </div>
 
-          {/* Badges Bar */}
-          <div className="pt-6 border-t border-forest/15 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream/90 border border-forest/15 shadow-sm">
-              <ShieldCheck className="w-5 h-5 text-forest shrink-0" />
-              <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.cups}</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream/90 border border-forest/15 shadow-sm">
-              <Leaf className="w-5 h-5 text-earth shrink-0" />
-              <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.plasticFree}</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream/90 border border-forest/15 shadow-sm">
-              <Heart className="w-5 h-5 text-earth shrink-0" />
-              <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.local}</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream/90 border border-forest/15 shadow-sm">
-              <span className="w-2.5 h-2.5 rounded-full bg-forest shrink-0" />
-              <span className="text-xs font-bold text-forest-dark leading-tight">{dict.hero.stats.community}</span>
+          {/* Right Product Bento Grid: 2x3 mobile/tablet, 3x2 desktop */}
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              {HERO_TILES.map((tile, idx) => (
+                <Link
+                  key={tile.slug}
+                  href={`/${locale}/products/${tile.slug}`}
+                  className="group relative aspect-square overflow-hidden rounded-2xl border border-forest/15 bg-cream-light shadow-sm hover:shadow-kraft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                >
+                  <Image
+                    src={tile.src}
+                    alt={isHi ? tile.altHi : tile.altEn}
+                    width={600}
+                    height={600}
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 42vw, 210px"
+                    priority={idx < 3}
+                    loading={idx >= 3 ? 'lazy' : undefined}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 py-2.5 pointer-events-none">
+                    <span className="block text-[11px] sm:text-xs font-semibold text-cream line-clamp-1">
+                      {isHi ? tile.titleHi : tile.titleEn}
+                    </span>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
       </div>
-
-      {/* Slider Dots */}
-      {slideImages.length > 1 && (
-        <div
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-cream/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-forest/20 shadow-sm"
-          role="tablist"
-          aria-label="Hero slide pagination"
-        >
-          {slideImages.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              role="tab"
-              aria-selected={idx === activeIndex}
-              aria-label={`Slide ${idx + 1}`}
-              onClick={() => setActiveIndex(idx)}
-              className={`h-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
-                idx === activeIndex ? 'w-7 bg-forest' : 'w-2.5 bg-forest/30 hover:bg-forest/50'
-              }`}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }

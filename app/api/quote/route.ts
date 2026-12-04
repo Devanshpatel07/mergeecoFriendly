@@ -7,7 +7,7 @@ const quoteSchema = z.object({
   businessName: z.string().optional(),
   phone: z.string().min(10, 'Valid phone number is required'),
   email: z.string().email().optional().or(z.literal('')),
-  category: z.enum(['Paper Cups', 'Handmade Soaps', 'Handmade Candles', 'Wholesale Combo']),
+  category: z.enum(['Paper Cups', 'Rosette - Candles', 'Rosette - Home Decor', 'Rosette - Soaps', 'Wholesale Combo']),
   quantityRange: z.string().min(1, 'Quantity range is required'),
   message: z.string().optional(),
   honeypot: z.string().max(0, 'Spam detected').optional(),
@@ -105,7 +105,7 @@ Timestamp: ${new Date().toISOString()}
             <p><strong>Message:</strong></p>
             <blockquote style="background: #fff; padding: 12px; border-left: 4px solid #9370DB;">${safe.message}</blockquote>
             <hr style="border: none; border-top: 1px solid #ccc; margin: 20px 0;" />
-            <p style="font-size: 11px; color: #666;">This inquiry was submitted from mergeecofriendlypvtltd.com</p>
+            <p style="font-size: 11px; color: #666;">This inquiry was submitted from mergeecofriendly.vercel.app</p>
           </div>
         `,
       });

@@ -1,9 +1,13 @@
-export type ProductCategory = 'cups' | 'soaps' | 'candles';
+export type ProductBrand = 'rosette' | 'merge';
+export type ProductCategory = 'paper-cups' | 'candles' | 'home-decor' | 'soaps';
 
 export interface Product {
   slug: string;
   category: ProductCategory;
-  brand?: string;
+  brand: ProductBrand;
+  brandLabel?: string;
+  parentCategory?: 'rosette';
+  photoComingSoon?: boolean;
   name: {
     en: string;
     hi: string;
@@ -83,7 +87,12 @@ export interface QuoteFormData {
   businessName?: string;
   phone: string;
   email?: string;
-  category: 'Paper Cups' | 'Handmade Soaps' | 'Handmade Candles' | 'Wholesale Combo';
+  category:
+    | 'Paper Cups'
+    | 'Rosette - Candles'
+    | 'Rosette - Home Decor'
+    | 'Rosette - Soaps'
+    | 'Wholesale Combo';
   quantityRange: string;
   message?: string;
   honeypot?: string;

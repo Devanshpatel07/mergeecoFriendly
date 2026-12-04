@@ -103,36 +103,38 @@ export function Footer({ locale, dict }: FooterProps) {
               <Leaf className="w-4 h-4 text-leaf" />
               {dict.footer.products}
             </h3>
-            <ul className="space-y-2.5 text-sm text-cream/80">
+            <ul className="space-y-2 text-sm text-cream/85">
               <li>
-                <Link href={`/${locale}/products/250ml-paper-cup`} className="hover:text-leaf transition-colors font-medium text-cream">
-                  ★ 250 ml Paper Cup (Food-Grade)
+                <Link href={`/${locale}/products`} className="hover:text-leaf-light transition-colors font-semibold text-cream">
+                  {dict.catalog.allProductsTab}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/candles`} className="hover:text-leaf-light transition-colors">
-                  {dict.nav.candles} (Rosette)
+                <Link href={`/${locale}/products/paper-cups`} className="hover:text-leaf-light transition-colors">
+                  {dict.nav.paperCups}
                 </Link>
               </li>
-              <li>
-                <Link href={`/${locale}/products?category=decor`} className="hover:text-leaf-light transition-colors">
-                  {dict.catalog.groupDecor} (Rosette)
+              <li className="pt-1">
+                <Link href={`/${locale}/products/rosette`} className="hover:text-leaf-light transition-colors font-semibold text-cream">
+                  {dict.nav.rosette}
                 </Link>
-              </li>
-              <li>
-                <Link href={`/${locale}/soaps`} className="hover:text-leaf-light transition-colors">
-                  {dict.nav.soaps} (Rosette)
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${locale}/glass`} className="hover:text-leaf-light transition-colors">
-                  {dict.nav.glass}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${locale}/products`} className="hover:text-leaf-light transition-colors text-leaf-light font-semibold">
-                  View Full Catalog →
-                </Link>
+                <ul className="mt-1.5 ml-2.5 pl-3 border-l border-cream/25 space-y-1.5 text-cream/80">
+                  <li>
+                    <Link href={`/${locale}/products/rosette/candles`} className="hover:text-leaf-light transition-colors">
+                      {dict.nav.candles}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={`/${locale}/products/rosette/home-decor`} className="hover:text-leaf-light transition-colors">
+                      {dict.nav.homeDecor}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={`/${locale}/products/rosette/soaps`} className="hover:text-leaf-light transition-colors">
+                      {dict.nav.soaps}
+                    </Link>
+                  </li>
+                </ul>
               </li>
             </ul>
           </div>

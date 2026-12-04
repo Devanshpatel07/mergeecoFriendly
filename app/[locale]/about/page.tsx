@@ -4,13 +4,28 @@ import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
 import { WomenSection } from '@/components/WomenSection';
 import { BulkOrderCTA } from '@/components/BulkOrderCTA';
+import { buildPageMetadata } from '@/lib/seo';
 import { Users, Leaf, Target, MapPin, ShieldCheck, Flame } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'About Us — Women-Led Sustainable Manufacturing in Bhopal',
-  description:
-    'Learn about Merge Eco-Friendly Pvt. Ltd., our Bhopal women-led manufacturing unit story, Rosette soaps & candles, and vision for Zero Plastic sustainable livelihoods.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  return buildPageMetadata({
+    locale,
+    path: '/about',
+    title:
+      locale === 'hi'
+        ? 'हमारे बारे में — भोपाल में महिला-नेतृत्व वाला टिकाऊ विनिर्माण'
+        : 'About Us — Women-Led Sustainable Manufacturing in Bhopal',
+    description:
+      locale === 'hi'
+        ? 'मर्ज इको-फ्रेंडली प्रा. लि., हमारी भोपाल महिला-संचालित विनिर्माण इकाई, रोसेट हस्तशिल्प और पर्यावरण-अनुकूल आजीविका के बारे में जानें।'
+        : 'Learn about Merge Eco-Friendly Pvt. Ltd., our Bhopal women-led manufacturing unit story, Rosette soaps & candles, and vision for eco-friendly sustainable livelihoods.',
+  });
+}
 
 export default function AboutPage({ params }: { params: { locale: string } }) {
   const locale = params.locale === 'hi' ? 'hi' : 'en';
@@ -21,6 +36,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
     <div className="py-12 md:py-20 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           badge={isHi ? 'हमारी कहानी और उद्देश्य' : 'Our Story & Purpose'}
           title={dict.nav.about}
           subtitle={
@@ -42,29 +58,29 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                     : 'Headquartered in Bhopal, Madhya Pradesh, India'}
                 </span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-serif font-black text-forest-dark leading-tight max-w-3xl">
+              <h2 className="text-3xl sm:text-4xl font-serif font-black text-forest-dark leading-tight max-w-3xl">
                 {isHi
-                  ? 'शून्य प्लास्टिक (Zero Plastic) विकल्प और रोसेट हस्तशिल्प'
-                  : 'Pioneering Zero Plastic Disposables & Rosette Artisan Care'}
-              </h3>
+                  ? 'पर्यावरण-अनुकूल (Eco-Friendly) विकल्प और रोसेट हस्तशिल्प'
+                  : 'Pioneering Eco-Friendly Disposables & Rosette Artisan Care'}
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-forest/15">
               <div className="space-y-3">
-                <h4 className="font-serif font-bold text-xl text-forest-dark">
+                <h3 className="font-serif font-bold text-xl text-forest-dark">
                   {isHi ? 'हमारा संस्थापक उद्देश्य' : 'Our Founding Mission'}
-                </h4>
+                </h3>
                 <p className="text-base text-ink leading-relaxed">
                   {isHi
-                    ? 'मर्ज इको-फ्रेंडली प्रा. लि. की स्थापना दो मुख्य लक्ष्यों के साथ की गई: शहरी कैटरिंग और कैफे में भरोसेमंद शून्य प्लास्टिक (Zero Plastic) पेपर कप प्रदान करना, तथा भोपाल की महिलाओं के लिए सम्मानजनक कौशल और आजीविका के अवसर तैयार करना।'
-                    : 'Merge Eco-Friendly Pvt. Ltd. was founded to address two pressing challenges: replacing single-use waste across urban catering and cafés with dependable Zero Plastic solutions, and building dignifying, skilled manufacturing livelihoods for women in Bhopal.'}
+                    ? 'मर्ज इको-फ्रेंडली प्रा. लि. की स्थापना दो मुख्य लक्ष्यों के साथ की गई: शहरी कैटरिंग और कैफे में भरोसेमंद पर्यावरण-अनुकूल पेपर कप प्रदान करना, तथा भोपाल की महिलाओं के लिए सम्मानजनक कौशल और आजीविका के अवसर तैयार करना।'
+                    : 'Merge Eco-Friendly Pvt. Ltd. was founded to address two pressing challenges: replacing single-use waste across urban catering and cafés with dependable eco-friendly solutions, and building dignifying, skilled manufacturing livelihoods for women in Bhopal.'}
                 </p>
               </div>
 
               <div className="space-y-3">
-                <h4 className="font-serif font-bold text-xl text-forest-dark">
+                <h3 className="font-serif font-bold text-xl text-forest-dark">
                   {isHi ? 'विनिर्माण इकाई एवं रोसेट स्टूडियो' : 'Manufacturing Unit & Rosette Studio'}
-                </h4>
+                </h3>
                 <p className="text-base text-ink leading-relaxed">
                   {isHi
                     ? 'शाहपुरा, त्रिलंगा स्थित हमारी विनिर्माण इकाई में सटीक स्वचालित पेपर कप मशीनें संचालित होती हैं। साथ ही हमारे ब्रांड Rosette के अंतर्गत स्थानीय महिला कारीगर प्राकृतिक साबुन और सजावटी मोमबत्तियां हस्तनिर्मित करती हैं।'
@@ -79,7 +95,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                 <ShieldCheck className="w-6 h-6 text-earth mx-auto mb-2" />
                 <span className="font-serif font-bold text-2xl text-forest-dark block">100%</span>
                 <span className="text-xs font-medium text-ink">
-                  {isHi ? 'शून्य प्लास्टिक फूड-ग्रेड मानक' : 'Food-Grade Zero Plastic Standards'}
+                  {isHi ? 'पर्यावरण-अनुकूल फूड-ग्रेड मानक' : 'Food-Grade Eco-Friendly Standards'}
                 </span>
               </div>
               <div className="p-5 rounded-2xl bg-cream-warm border border-forest/15">
@@ -104,21 +120,21 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
 
         {/* Core Values */}
         <div className="mb-20">
-          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mb-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mb-8 text-center">
             {isHi ? 'हमारे मूल सिद्धांत' : 'Our Guiding Principles'}
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-8 rounded-3xl bg-cream-light border border-forest/15 shadow-kraft">
               <div className="w-12 h-12 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mb-4">
                 <Leaf className="w-6 h-6" />
               </div>
-              <h4 className="font-serif font-bold text-xl text-forest-dark mb-2">
-                {isHi ? 'शून्य प्लास्टिक स्थिरता' : 'Zero Plastic Sustainability'}
-              </h4>
+              <h3 className="font-serif font-bold text-xl text-forest-dark mb-2">
+                {isHi ? 'पर्यावरण-अनुकूल स्थिरता' : 'Eco-Friendly Sustainability'}
+              </h3>
               <p className="text-sm text-ink leading-relaxed">
                 {isHi
-                  ? 'प्रत्येक उत्पाद श्रेणी में शून्य प्लास्टिक की प्रतिबद्धता — प्रमाणित रिसाइकिल योग्य पेपर और प्राकृतिक सामग्री।'
-                  : 'Zero Plastic commitment across every product line. We prioritize certified recyclable virgin paper and responsible crafting.'}
+                  ? 'प्रत्येक उत्पाद श्रेणी में पर्यावरण-अनुकूल प्रतिबद्धता — प्रमाणित रिसाइकिल योग्य पेपर और प्राकृतिक सामग्री।'
+                  : 'Eco-friendly commitment across every product line. We prioritize certified recyclable virgin paper and responsible crafting.'}
               </p>
             </div>
 
@@ -126,9 +142,9 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
               <div className="w-12 h-12 rounded-2xl bg-earth/10 text-earth flex items-center justify-center mb-4">
                 <Users className="w-6 h-6" />
               </div>
-              <h4 className="font-serif font-bold text-xl text-forest-dark mb-2">
+              <h3 className="font-serif font-bold text-xl text-forest-dark mb-2">
                 {isHi ? 'महिला आर्थिक सशक्तिकरण' : "Women's Economic Agency"}
-              </h4>
+              </h3>
               <p className="text-sm text-ink leading-relaxed">
                 {isHi
                   ? 'हमारी विनिर्माण इकाई में स्वचालित मशीनों का प्रशिक्षण, उचित वेतन और सुरक्षित कार्य संस्कृति प्रदान की जाती है।'
@@ -140,9 +156,9 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
               <div className="w-12 h-12 rounded-2xl bg-forest/10 text-forest-dark flex items-center justify-center mb-4">
                 <Target className="w-6 h-6" />
               </div>
-              <h4 className="font-serif font-bold text-xl text-forest-dark mb-2">
+              <h3 className="font-serif font-bold text-xl text-forest-dark mb-2">
                 {isHi ? 'बी2बी विश्वसनीयता' : 'B2B Reliability'}
-              </h4>
+              </h3>
               <p className="text-sm text-ink leading-relaxed">
                 {isHi
                   ? 'कैटरिंग, हॉस्पिटैलिटी और रोसेट उपहार साझेदारों के लिए समय पर आपूर्ति, उच्च गुणवत्ता और पारदर्शी बिलिंग।'

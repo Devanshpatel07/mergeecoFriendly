@@ -1,9 +1,8 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { getDictionary } from '@/lib/i18n';
-import { getAllCatalogProducts, getHeroSlidesFromDisk } from '@/lib/catalog-scanner';
 import { Hero } from '@/components/Hero';
 import { CategoryCards } from '@/components/CategoryCards';
-import { BrandShowcase } from '@/components/BrandShowcase';
 import { FeaturedProduct } from '@/components/FeaturedProduct';
 import { WomenSection } from '@/components/WomenSection';
 import { FactoryGallery } from '@/components/FactoryGallery';
@@ -14,8 +13,30 @@ import { InstagramGrid } from '@/components/InstagramGrid';
 import { HowToOrder } from '@/components/HowToOrder';
 import { QuoteForm } from '@/components/QuoteForm';
 import { SectionHeading } from '@/components/SectionHeading';
-import { getLocalBusinessJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getLocalBusinessJsonLd } from '@/lib/seo';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  return buildPageMetadata({
+    locale,
+    path: '',
+    title:
+      locale === 'hi'
+        ? 'मर्ज इको-फ्रेंडली प्रा. लि. — 250 मिली पेपर कप, रोसेट प्राकृतिक साबुन एवं मोमबत्तियां'
+        : 'Merge Eco-Friendly Pvt. Ltd. — Paper Cups, Rosette Natural Soaps & Candles | Bhopal',
+    description:
+      locale === 'hi'
+        ? 'भोपाल की महिलाओं द्वारा संचालित विनिर्माण इकाई। पर्यावरण-अनुकूल 250 मिली फूड-ग्रेड पेपर कप, रोसेट हस्तनिर्मित मोमबत्तियां, जैस्मोनाइट होम डेकोर और प्राकृतिक साबुन।'
+        : 'Women-led eco-friendly manufacturing unit in Bhopal, India. Eco-friendly 250 ml food-grade paper cups alongside Rosette handcrafted candles, Jasmonite home decor, and natural soaps.',
+    imagePath:
+      '/images/website-ready-images/01_Hero_Images/roshat-hero-candles-collection.webp',
+  });
+}
 
 export default function HomePage({
   params,
@@ -25,8 +46,6 @@ export default function HomePage({
   const locale = params.locale || 'en';
   const dict = getDictionary(locale);
   const jsonLd = getLocalBusinessJsonLd();
-  const heroSlides = getHeroSlidesFromDisk();
-  const catalogProducts = getAllCatalogProducts();
 
   return (
     <>
@@ -36,16 +55,13 @@ export default function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 2. Hero Auto-Rotating Slider */}
-      <Hero locale={locale} dict={dict} slides={heroSlides} />
+      {/* Hero Product Bento Grid */}
+      <Hero locale={locale} dict={dict} />
 
-      {/* 3. Product Categories (3 Cards) */}
+      {/* Product Collections by Parent/Child Category */}
       <CategoryCards locale={locale} dict={dict} />
 
-      {/* 3b. Brand Collections Grouped by Category + Glass Coming Soon Teaser */}
-      <BrandShowcase products={catalogProducts} locale={locale} dict={dict} />
-
-      {/* 4. Featured Product: 250 ml Paper Cup */}
+      {/* Featured Product: 250 ml Paper Cup */}
       <FeaturedProduct locale={locale} dict={dict} />
 
       {/* 5. Made by Women of Bhopal */}

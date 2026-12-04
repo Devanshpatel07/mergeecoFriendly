@@ -3,14 +3,30 @@ import { Metadata } from 'next';
 import { getDictionary } from '@/lib/i18n';
 import { SectionHeading } from '@/components/SectionHeading';
 import { QuoteForm } from '@/components/QuoteForm';
+import { buildPageMetadata } from '@/lib/seo';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Youtube } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 import { getInstagramProfileUrl, getYouTubeUrl } from '@/lib/instagram';
 
-export const metadata: Metadata = {
-  title: 'Contact Us — Orders & Wholesale Inquiries | Bhopal',
-  description: 'Connect with Merge Eco-Friendly Pvt. Ltd. in Bhopal. Request wholesale quotes for 250 ml paper cups, natural soaps, or chat directly with us on WhatsApp.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  return buildPageMetadata({
+    locale,
+    path: '/contact',
+    title:
+      locale === 'hi'
+        ? 'संपर्क करें — ऑर्डर एवं थोक पूछताछ | भोपाल'
+        : 'Contact Us — Orders & Wholesale Inquiries | Bhopal',
+    description:
+      locale === 'hi'
+        ? 'भोपाल स्थित मर्ज इको-फ्रेंडली प्रा. लि. से जुड़ें। पेपर कप, रोसेट मोमबत्तियां और होम डेकोर के थोक कोटेशन के लिए अनुरोध करें या व्हाट्सएप पर चैट करें।'
+        : 'Connect with Merge Eco-Friendly Pvt. Ltd. in Bhopal. Request wholesale quotes for 250 ml paper cups, Rosette candles and home decor, or chat directly on WhatsApp.',
+  });
+}
 
 export default function ContactPage({ params }: { params: { locale: string } }) {
   const locale = params.locale || 'en';
@@ -20,6 +36,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
     <div className="py-12 md:py-20 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           badge="Direct Inquiries"
           title={dict.nav.contact}
           subtitle="Reach out for wholesale quotes, customized paper cup printing, or local Bhopal delivery schedules."

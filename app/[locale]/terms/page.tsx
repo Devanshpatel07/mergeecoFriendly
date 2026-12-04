@@ -1,11 +1,25 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { SectionHeading } from '@/components/SectionHeading';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions — Merge Eco-Friendly Pvt. Ltd.',
-  description: 'Commercial terms of supply, wholesale orders, dispatch, payments, and warranties for paper cups and eco-friendly products in Bhopal, India.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  return buildPageMetadata({
+    locale,
+    path: '/terms',
+    title:
+      locale === 'hi'
+        ? 'नियम एवं शर्तें — मर्ज इको-फ्रेंडली प्रा. लि.'
+        : 'Terms & Conditions — Merge Eco-Friendly Pvt. Ltd.',
+    description:
+      'Commercial terms of supply, wholesale orders, dispatch, payments, and warranties for paper cups and eco-friendly products in Bhopal, India.',
+  });
+}
 
 export default function TermsPage({ params }: { params: { locale: string } }) {
   const locale = params.locale || 'en';
@@ -14,6 +28,7 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
     <div className="py-12 md:py-20 bg-cream">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           badge="Commercial Terms"
           title="Terms & Conditions"
           subtitle="Governing supply, ordering, payments, and deliveries. Jurisdiction: Bhopal, Madhya Pradesh."
@@ -34,7 +49,7 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
               2. Products & Specifications
             </h3>
             <ul className="list-disc pl-5 space-y-2 text-sm text-ink">
-              <li><strong>Paper Cups (250 ml):</strong> Manufactured from certified Zero Plastic food-grade virgin paperboard suitable for hot and cold beverages (up to 95°C). All dimensions (92mm height, 75mm top diameter, 53mm bottom diameter) are subject to standard manufacturing tolerances (±2%).</li>
+              <li><strong>Paper Cups (250 ml):</strong> Manufactured from certified eco-friendly food-grade virgin paperboard suitable for hot and cold beverages (up to 95°C). All dimensions (92mm height, 75mm top diameter, 53mm bottom diameter) are subject to standard manufacturing tolerances (±2%).</li>
               <li><strong>Custom Branding:</strong> Custom logo printing on paper cups requires high-resolution vector artwork (AI/EPS/PDF) and minimum run confirmation (10,000 units). Production begins upon written artwork approval.</li>
               <li><strong>Rosette Handmade Soaps &amp; Candles:</strong> Being handcrafted in small batches in Bhopal under our Rosette brand, minor natural variations in soap bar texture, natural scent intensity, and hand-cut weights (approx. 100g ±5%) are hallmarks of authentic artisanal production.</li>
             </ul>

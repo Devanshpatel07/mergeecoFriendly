@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Coffee, Droplets, Flame, Home } from 'lucide-react';
 import { SectionHeading } from '@/components/SectionHeading';
+import { ComingSoonBanner } from '@/components/ComingSoonBanner';
 
 interface CategoryCardsProps {
   locale: string;
@@ -12,59 +13,70 @@ interface CategoryCardsProps {
 export function CategoryCards({ locale, dict }: CategoryCardsProps) {
   const categories = [
     {
-      id: 'cups',
+      id: 'paper-cups',
+      parentLabel: 'Merge Eco-Friendly',
       title: dict.categories.cups.title,
       desc: dict.categories.cups.desc,
       cta: dict.categories.cups.cta,
-      href: `/${locale}/products?category=cups`,
-      image: '/images/products/paper-cup-250ml.webp',
+      href: `/${locale}/products/paper-cups`,
       icon: Coffee,
-      color: 'forest',
-      badge: 'Main Manufacturer',
-    },
-    {
-      id: 'soaps',
-      title: dict.categories.soaps.title,
-      desc: dict.categories.soaps.desc,
-      cta: dict.categories.soaps.cta,
-      href: `/${locale}/soaps`,
-      image: '/images/products/soap-neem-tulsi.webp',
-      icon: Droplets,
-      color: 'earth',
-      badge: 'Rosette Bath Care',
+      badge: dict.nav.paperCups,
+      banner: {
+        title: dict.catalog.photoComingSoon,
+        subtitle: dict.catalog.cupBannerSubtitle,
+        icon: 'cup' as const,
+      },
     },
     {
       id: 'candles',
+      parentLabel: dict.nav.rosette,
       title: dict.categories.candles.title,
       desc: dict.categories.candles.desc,
       cta: dict.categories.candles.cta,
-      href: `/${locale}/candles`,
-      image: '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-rose-pillar-candle-blush-pink-thumb.webp',
+      href: `/${locale}/products/rosette/candles`,
+      image:
+        '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-rose-pillar-candle-blush-pink-thumb.webp',
       icon: Flame,
-      color: 'leaf',
-      badge: 'Rosette Candles',
+      badge: `${dict.nav.rosette} • ${dict.nav.candles}`,
     },
     {
-      id: 'decor',
+      id: 'home-decor',
+      parentLabel: dict.nav.rosette,
       title: dict.categories.decor?.title || 'Rosette Jasmonite Home Decor',
-      desc: dict.categories.decor?.desc || 'Handcrafted Jasmonite trinket trays, carved plates, and seasonal sculptures.',
+      desc:
+        dict.categories.decor?.desc ||
+        'Handcrafted Jasmonite trinket trays, carved platters, and seasonal pieces.',
       cta: dict.categories.decor?.cta || 'View Home Decor',
-      href: `/${locale}/products?category=decor`,
+      href: `/${locale}/products/rosette/home-decor`,
       image:
         '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/thumbnails-600x600/roshat-starfish-trinket-tray-thumb.webp',
       icon: Home,
-      color: 'forest',
-      badge: 'Rosette Home Decor',
+      badge: `${dict.nav.rosette} • ${dict.nav.homeDecor}`,
+    },
+    {
+      id: 'soaps',
+      parentLabel: dict.nav.rosette,
+      title: dict.categories.soaps.title,
+      desc: dict.categories.soaps.desc,
+      cta: dict.categories.soaps.cta,
+      href: `/${locale}/products/rosette/soaps`,
+      icon: Droplets,
+      badge: dict.catalog.comingSoonStatus,
+      banner: {
+        title: dict.catalog.soapsEmptyTitle,
+        subtitle: dict.catalog.soapsComingSoonSubtitle,
+        icon: 'droplet' as const,
+      },
     },
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-cream">
+    <section className="py-16 md:py-24 bg-cream border-b border-forest/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="Product Portfolio"
-          title={dict.categories.title}
-          subtitle={dict.categories.subtitle}
+          badge={dict.catalog.brandSectionBadge}
+          title={dict.catalog.brandSectionTitle}
+          subtitle={dict.catalog.brandSectionSubtitle}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
@@ -73,41 +85,58 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
             return (
               <div
                 key={cat.id}
-                className="group relative rounded-3xl bg-cream-light border border-forest/15 overflow-hidden shadow-kraft hover:shadow-kraft-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+                className="group relative rounded-3xl bg-cream-light border border-forest/15 overflow-hidden shadow-kraft hover:shadow-kraft-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
               >
-                {/* 1:1 Image Slot */}
-                <div className="relative aspect-square w-full overflow-hidden bg-cream-warm">
-                  <Image
-                    src={cat.image}
-                    alt={cat.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 380px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                {/* 4:3 Image or ComingSoonBanner Slot */}
+                {cat.banner ? (
+                  <ComingSoonBanner
+                    title={cat.banner.title}
+                    subtitle={cat.banner.subtitle}
+                    icon={cat.banner.icon}
+                    badge={cat.badge}
+                    ratio="4/3"
+                    className="rounded-none border-0 shadow-none"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-cream/95 text-forest border border-forest/20 shadow-sm">
-                      {cat.badge}
-                    </span>
+                ) : (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream-warm">
+                    <Image
+                      src={cat.image!}
+                      alt={cat.title}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
+                        {cat.badge}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Content */}
-                <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                <div className="p-6 flex flex-col flex-grow justify-between">
                   <div>
-                    <div className="w-10 h-10 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-9 h-9 rounded-xl bg-forest/10 text-forest flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-earth">
+                        {cat.parentLabel}
+                      </span>
                     </div>
-                    <h3 className="text-2xl font-serif font-bold text-forest-dark tracking-tight mb-2 group-hover:text-forest transition-colors">
+                    <h3 className="text-xl font-serif font-bold text-forest-dark tracking-tight mb-2 group-hover:text-forest transition-colors">
                       {cat.title}
                     </h3>
-                    <p className="text-sm text-ink-muted leading-relaxed mb-6">
+                    <p className="text-sm text-ink-muted leading-relaxed mb-5">
                       {cat.desc}
                     </p>
                   </div>
 
                   <Link
                     href={cat.href}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-earth hover:text-earth-dark group-hover:translate-x-1 transition-all"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-earth hover:text-earth-dark group-hover:translate-x-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest rounded-lg"
                   >
                     <span>{cat.cta}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -116,6 +145,24 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
               </div>
             );
           })}
+        </div>
+
+        {/* Parent Hub Quick Links */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href={`/${locale}/products/rosette`}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-forest-dark bg-cream-warm hover:bg-forest/10 border border-forest/20 transition-all"
+          >
+            <span>{dict.catalog.browseRosetteCta}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href={`/${locale}/products`}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-cream bg-forest hover:bg-forest-dark shadow-sm transition-all"
+          >
+            <span>{dict.catalog.allProductsTab}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

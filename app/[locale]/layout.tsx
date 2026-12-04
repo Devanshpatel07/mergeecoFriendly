@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingOrderBar } from '@/components/FloatingOrderBar';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/seo';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -28,8 +29,8 @@ export async function generateMetadata({
     : 'Merge Eco-Friendly Pvt. Ltd. — Paper Cups, Rosette Natural Soaps & Candles | Bhopal';
 
   const description = isHindi
-    ? 'भोपाल की महिलाओं द्वारा संचालित पर्यावरण-अनुकूल विनिर्माण इकाई। शून्य प्लास्टिक 250 मिली फूड-ग्रेड पेपर कप, रोसेट हस्तनिर्मित साबुन और रोसेट सोया वैक्स मोमबत्तियां।'
-    : 'Women-led eco-friendly manufacturing unit in Bhopal, India. Certified Zero Plastic 250 ml food-grade paper cups, Rosette cold-process natural soaps, and Rosette soy wax candles.';
+    ? 'भोपाल की महिलाओं द्वारा संचालित पर्यावरण-अनुकूल विनिर्माण इकाई। पर्यावरण-अनुकूल 250 मिली फूड-ग्रेड पेपर कप, रोसेट हस्तनिर्मित साबुन और रोसेट सोया वैक्स मोमबत्तियां।'
+    : 'Women-led eco-friendly manufacturing unit in Bhopal, India. Eco-friendly 250 ml food-grade paper cups, Rosette cold-process natural soaps, and Rosette soy wax candles.';
 
   return {
     title: {
@@ -45,40 +46,19 @@ export async function generateMetadata({
       'rosette soy wax candles madhya pradesh',
       'women led manufacturing unit bhopal',
       'merge eco friendly pvt ltd',
-      'zero plastic disposables',
+      'eco friendly disposables',
       'eco friendly tableware bhopal',
     ],
     authors: [{ name: 'Merge Eco-Friendly Pvt. Ltd.' }],
     creator: 'Merge Eco-Friendly Pvt. Ltd.',
-    metadataBase: new URL('https://mergeecofriendlypvtltd.com'),
-    alternates: {
-      canonical: `https://mergeecofriendlypvtltd.com/${locale}`,
-      languages: {
-        en: 'https://mergeecofriendlypvtltd.com/en',
-        hi: 'https://mergeecofriendlypvtltd.com/hi',
-      },
-    },
+    metadataBase: new URL(SITE_URL),
     openGraph: {
       type: 'website',
       locale: isHindi ? 'hi_IN' : 'en_IN',
-      url: `https://mergeecofriendlypvtltd.com/${locale}`,
-      title,
-      description,
       siteName: 'Merge Eco-Friendly Pvt. Ltd.',
-      images: [
-        {
-          url: '/images/logo/logo-square.png',
-          width: 1024,
-          height: 1024,
-          alt: 'Merge Eco-Friendly Pvt. Ltd. Bhopal',
-        },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
-      images: ['/images/logo/logo-square.png'],
     },
     icons: {
       icon: [
@@ -121,8 +101,12 @@ export default function LocaleLayout({
         <Footer locale={locale} dict={dict} />
         <FloatingOrderBar locale={locale} />
 
-        <Analytics />
-        <SpeedInsights />
+        {Boolean(process.env.VERCEL) && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

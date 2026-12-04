@@ -44,17 +44,17 @@ export function CatalogProductCard({
           height={600}
           loading="lazy"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
-          alt={`${product.name} handmade by ${product.brand}`}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          alt={`${product.name} handmade by ${product.brandLabel}`}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
 
         {/* Brand Pill */}
         <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
-          {product.brand}
+          {product.brandLabel}
         </span>
 
-        {/* Optional Golden Coming Soon Ribbon (for upcoming glass products) */}
-        {(showComingSoonRibbon || (product.category === 'glass' && product.price === null)) && (
+        {/* Optional Golden Coming Soon Ribbon */}
+        {showComingSoonRibbon && (
           <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-gold-light text-forest-deep shadow-md border border-gold-dark/30 uppercase tracking-wide">
             {comingSoonLabel}
           </span>

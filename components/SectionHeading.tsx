@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   className?: string;
   titleClassName?: string;
   light?: boolean;
+  as?: 'h1' | 'h2';
 }
 
 export function SectionHeading({
@@ -19,7 +20,9 @@ export function SectionHeading({
   className,
   titleClassName,
   light = false,
+  as = 'h2',
 }: SectionHeadingProps) {
+  const HeadingTag = as;
   return (
     <div
       className={cn(
@@ -36,7 +39,7 @@ export function SectionHeading({
           {badge}
         </div>
       )}
-      <h2
+      <HeadingTag
         className={cn(
           'text-3xl md:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-tight',
           light ? 'text-cream' : 'text-forest-dark',
@@ -44,7 +47,7 @@ export function SectionHeading({
         )}
       >
         {title}
-      </h2>
+      </HeadingTag>
       {subtitle && (
         <p
           className={cn(

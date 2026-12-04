@@ -8,10 +8,17 @@ import { Badge } from '@/components/Badge';
 import { SizeGuide } from '@/components/SizeGuide';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import { ProductCard } from '@/components/ProductCard';
+import { ComingSoonBanner } from '@/components/ComingSoonBanner';
+import { Breadcrumbs, BreadcrumbItem } from '@/components/Breadcrumbs';
 import { CatalogProductDetailView } from '@/components/CatalogProductDetailView';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
-import { getProductJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getCatalogProductJsonLd,
+  getProductJsonLd,
+} from '@/lib/seo';
 import { getAllCatalogProducts } from '@/lib/catalog-scanner';
 import productsData from '@/data/products.json';
 import faqData from '@/data/faq.json';
@@ -57,15 +64,14 @@ export async function generateMetadata({
 
   const catalogProduct = getAllCatalogProducts().find((p) => p.slug === params.slug);
   if (catalogProduct) {
-    return {
-      title: `${catalogProduct.name} — ${catalogProduct.brand}`,
+    return buildPageMetadata({
+      locale,
+      path: `/products/${catalogProduct.slug}`,
+      title: `${catalogProduct.name} — ${catalogProduct.brandLabel}`,
       description: catalogProduct.description,
-      openGraph: {
-        title: `${catalogProduct.name} handmade by ${catalogProduct.brand}`,
-        description: catalogProduct.description,
-        images: [{ url: catalogProduct.mainImage }],
-      },
-    };
+      ogTitle: `${catalogProduct.name} handmade by ${catalogProduct.brandLabel}`,
+      imagePath: catalogProduct.mainImage,
+    });
   }
 
   const product = productsData.find((p) => p.slug === params.slug);
@@ -74,46 +80,124 @@ export async function generateMetadata({
   const name = product.name[locale] || product.name.en;
   const description = product.shortDescription[locale] || product.shortDescription.en;
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/products/${product.slug}`,
     title: `${name} — Merge Eco-Friendly`,
     description,
-    openGraph: {
-      title: `${name} | Merge Eco-Friendly Bhopal`,
-      description,
-      images: [{ url: product.images[0] }],
-    },
-  };
+    ogTitle: `${name} | Merge Eco-Friendly Bhopal`,
+    imagePath: product.images?.[0],
+  });
 }
 
 export default function ProductDetailPage({ params }: ProductDetailPageProps) {
-  const locale = params.locale || 'en';
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
   const dict = getDictionary(locale);
 
-  // 1. Check new scanned `/data/products.ts` catalog first
+  // 1. Check `/data/products.ts` Rosette catalog first
   const allCatalog = getAllCatalogProducts();
   const catalogProduct = allCatalog.find((p) => p.slug === params.slug);
   if (catalogProduct) {
     const related = allCatalog
       .filter((p) => p.slug !== catalogProduct.slug && p.category === catalogProduct.category)
       .slice(0, 4);
+
+    const catPath =
+      catalogProduct.category === 'candles'
+        ? '/products/rosette/candles'
+        : catalogProduct.category === 'soaps'
+          ? '/products/rosette/soaps'
+          : catalogProduct.category === 'paper-cups'
+            ? '/products/paper-cups'
+            : '/products/rosette/home-decor';
+
+    const catLabel =
+      catalogProduct.category === 'candles'
+        ? dict.catalog.breadcrumbs.candles
+        : catalogProduct.category === 'soaps'
+          ? dict.catalog.breadcrumbs.soaps
+          : catalogProduct.category === 'paper-cups'
+            ? dict.catalog.breadcrumbs.paperCups
+            : dict.catalog.breadcrumbs.homeDecor;
+
+    const productJsonLd = getCatalogProductJsonLd(catalogProduct, locale);
+    const breadcrumbJsonLd = getBreadcrumbJsonLd(
+      [
+        { name: dict.catalog.breadcrumbs.home, path: '' },
+        { name: dict.catalog.breadcrumbs.products, path: '/products' },
+        { name: dict.catalog.breadcrumbs.rosette, path: '/products/rosette' },
+        { name: catLabel, path: catPath },
+        { name: catalogProduct.name, path: `/products/${catalogProduct.slug}` },
+      ],
+      locale
+    );
+
     return (
-      <CatalogProductDetailView
-        product={catalogProduct}
-        relatedProducts={related}
-        locale={locale}
-        dict={dict}
-      />
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <CatalogProductDetailView
+          product={catalogProduct}
+          relatedProducts={related}
+          locale={locale}
+          dict={dict}
+        />
+      </>
     );
   }
 
-  // 2. Fallback to existing `products.json` entries (250ml paper cup etc.)
+  // 2. Fallback to `products.json` entries (250ml paper cups, etc.)
   const product = productsData.find((p) => p.slug === params.slug) as unknown as Product;
 
   if (!product) {
     notFound();
   }
 
-  const jsonLd = getProductJsonLd(product, locale as 'en' | 'hi');
+  const productName = product.name[locale] || product.name.en;
+  const jsonLd = getProductJsonLd(product, locale);
+  const isCups = product.category === 'paper-cups';
+  const catPath = isCups
+    ? '/products/paper-cups'
+    : product.category === 'candles'
+      ? '/products/rosette/candles'
+      : product.category === 'soaps'
+        ? '/products/rosette/soaps'
+        : '/products/rosette/home-decor';
+  const catLabel = isCups
+    ? dict.catalog.breadcrumbs.paperCups
+    : product.category === 'candles'
+      ? dict.catalog.breadcrumbs.candles
+      : product.category === 'soaps'
+        ? dict.catalog.breadcrumbs.soaps
+        : dict.catalog.breadcrumbs.homeDecor;
+
+  const breadcrumbJsonLd = getBreadcrumbJsonLd(
+    [
+      { name: dict.catalog.breadcrumbs.home, path: '' },
+      { name: dict.catalog.breadcrumbs.products, path: '/products' },
+      ...(isCups ? [] : [{ name: dict.catalog.breadcrumbs.rosette, path: '/products/rosette' }]),
+      { name: catLabel, path: catPath },
+      { name: productName, path: `/products/${product.slug}` },
+    ],
+    locale
+  );
+
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+    { label: dict.catalog.breadcrumbs.products, href: `/${locale}/products` },
+    ...(isCups
+      ? []
+      : [{ label: dict.catalog.breadcrumbs.rosette, href: `/${locale}/products/rosette` }]),
+    { label: catLabel, href: `/${locale}${catPath}` },
+    { label: productName },
+  ];
+
   const relatedProducts = (productsData as unknown as Product[])
     .filter((p) => p.slug !== product.slug && p.category === product.category)
     .slice(0, 3);
@@ -126,69 +210,85 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
   });
 
   const relevantFaqs = (faqData as unknown as FAQItem[]).filter(
-    (f) => f.category === product.category || f.category === 'general'
+    (f) =>
+      f.category === (isCups ? 'cups' : product.category) || f.category === 'general'
   );
+
+  const showPhotoBanner = product.photoComingSoon || !product.images || product.images.length === 0;
 
   return (
     <article className="py-12 md:py-16 bg-cream">
-      {/* Product JSON-LD */}
+      {/* Product & Breadcrumb JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <div className="mb-8 flex items-center gap-2 text-xs sm:text-sm text-ink-muted">
-          <Link href={`/${locale}`} className="hover:text-forest">
-            {dict.nav.home}
-          </Link>
-          <span>/</span>
-          <Link href={`/${locale}/products`} className="hover:text-forest">
-            {dict.nav.products}
-          </Link>
-          <span>/</span>
-          <span className="text-forest-dark font-semibold truncate">
-            {product.name[locale as 'en' | 'hi'] || product.name.en}
-          </span>
-        </div>
+        <Breadcrumbs items={breadcrumbItems} />
 
         {/* Main Details Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Image Gallery & Badges */}
+          {/* Left Column: Coming Soon Banner or Image Gallery + Badges */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="relative aspect-square w-full rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream-warm">
-              <Image
-                src={product.images[0]}
-                alt={product.name.en}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 540px"
-                className="object-cover"
-              />
-              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                {product.badges?.map((badge, idx) => (
-                  <Badge key={idx} label={badge} variant="cream" />
-                ))}
+            {showPhotoBanner ? (
+              <div className="rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream">
+                <ComingSoonBanner
+                  title={dict.catalog.photoComingSoon}
+                  subtitle={dict.catalog.cupBannerSubtitle}
+                  badge={product.inStock ? 'In Stock' : dict.catalog.comingSoon}
+                  icon={isCups ? 'cup' : 'droplet'}
+                  ratio="4/3"
+                  className="rounded-none border-0 shadow-none"
+                />
+                {product.badges && product.badges.length > 0 && (
+                  <div className="px-5 py-3.5 bg-cream-light border-t border-forest/15 flex flex-wrap gap-2">
+                    {product.badges.map((badge, idx) => (
+                      <Badge key={idx} label={badge} variant="cream" />
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
-
-            {/* True Size Guide visual (Specifically for 250ml cup or cups) */}
-            {product.category === 'cups' && (
-              <SizeGuide cupCapacity="250 ml" />
+            ) : (
+              <div className="relative aspect-square w-full rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream-warm">
+                <Image
+                  src={product.images[0]}
+                  alt={product.name.en}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  className="object-cover"
+                />
+                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                  {product.badges?.map((badge, idx) => (
+                    <Badge key={idx} label={badge} variant="cream" />
+                  ))}
+                </div>
+              </div>
             )}
+
+            {/* True Size Guide visual (Specifically for paper cups) */}
+            {isCups && <SizeGuide cupCapacity="250 ml" />}
           </div>
 
           {/* Right Column: Title, Specs, Ingredients, Order Buttons */}
           <div className="lg:col-span-6 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-earth mb-2">
-                <span>{product.category === 'cups' ? product.category : `Rosette • ${product.category}`}</span>
+                <span>
+                  {isCups
+                    ? dict.nav.paperCups
+                    : `${product.brandLabel || 'Rosette'} • ${catLabel}`}
+                </span>
                 <span>•</span>
                 <span className="text-leaf-dark">Made in Bhopal</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-forest-dark leading-tight">
-                {product.name[locale as 'en' | 'hi'] || product.name.en}
+                {productName}
               </h1>
               <div className="mt-3 flex items-baseline gap-3">
                 {product.inStock ? (
@@ -204,15 +304,15 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             </div>
 
             <p className="text-base text-ink leading-relaxed">
-              {product.description[locale as 'en' | 'hi'] || product.description.en}
+              {product.description[locale] || product.description.en}
             </p>
 
             {/* Soap Ingredients / Benefits if applicable */}
             {product.ingredients && product.ingredients.length > 0 && (
               <div className="p-5 rounded-2xl bg-cream-warm border border-forest/15 space-y-3">
-                <h3 className="font-serif font-bold text-sm text-forest-dark uppercase tracking-wider">
+                <h2 className="font-serif font-bold text-sm text-forest-dark uppercase tracking-wider">
                   Pure Botanicals &amp; Ingredients
-                </h3>
+                </h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-ink">
                   {product.ingredients.map((ing, i) => (
                     <li key={i} className="flex items-center gap-1.5">
@@ -289,7 +389,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
               </div>
               <div className="flex flex-col items-center p-2 rounded-xl bg-cream/70">
                 <RefreshCw className="w-4 h-4 text-earth mb-1" />
-                <span className="text-[10px] font-bold text-forest-dark">Zero Plastic Packing</span>
+                <span className="text-[10px] font-bold text-forest-dark">Eco-Friendly Packing</span>
               </div>
             </div>
           </div>
@@ -311,11 +411,11 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
         {relatedProducts.length > 0 && (
           <div className="mt-20 pt-12 border-t border-forest/15">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mb-8 text-center">
-              More Sustainable Products
+              More Eco-Friendly Products
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {relatedProducts.map((p) => (
-                <ProductCard key={p.slug} product={p} locale={locale} />
+                <ProductCard key={p.slug} product={p} locale={locale} dict={dict} />
               ))}
             </div>
           </div>

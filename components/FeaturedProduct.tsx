@@ -1,12 +1,11 @@
 import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import { SizeGuide } from '@/components/SizeGuide';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Badge } from '@/components/Badge';
+import { ComingSoonBanner } from '@/components/ComingSoonBanner';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
-import { MessageCircle, Instagram, CheckCircle2, PackageCheck } from 'lucide-react';
+import { MessageCircle, Instagram, CheckCircle2 } from 'lucide-react';
 import productsData from '@/data/products.json';
 
 interface FeaturedProductProps {
@@ -33,18 +32,19 @@ export function FeaturedProduct({ locale, dict }: FeaturedProductProps) {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Column: 1:1 Image + Badges */}
+          {/* Left Column: Coming Soon Photo Banner + Badges */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="relative aspect-square w-full rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream">
-              <Image
-                src={product.images[0]}
-                alt="250 ml Food-Grade Paper Cup manufactured in Bhopal"
-                fill
-                sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover"
+            <div className="relative rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream">
+              <ComingSoonBanner
+                title={dict.catalog.photoComingSoon}
+                subtitle={dict.catalog.cupBannerSubtitle}
+                badge="In Stock • Primary Product"
+                icon="cup"
+                ratio="4/3"
+                className="rounded-none border-0 shadow-none"
               />
-              <div className="absolute top-4 left-4 flex flex-col gap-2">
-                <Badge label="Primary Product" variant="forest" icon="leaf" />
+              <div className="px-5 py-3 bg-cream-light border-t border-forest/15 flex flex-wrap items-center gap-2">
+                <Badge label="In Stock" variant="forest" icon="leaf" />
                 <Badge label="100% Recyclable" variant="leaf" icon="recycle" />
               </div>
             </div>

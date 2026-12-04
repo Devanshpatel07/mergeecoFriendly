@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CatalogProduct } from '@/data/products';
 import { CatalogProductCard } from '@/components/CatalogProductCard';
+import { Breadcrumbs, BreadcrumbItem } from '@/components/Breadcrumbs';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
 import { ArrowLeft, MessageCircle, Instagram, ShieldCheck } from 'lucide-react';
@@ -41,16 +42,41 @@ export function CatalogProductDetailView({
       : dict.catalog.priceComingSoon || product.priceLabel;
 
   const categoryBackHref =
-    product.category === 'candle'
-      ? `/${locale}/candles`
-      : product.category === 'soap'
-        ? `/${locale}/soaps`
-        : product.category === 'glass'
-          ? `/${locale}/glass`
-          : `/${locale}/products?category=decor`;
+    product.category === 'candles'
+      ? `/${locale}/products/rosette/candles`
+      : product.category === 'soaps'
+        ? `/${locale}/products/rosette/soaps`
+        : product.category === 'paper-cups'
+          ? `/${locale}/products/paper-cups`
+          : `/${locale}/products/rosette/home-decor`;
+
+  const categoryLabel =
+    product.category === 'candles'
+      ? dict.nav.candles
+      : product.category === 'soaps'
+        ? dict.nav.soaps
+        : product.category === 'paper-cups'
+          ? dict.nav.paperCups
+          : dict.nav.homeDecor;
+
+  const breadcrumbItems: BreadcrumbItem[] =
+    product.parentCategory === 'rosette'
+      ? [
+          { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+          { label: dict.catalog.breadcrumbs.products, href: `/${locale}/products` },
+          { label: dict.catalog.breadcrumbs.rosette, href: `/${locale}/products/rosette` },
+          { label: categoryLabel, href: categoryBackHref },
+          { label: product.name },
+        ]
+      : [
+          { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+          { label: dict.catalog.breadcrumbs.products, href: `/${locale}/products` },
+          { label: categoryLabel, href: categoryBackHref },
+          { label: product.name },
+        ];
 
   const whatsappUrl = buildWhatsAppOrderUrl({
-    productName: `${product.brand} ${product.name}${activeVariant ? ` (${activeVariant.label})` : ''}`,
+    productName: `${product.brandLabel} ${product.name}${activeVariant ? ` (${activeVariant.label})` : ''}`,
     category: product.category,
     quantity: '1',
   });
@@ -58,24 +84,7 @@ export function CatalogProductDetailView({
   return (
     <article className="py-12 md:py-16 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-ink">
-          <Link href={`/${locale}`} className="hover:text-forest font-medium">
-            {dict.nav.home}
-          </Link>
-          <span>/</span>
-          <Link href={categoryBackHref} className="hover:text-forest font-medium capitalize">
-            {product.category === 'candle'
-              ? dict.nav.candles
-              : product.category === 'soap'
-                ? dict.nav.soaps
-                : product.category === 'glass'
-                  ? dict.nav.glass
-                  : dict.catalog.groupDecor}
-          </Link>
-          <span>/</span>
-          <span className="text-forest-dark font-bold truncate">{product.name}</span>
-        </div>
+        <Breadcrumbs items={breadcrumbItems} />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Main 1200x1200 Image + Gallery Strip */}
@@ -83,14 +92,14 @@ export function CatalogProductDetailView({
             <div className="relative aspect-square w-full rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream-warm">
               <Image
                 src={displayedImg}
-                alt={`${product.name} handmade by ${product.brand}`}
+                alt={`${product.name} handmade by ${product.brandLabel}`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 560px"
                 className={showCutout ? 'object-contain p-8' : 'object-cover'}
               />
               <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
-                {product.brand}
+                {product.brandLabel}
               </span>
             </div>
 
@@ -143,7 +152,7 @@ export function CatalogProductDetailView({
                   >
                     <Image
                       src={galImg}
-                      alt={`${product.name} handmade by ${product.brand} view ${idx + 1}`}
+                      alt={`${product.name} handmade by ${product.brandLabel} view ${idx + 1}`}
                       fill
                       loading="lazy"
                       sizes="(max-width: 640px) 45vw, 200px"
@@ -159,7 +168,7 @@ export function CatalogProductDetailView({
           <div className="lg:col-span-6 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-earth mb-2">
-                <span>{product.brand}</span>
+                <span>{product.brandLabel}</span>
                 <span>&bull;</span>
                 <span className="text-forest-dark">Handmade in Bhopal</span>
               </div>
@@ -272,7 +281,7 @@ export function CatalogProductDetailView({
             <div className="pt-4 border-t border-forest/15 flex items-center justify-between text-xs text-ink">
               <span className="inline-flex items-center gap-1.5 font-semibold text-forest-dark">
                 <ShieldCheck className="w-4 h-4 text-earth" />
-                Zero Plastic Eco Packaging • Bhopal, India
+                Eco-Friendly Packaging • Bhopal, India
               </span>
               <Link
                 href={categoryBackHref}
@@ -289,7 +298,7 @@ export function CatalogProductDetailView({
         {relatedProducts.length > 0 && (
           <div className="mt-20 pt-12 border-t border-forest/15">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mb-8 text-center">
-              More From {product.brand}
+              More From {product.brandLabel}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.map((rel) => (

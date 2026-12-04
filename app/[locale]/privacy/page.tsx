@@ -1,12 +1,25 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { SectionHeading } from '@/components/SectionHeading';
-import Link from 'next/link';
+import { buildPageMetadata, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Merge Eco-Friendly Pvt. Ltd.',
-  description: 'Our data privacy and protection practices in compliance with the Digital Personal Data Protection (DPDP) Act 2023 and Information Technology Act 2000 of India.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = (params.locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  return buildPageMetadata({
+    locale,
+    path: '/privacy',
+    title:
+      locale === 'hi'
+        ? 'गोपनीयता नीति — मर्ज इको-फ्रेंडली प्रा. लि.'
+        : 'Privacy Policy — Merge Eco-Friendly Pvt. Ltd.',
+    description:
+      'Our data privacy and protection practices in compliance with the Digital Personal Data Protection (DPDP) Act 2023 and Information Technology Act 2000 of India.',
+  });
+}
 
 export default function PrivacyPage({ params }: { params: { locale: string } }) {
   const locale = params.locale || 'en';
@@ -15,6 +28,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
     <div className="py-12 md:py-20 bg-cream">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           badge="Legal Compliance"
           title="Privacy Policy"
           subtitle="Last updated: November 2026. Governed by the laws of Madhya Pradesh, India."
@@ -26,7 +40,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
               1. Introduction & Overview
             </h3>
             <p>
-              Merge Eco-Friendly Pvt. Ltd. (“Company”, “we”, “our”, or “us”), having its principal place of business at Shop No. 362 B, E8, Trilanga, Shahpura, Bhopal, Madhya Pradesh, India, values your trust. This Privacy Policy outlines how we collect, handle, process, and safeguard personal and business data received via our website (https://mergeecofriendlypvtltd.com) and associated digital channels including WhatsApp and Instagram.
+              Merge Eco-Friendly Pvt. Ltd. (“Company”, “we”, “our”, or “us”), having its principal place of business at Shop No. 362 B, E8, Trilanga, Shahpura, Bhopal, Madhya Pradesh, India, values your trust. This Privacy Policy outlines how we collect, handle, process, and safeguard personal and business data received via our website ({SITE_URL}) and associated digital channels including WhatsApp and Instagram.
             </p>
             <p>
               We operate in full compliance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong> of the Republic of India.
@@ -40,7 +54,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
             <p>We only collect information voluntarily provided by you when requesting quotations, placing wholesale orders, or contacting our team:</p>
             <ul className="list-disc pl-5 space-y-2 text-sm">
               <li><strong>Contact Information:</strong> Full name, business/organization name, phone/WhatsApp number, and email address.</li>
-              <li><strong>Commercial Inquiries:</strong> Product selections (e.g. 250ml Zero Plastic paper cup volumes, Rosette soap and candle variants, custom logo branding requirements), estimated batch quantities, and delivery pin codes.</li>
+              <li><strong>Commercial Inquiries:</strong> Product selections (e.g. 250ml eco-friendly paper cup volumes, Rosette candle, decor and soap variants, custom logo branding requirements), estimated batch quantities, and delivery pin codes.</li>
               <li><strong>Direct Communications:</strong> Message transcripts exchanged on WhatsApp or Instagram for fulfilling your order.</li>
               <li><strong>Technical Data:</strong> Basic anonymized performance telemetry (Vercel Speed Insights and Analytics) to optimize page loading speeds across mobile devices.</li>
             </ul>

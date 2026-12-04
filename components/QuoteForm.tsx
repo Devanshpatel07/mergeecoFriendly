@@ -12,7 +12,7 @@ const quoteSchema = z.object({
   businessName: z.string().optional(),
   phone: z.string().min(10, 'Please enter a valid 10-digit mobile number'),
   email: z.string().email('Please enter a valid email address').optional().or(z.literal('')),
-  category: z.enum(['Paper Cups', 'Handmade Soaps', 'Handmade Candles', 'Wholesale Combo']),
+  category: z.enum(['Paper Cups', 'Rosette - Candles', 'Rosette - Home Decor', 'Rosette - Soaps', 'Wholesale Combo']),
   quantityRange: z.string().min(1, 'Please select an estimated quantity range'),
   message: z.string().optional(),
   honeypot: z.string().max(0, 'Bot detected').optional(),
@@ -204,9 +204,10 @@ export function QuoteForm({ locale, dict }: QuoteFormProps) {
                 {...register('category')}
                 className="w-full px-4 py-3 rounded-xl border border-forest/20 bg-cream text-ink text-sm focus:outline-none focus:ring-2 focus:ring-forest"
               >
-                <option value="Paper Cups">250 ml Zero Plastic Paper Cups & Disposables</option>
-                <option value="Handmade Soaps">Rosette Handmade Natural Soaps</option>
-                <option value="Handmade Candles">Rosette Handmade Soy Wax Candles</option>
+                <option value="Paper Cups">250 ml Eco-Friendly Paper Cups & Disposables</option>
+                <option value="Rosette - Candles">Rosette Handcrafted Soy Wax Candles</option>
+                <option value="Rosette - Home Decor">Rosette Jasmonite Home Decor</option>
+                <option value="Rosette - Soaps">Rosette Handmade Natural Soaps (Enquiry)</option>
                 <option value="Wholesale Combo">Wholesale / Corporate Gifting Combo</option>
               </select>
             </div>

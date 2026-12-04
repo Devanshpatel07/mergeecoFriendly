@@ -1,4 +1,6 @@
-export type CatalogCategory = 'candle' | 'soap' | 'decor' | 'glass';
+export type CatalogBrand = 'rosette' | 'merge';
+export type CatalogParentCategory = 'rosette';
+export type CatalogCategory = 'candles' | 'home-decor' | 'soaps' | 'paper-cups';
 
 export interface CatalogProductVariant {
   label: string;
@@ -17,9 +19,11 @@ export interface CatalogProductSpecs {
 export interface CatalogProduct {
   id: string;
   slug: string;
+  brand: CatalogBrand;
+  brandLabel: string;
+  parentCategory?: CatalogParentCategory;
   category: CatalogCategory;
   name: string;
-  brand: string;
   description: string;
   /** Set a numeric price (e.g. 299) to display ₹299 instead of priceLabel automatically. */
   price: number | null;
@@ -49,9 +53,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-oval-tray-purple-rose-candle',
     slug: 'oval-tray-purple-rose-candle',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Oval Tray Candle with Purple Roses',
-    brand: 'Rosette',
     description:
       'Boat-shaped purple floral-bordered tray poured with cream wax, two honeycomb-textured flower candles, and dried botanical petals for coffee tables and festive decor.',
     price: null,
@@ -69,9 +75,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-infinity-you-and-me-candle',
     slug: 'infinity-you-and-me-candle',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Infinity Candle',
-    brand: 'Rosette',
     description:
       'Sculpted figure-eight infinity tray candle featuring interlocking silhouette profiles on each loop with dual wicks, tailored for anniversaries and keepsake gifting.',
     price: null,
@@ -89,9 +97,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-double-tray-floral-candles',
     slug: 'double-tray-floral-candles',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Double Tray Floral Candles',
-    brand: 'Rosette',
     description:
       'Elongated twin-compartment oval tray featuring a sculpted open flower candle in the round bowl and twin rose blooms alongside it. Crafted for tabletop centerpieces and festive decor.',
     price: null,
@@ -134,9 +144,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-new-year-2027-number-candles',
     slug: 'new-year-2027-number-candles',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: '2027 Number Candles',
-    brand: 'Rosette',
     description:
       'Set of four sculpted numeral candles reading "2027" adorned with embossed botanical relief patterns, suited for New Year table arrangements and celebratory events.',
     price: null,
@@ -179,9 +191,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-seashell-shaped-floral-candles',
     slug: 'seashell-shaped-floral-candles',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Seashell Floral Candles',
-    brand: 'Rosette',
     description:
       'Twin pink conch-shell containers filled with warm peach wax and topped with delicate cream floral candle blooms, designed for home shelves and gift hampers.',
     price: null,
@@ -199,9 +213,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-oval-tray-with-rose-candle-edge',
     slug: 'oval-tray-with-rose-candle-edge',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Oval Tray with Rose Candle Edge',
-    brand: 'Rosette',
     description:
       'Streamlined oval tray combining a deep pink sculpted rose border on one end with a clean cream interior, ideal for vanity displays and minimal interior styling.',
     price: null,
@@ -219,9 +235,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-rose-pillar-candle-blush-pink',
     slug: 'rose-pillar-candle-blush-pink',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Rose Pillar Candle - Blush Pink',
-    brand: 'Rosette',
     description:
       'Rounded blush-pink pillar candle sculpted with layered unfolding rose petals around the exterior walls, crafted as a standalone decor piece for bedrooms and side tables.',
     price: null,
@@ -239,9 +257,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-scalloped-tray-peony-candle',
     slug: 'scalloped-tray-peony-candle',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Scalloped Tray Peony Candle',
-    brand: 'Rosette',
     description:
       'Circular marbled pastel scalloped tray cradling a ruffled pink-and-cream peony blossom candle at its center, suited for celebratory gifting and vanity styling.',
     price: null,
@@ -259,9 +279,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-flower-cluster-candles-pink-and-yellow',
     slug: 'flower-cluster-candles-pink-and-yellow',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Flower Cluster Candles - Pink and Yellow',
-    brand: 'Rosette',
     description:
       'Pair of sculpted four-blossom flower cluster candles in soft pink and warm golden-yellow shades with top cotton wicks, designed for dining tables and mantels.',
     price: null,
@@ -279,9 +301,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-floral-candles-assorted',
     slug: 'floral-candles-assorted',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Floral Candles - Assorted',
-    brand: 'Rosette',
     description:
       'Multi-piece platter of small sculpted rose, peony, heart, daisy, and round tealight-sized floral candles curated for floating bowls, prayer spaces, and festive gifting.',
     price: null,
@@ -324,9 +348,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-pillar-and-cross-candles',
     slug: 'pillar-and-cross-candles',
-    category: 'candle',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'candles',
     name: 'Pillar and Cross Candles',
-    brand: 'Rosette',
     description:
       'Matched duo containing a geometric hexagonal blush pillar candle and an ivory cross candle with raised script lettering, suited for prayer altars and serene gifting.',
     price: null,
@@ -348,9 +374,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-starfish-trinket-tray',
     slug: 'starfish-trinket-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Starfish',
-    brand: 'Rosette',
     description: 'Starfish Jasmonite home decor, trinket tray and jewellery holder.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -367,9 +395,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-flower-shape-storage-box',
     slug: 'flower-shape-storage-box',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Flower Shape Storage Box',
-    brand: 'Rosette',
     description: 'Flower shape storage box, Jasmonite art, home decor, trinket tray and jewellery holder.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -413,9 +443,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-christmas-theme-decor',
     slug: 'christmas-theme-decor',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Christmas Theme',
-    brand: 'Rosette',
     description: 'Christmas theme Jasmonite art and home decor.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -447,9 +479,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-oval-decoration-tray',
     slug: 'oval-decoration-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Oval Decoration Tray',
-    brand: 'Rosette',
     description: 'Oval shape decoration tray, Jasmonite art, home decor, trinket tray and jewellery holder.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -466,9 +500,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-double-mouth-decoration-tray',
     slug: 'double-mouth-decoration-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Double Mouth Decoration Tray',
-    brand: 'Rosette',
     description: 'Double mouth decoration tray, Jasmonite art, home decor, trinket tray and jewellery holder.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -506,9 +542,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-oval-bubble-decoration-tray',
     slug: 'oval-bubble-decoration-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Oval Bubble Decoration Tray',
-    brand: 'Rosette',
     description: 'Oval bubble decoration tray, Jasmonite art, home decor, trinket tray and jewellery holder.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -540,9 +578,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-round-bubble-decoration-tray',
     slug: 'round-bubble-decoration-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Round Bubble Decoration Tray',
-    brand: 'Rosette',
     description: 'Round bubble decoration tray, Jasmonite art, home decor, trinket tray and jewellery holder.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -592,9 +632,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-new-year-numbers-2027',
     slug: 'new-year-numbers-2027',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette New Year Numbers (2027)',
-    brand: 'Rosette',
     description: 'New year numbers (2027) decoration, Jasmonite art and home decor.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -638,9 +680,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-lily-of-the-valley-carved-tray',
     slug: 'lily-of-the-valley-carved-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Lily of the Valley Carved Tray',
-    brand: 'Rosette',
     description:
       'Round lily of the valley carved tray, jewellery holder, decoration, Jasmonite art and home decor.',
     price: null,
@@ -679,9 +723,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-wave-shape-tray',
     slug: 'wave-shape-tray',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Wave Shape Tray',
-    brand: 'Rosette',
     description: 'Wave shape tray, jewellery holder, decoration, Jasmonite art and home decor.',
     price: null,
     priceLabel: 'Price coming soon',
@@ -719,9 +765,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
     id: 'roshat-yarn-knitting-socks',
     slug: 'yarn-knitting-socks',
-    category: 'decor',
+    brand: 'rosette',
+    brandLabel: 'Rosette',
+    parentCategory: 'rosette',
+    category: 'home-decor',
     name: 'Rosette Yarn Knitting Socks',
-    brand: 'Rosette',
     description: 'Yarn knitting socks decoration, Jasmonite art and home decor.',
     price: null,
     priceLabel: 'Price coming soon',

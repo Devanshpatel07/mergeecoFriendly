@@ -20,27 +20,21 @@ const FOLDER_CONFIG: {
 }[] = [
   {
     relDir: '02_Candle_Products',
-    category: 'candle',
+    category: 'candles',
     descriptionTemplate:
       'Handcrafted decorative candle shaped for warm everyday lighting, festive tables, and gifting.',
   },
   {
     relDir: '03_Soap_Products',
-    category: 'soap',
+    category: 'soaps',
     descriptionTemplate:
       'Handcrafted small-batch bathing bar crafted in Bhopal for everyday cleansing.',
   },
   {
     relDir: path.join('06_Other_Website_Images', 'Jasmonite_Home_Decor'),
-    category: 'decor',
+    category: 'home-decor',
     descriptionTemplate:
       'Handcrafted home decor tray and sculptural accent crafted for desks, shelves, and table styling.',
-  },
-  {
-    relDir: '07_Glass_Products',
-    category: 'glass',
-    descriptionTemplate:
-      'Handcrafted glass vessel and candle holder styled for clean table and room display.',
   },
 ];
 
@@ -68,8 +62,8 @@ function listFilesSafe(dirPath: string): string[] {
 /**
  * Merges static `/data/products.ts` entries with dynamic runtime filesystem scan
  * of `website-ready-images/` so dropping files into `03_Soap_Products`,
- * `07_Glass_Products`, `06_Other_Website_Images/Jasmonite_Home_Decor`, or
- * `02_Candle_Products` is reflected automatically.
+ * `06_Other_Website_Images/Jasmonite_Home_Decor`, or `02_Candle_Products`
+ * is picked up automatically.
  */
 export function getAllCatalogProducts(): CatalogProduct[] {
   const merged: CatalogProduct[] = [...CATALOG_PRODUCTS];
@@ -96,7 +90,6 @@ export function getAllCatalogProducts(): CatalogProduct[] {
     const galleryDir = path.join(baseDir, 'gallery-1200x900');
     const pngDir = path.join(baseDir, 'transparent-png');
 
-    // Support both structured subfolders and direct image files dropped in e.g. 03_Soap_Products/
     const mainFiles = listFilesSafe(mainDir);
     const flatFiles = mainFiles.length === 0 ? listFilesSafe(baseDir) : [];
     const candidates = mainFiles.length > 0 ? mainFiles : flatFiles;
@@ -127,9 +120,11 @@ export function getAllCatalogProducts(): CatalogProduct[] {
       merged.push({
         id: stem,
         slug: cleanSlug,
+        brand: 'rosette',
+        brandLabel: 'Rosette',
+        parentCategory: 'rosette',
         category: cfg.category,
         name: humanizeSlug(stem),
-        brand: 'Rosette',
         description: cfg.descriptionTemplate,
         price: null,
         priceLabel: 'Price coming soon',
@@ -158,6 +153,10 @@ export function getCatalogProductsByCategory(
   category: CatalogCategory
 ): CatalogProduct[] {
   return getAllCatalogProducts().filter((p) => p.category === category);
+}
+
+export function getRosetteProducts(): CatalogProduct[] {
+  return getAllCatalogProducts().filter((p) => p.brand === 'rosette');
 }
 
 export function getHeroSlidesFromDisk(): string[] {
