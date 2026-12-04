@@ -265,32 +265,28 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                     </a>
                   </div>
                 ) : (
-                  <video
-                    key={videoUrl}
-                    className="absolute inset-0 w-full h-full object-contain"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="metadata"
-                    controlsList="nodownload"
-                    poster=""
-                    title="Merge Eco-Friendly Manufacturing Unit Video Tour"
-                    onLoadedData={() => setVideoLoading(false)}
-                    onCanPlay={() => setVideoLoading(false)}
-                    onError={() => {
-                      setVideoLoading(false);
-                      setVideoError(true);
-                    }}
-                  >
-                    <source
-                      src={https://res.cloudinary.com/yvvwjri4/video/upload/v1796398916/mergeeco-friendly_video.mp4?utm_source=chatgpt.com}
-                      type="video/mp4"
-                    />
+             <video
+  key={videoUrl}
+  className="absolute inset-0 w-full h-full object-contain"
+  autoPlay
+  muted
+  loop
+  playsInline
+  controls
+  preload="metadata"
+  controlsList="nodownload"
+  title="Merge Eco-Friendly Manufacturing Unit Video Tour"
+  onLoadedData={() => setVideoLoading(false)}
+  onCanPlay={() => setVideoLoading(false)}
+  onError={() => {
+    setVideoLoading(false);
+    setVideoError(true);
+  }}
+>
+  <source src={https://res.cloudinary.com/yvvwjri4/video/upload/v1796398916/mergeaeco-friendly_video.mp4?utm_source=chatgpt.com} type="video/mp4" />
 
-                    Your browser does not support HTML5 video.
-                  </video>
+  Your browser does not support HTML5 video.
+</video>
                 )}
 
               </div>
