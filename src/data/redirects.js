@@ -111,6 +111,11 @@ const redirects = [
     destination: '/hi/products/paper-cups',
     statusCode: 301,
   },
+  // Removed candle SKUs -> Candles category
+  { source: '/en/products/floral-candles-assorted', destination: '/en/products/rosette/candles', statusCode: 301 },
+  { source: '/hi/products/floral-candles-assorted', destination: '/hi/products/rosette/candles', statusCode: 301 },
+  { source: '/en/products/pillar-and-cross-candles', destination: '/en/products/rosette/candles', statusCode: 301 },
+  { source: '/hi/products/pillar-and-cross-candles', destination: '/hi/products/rosette/candles', statusCode: 301 },
 ];
 
 module.exports = redirects;

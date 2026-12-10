@@ -222,52 +222,30 @@ export const CANDLE_PRODUCTS: CatalogProduct[] = [
     })(),
   },
   {
-    id: 'rosette-floral-candles-assorted',
-    slug: 'floral-candles-assorted',
+    id: 'rosette-yarn-knitting-socks',
+    slug: 'yarn-knitting-socks',
     brand: 'rosette',
     brandLabel: 'Rosette',
     parentCategory: 'rosette',
     category: 'candles',
-    name: 'Floral Candles - Assorted',
+    name: 'Rosette Yarn Knitting Socks',
     description:
-      'Multi-piece platter of small sculpted rose, peony, heart, daisy, and round tealight-sized floral candles curated for floating bowls, prayer spaces, and festive gifting.',
+      'Handcrafted knitted stocking decorative candle featuring an evergreen tree motif and cotton wick for seasonal tables and gifting.',
     price: null,
     priceLabel: 'Price coming soon',
     ...(() => {
-      const pastel = candlePaths('rosette-floral-candles-assorted-pastel');
-      const pink = candlePaths('rosette-floral-candles-assorted-pink');
-      return {
-        mainImage: pastel.mainImage,
-        thumbnail: pastel.thumbnail,
-        galleryImages: [pastel.galleryImage, pink.galleryImage],
-        transparentPng: pastel.transparentPng,
-        variants: [
-          { label: 'Pastel Assortment', ...pastel },
-          { label: 'Pink Assortment', ...pink },
-        ],
-      };
-    })(),
-  },
-  {
-    id: 'rosette-pillar-and-cross-candles',
-    slug: 'pillar-and-cross-candles',
-    brand: 'rosette',
-    brandLabel: 'Rosette',
-    parentCategory: 'rosette',
-    category: 'candles',
-    name: 'Pillar and Cross Candles',
-    description:
-      'Matched duo containing a geometric hexagonal blush pillar candle and an ivory cross candle with raised script lettering, suited for prayer altars and serene gifting.',
-    price: null,
-    priceLabel: 'Price coming soon',
-    ...(() => {
-      const p = candlePaths('rosette-pillar-and-cross-candles');
+      const p = candlePaths('rosette-yarn-knitting-socks');
       return {
         mainImage: p.mainImage,
         thumbnail: p.thumbnail,
         galleryImages: [p.galleryImage],
-        transparentPng: p.transparentPng,
+        transparentPng: null,
       };
     })(),
+    specs: {
+      dimensions: '7.5 × 5.6 × 8.7 cm',
+      weight: '142 g',
+      colors: 'Baby pink, white, light green, red-white combination, brown',
+    },
   },
 ];
