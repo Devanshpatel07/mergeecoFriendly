@@ -24,10 +24,10 @@ export function HomePageContent({ locale }: HomePageContentProps) {
       <JsonLd data={localBusinessJsonLd} />
       <Hero locale={locale} dict={dict} />
       <CategoryCards locale={locale} dict={dict} />
+      <InstagramGrid dict={dict} />
       <FeaturedProduct locale={locale} dict={dict} />
       <WhyChooseUs dict={dict} />
       <BulkOrderCTA dict={dict} />
-      <InstagramGrid dict={dict} />
       <HowToOrder dict={dict} />
     </>
   );
