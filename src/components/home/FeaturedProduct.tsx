@@ -1,8 +1,8 @@
 import React from 'react';
+import Image from 'next/image';
 import { SizeGuide } from './SizeGuide';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
-import { ComingSoonBanner } from '@/components/catalog/ComingSoonBanner';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
 import { MessageCircle, Instagram, CheckCircle2 } from 'lucide-react';
@@ -37,14 +37,20 @@ export function FeaturedProduct({ locale, dict }: FeaturedProductProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-6">
             <div className="relative rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream">
-              <ComingSoonBanner
-                title={dict.catalog.photoComingSoon}
-                subtitle={dict.catalog.cupBannerSubtitle}
-                badge="In Stock • Primary Product"
-                icon="cup"
-                ratio="4/3"
-                className="rounded-none border-0 shadow-none"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream-warm">
+                <Image
+                  src="/assets/images/paper-cups/paper-cup-manufacturing.webp"
+                  alt={product.name[lang] || product.name.en}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="object-cover"
+                />
+                <div className="absolute top-3 left-3">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
+                    In Stock • Primary Product
+                  </span>
+                </div>
+              </div>
               <div className="px-5 py-3 bg-cream-light border-t border-forest/15 flex flex-wrap items-center gap-2">
                 <Badge label="In Stock" variant="forest" icon="leaf" />
                 <Badge label="100% Recyclable" variant="leaf" icon="recycle" />
