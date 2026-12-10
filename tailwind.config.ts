@@ -1,5 +1,7 @@
 import type { Config } from 'tailwindcss';
 
+const withOpacity = (rgbVar: string) => `rgb(var(${rgbVar}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,39 +10,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Tokens map directly to CSS custom properties defined in src/styles/variables.css
+        // RGB channels defined in src/styles/variables.css preserve Tailwind opacity modifiers
         forest: {
-          DEFAULT: 'var(--color-forest)',
-          light: 'var(--color-forest-light)',
-          dark: 'var(--color-forest-dark)',
-          deep: 'var(--color-forest-deep)',
+          DEFAULT: withOpacity('--rgb-forest'),
+          light: withOpacity('--rgb-forest-light'),
+          dark: withOpacity('--rgb-forest-dark'),
+          deep: withOpacity('--rgb-forest-deep'),
         },
         leaf: {
-          DEFAULT: 'var(--color-leaf)',
-          light: 'var(--color-leaf-light)',
-          dark: 'var(--color-leaf-dark)',
+          DEFAULT: withOpacity('--rgb-leaf'),
+          light: withOpacity('--rgb-leaf-light'),
+          dark: withOpacity('--rgb-leaf-dark'),
         },
         earth: {
-          DEFAULT: 'var(--color-earth)',
-          light: 'var(--color-earth-light)',
-          dark: 'var(--color-earth-dark)',
+          DEFAULT: withOpacity('--rgb-earth'),
+          light: withOpacity('--rgb-earth-light'),
+          dark: withOpacity('--rgb-earth-dark'),
         },
         gold: {
-          DEFAULT: 'var(--color-gold)',
-          light: 'var(--color-gold-light)',
-          dark: 'var(--color-gold-dark)',
+          DEFAULT: withOpacity('--rgb-gold'),
+          light: withOpacity('--rgb-gold-light'),
+          dark: withOpacity('--rgb-gold-dark'),
         },
         cream: {
-          DEFAULT: 'var(--color-cream)',
-          light: 'var(--color-cream-light)',
-          dark: 'var(--color-cream-dark)',
-          warm: 'var(--color-cream-warm)',
+          DEFAULT: withOpacity('--rgb-cream'),
+          light: withOpacity('--rgb-cream-light'),
+          dark: withOpacity('--rgb-cream-dark'),
+          warm: withOpacity('--rgb-cream-warm'),
         },
         ink: {
-          DEFAULT: 'var(--color-ink)',
-          light: 'var(--color-ink)',
-          muted: 'var(--color-ink)',
-          soft: 'var(--color-ink-soft)',
+          DEFAULT: withOpacity('--rgb-ink'),
+          light: withOpacity('--rgb-ink'),
+          muted: withOpacity('--rgb-ink'),
+          soft: withOpacity('--rgb-ink-soft'),
         },
       },
       fontFamily: {

@@ -3,7 +3,33 @@
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-poppins: 'Poppins', system-ui, sans-serif;
 
-  /* Brand & Accent Colors (CSS variables referenced by Tailwind tokens & base rules) */
+  /* RGB Channels (enable Tailwind opacity modifiers like bg-cream/95 and border-forest/15) */
+  --rgb-forest: 126 71 194;
+  --rgb-forest-light: 147 112 219;
+  --rgb-forest-dark: 90 39 155;
+  --rgb-forest-deep: 54 19 97;
+
+  --rgb-leaf: 147 112 219;
+  --rgb-leaf-light: 181 156 232;
+  --rgb-leaf-dark: 102 51 170;
+
+  --rgb-earth: 46 125 50;
+  --rgb-earth-light: 76 175 80;
+  --rgb-earth-dark: 27 94 32;
+
+  --rgb-gold: 184 134 11;
+  --rgb-gold-light: 212 175 55;
+  --rgb-gold-dark: 138 98 0;
+
+  --rgb-cream: 250 246 238;
+  --rgb-cream-light: 255 253 249;
+  --rgb-cream-dark: 240 232 215;
+  --rgb-cream-warm: 247 239 224;
+
+  --rgb-ink: 0 0 0;
+  --rgb-ink-soft: 26 26 26;
+
+  /* Hex Tokens (used by base CSS rules and fallback boundaries) */
   --color-forest: #7E47C2;
   --color-forest-light: #9370DB;
   --color-forest-dark: #5A279B;
