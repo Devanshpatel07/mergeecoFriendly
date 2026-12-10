@@ -6,21 +6,24 @@ node_modules/
 .next-*/
 out/
 
-# env files (keep the example)
+# env files (keep example only)
 .env
 .env*.local
 .env.development
 .env.production
 
-# logs & misc
+# logs & cache files
 *.log
 npm-debug.log*
 dev.log
+debug.log
 *.tsbuildinfo
+
+# OS & editor files
 .DS_Store
 Thumbs.db
 
-# python caches from scripts/
+# python caches
 __pycache__/
 *.pyc
 
