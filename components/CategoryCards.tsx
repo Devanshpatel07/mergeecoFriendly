@@ -11,7 +11,23 @@ interface CategoryCardsProps {
 }
 
 export function CategoryCards({ locale, dict }: CategoryCardsProps) {
-  const categories = [
+  const categories: {
+    id: string;
+    parentLabel: string;
+    title: string;
+    desc: string;
+    cta: string;
+    href: string;
+    icon: React.ElementType;
+    badge: string;
+    image?: string;
+    isCutout?: boolean;
+    banner?: {
+      title: string;
+      subtitle: string;
+      icon: 'cup' | 'droplet';
+    };
+  }[] = [
     {
       id: 'paper-cups',
       parentLabel: 'Merge Eco-Friendly',
@@ -34,8 +50,8 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
       desc: dict.categories.candles.desc,
       cta: dict.categories.candles.cta,
       href: `/${locale}/products/rosette/candles`,
-      image:
-        '/images/website-ready-images/02_Candle_Products/thumbnails-600x600/roshat-rose-pillar-candle-blush-pink-thumb.webp',
+      image: '/images/categories/rosette-candles-cover.webp',
+      isCutout: true,
       icon: Flame,
       badge: `${dict.nav.rosette} • ${dict.nav.candles}`,
     },
@@ -48,8 +64,8 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
         'Handcrafted Jasmonite trinket trays, carved platters, and seasonal pieces.',
       cta: dict.categories.decor?.cta || 'View Home Decor',
       href: `/${locale}/products/rosette/home-decor`,
-      image:
-        '/images/website-ready-images/06_Other_Website_Images/Jasmonite_Home_Decor/thumbnails-600x600/roshat-starfish-trinket-tray-thumb.webp',
+      image: '/images/categories/rosette-home-decor-cover.webp',
+      isCutout: true,
       icon: Home,
       badge: `${dict.nav.rosette} • ${dict.nav.homeDecor}`,
     },
@@ -98,14 +114,22 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
                     className="rounded-none border-0 shadow-none"
                   />
                 ) : (
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream-warm">
+                  <div
+                    className={`relative aspect-[4/3] w-full overflow-hidden ${
+                      cat.isCutout
+                        ? 'bg-[radial-gradient(circle_at_center,_#FAF6EE_35%,_#EAE2D3_100%)]'
+                        : 'bg-cream-warm'
+                    }`}
+                  >
                     <Image
                       src={cat.image!}
                       alt={cat.title}
                       fill
                       loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      className={`${
+                        cat.isCutout ? 'object-contain p-3' : 'object-cover'
+                      } group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                     />
                     <div className="absolute top-3 left-3">
                       <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">

@@ -15,8 +15,8 @@
   },
   "hero": {
     "badge": "Women-Led Manufacturing Unit • Bhopal, India",
-    "headline": "Sustainable Choices, Greener Future",
-    "subtext": "Manufactured with pride in Bhopal by local women. Eco-friendly food-grade disposable paper cups alongside Rosette handmade natural cold-process soaps and Rosette hand-poured soy wax candles for homes, cafés, and wholesale businesses.",
+    "headline": "Everyday eco‑products. Livelihoods that last",
+    "subtext": "Paper cups and handmade soaps today - natural honey and tribal products coming next!",
     "shopBtn": "Explore Products",
     "instaBtn": "Order on Instagram",
     "whatsappBtn": "WhatsApp Inquiry",
@@ -84,10 +84,22 @@
     "subtitle": "Combining high-speed automated forming precision with rigorous hygiene and quality inspection.",
     "processTitle": "4-Stage Manufacturing Process",
     "steps": {
-      "1": { "name": "Raw Materials", "desc": "Virgin food-grade certified paper reels and pure Rosette botanical oils." },
-      "2": { "name": "Manufacturing", "desc": "High-speed automated cup forming and small-batch Rosette soap & candle crafting." },
-      "3": { "name": "Quality Checks", "desc": "Boiling temperature leak tests and rim stress assessments." },
-      "4": { "name": "Hygienic Packaging", "desc": "Moisture-sealed eco-friendly carton packaging for local and national transit." }
+      "1": {
+        "name": "Raw Materials",
+        "desc": "Virgin food-grade certified paper reels and pure Rosette botanical oils."
+      },
+      "2": {
+        "name": "Manufacturing",
+        "desc": "High-speed automated cup forming and small-batch Rosette soap & candle crafting."
+      },
+      "3": {
+        "name": "Quality Checks",
+        "desc": "Boiling temperature leak tests and rim stress assessments."
+      },
+      "4": {
+        "name": "Hygienic Packaging",
+        "desc": "Moisture-sealed eco-friendly carton packaging for local and national transit."
+      }
     },
     "videoTitle": "Watch Our Manufacturing Unit in Action",
     "videoDesc": "See how our women-led team operates our Bhopal manufacturing unit to produce eco-friendly paper cups and Rosette products."
@@ -97,11 +109,26 @@
     "title": "Why Choose Merge Eco-Friendly?",
     "subtitle": "Reliable supply, genuine eco-friendly sustainability, and uncompromising quality for your business.",
     "cards": {
-      "1": { "title": "Eco-Friendly Products", "desc": "Embrace an eco-friendly lifestyle with biodegradable paper and organic Rosette ingredients." },
-      "2": { "title": "Consistent Quality", "desc": "Ultrasonic sealing ensures every 250ml cup delivers zero sogginess and zero leakage." },
-      "3": { "title": "Diverse Product Range", "desc": "From daily beverage disposables to Rosette artisanal personal care and gifting candles." },
-      "4": { "title": "Wholesale & Bulk Supply", "desc": "Flexible order slabs, reliable delivery schedules, and custom branding options." },
-      "5": { "title": "Customer-First Support", "desc": "Direct WhatsApp assistance, transparent billing, and dedicated order tracking." }
+      "1": {
+        "title": "Eco-Friendly Products",
+        "desc": "Embrace an eco-friendly lifestyle with biodegradable paper and organic Rosette ingredients."
+      },
+      "2": {
+        "title": "Consistent Quality",
+        "desc": "Ultrasonic sealing ensures every 250ml cup delivers zero sogginess and zero leakage."
+      },
+      "3": {
+        "title": "Diverse Product Range",
+        "desc": "From daily beverage disposables to Rosette artisanal personal care and gifting candles."
+      },
+      "4": {
+        "title": "Wholesale & Bulk Supply",
+        "desc": "Flexible order slabs, reliable delivery schedules, and custom branding options."
+      },
+      "5": {
+        "title": "Customer-First Support",
+        "desc": "Direct WhatsApp assistance, transparent billing, and dedicated order tracking."
+      }
     }
   },
   "wholesale": {
@@ -128,10 +155,22 @@
     "title": "How to Order in 4 Easy Steps",
     "subtitle": "We make ordering seamless through WhatsApp and direct messaging.",
     "steps": {
-      "1": { "title": "1. Choose Products", "desc": "Select paper cups or Rosette soaps and candles from our catalog." },
-      "2": { "title": "2. Message Us", "desc": "Tap 'Order on WhatsApp' or Instagram with prefilled quantities." },
-      "3": { "title": "3. Confirm & Pay", "desc": "Receive instant quote, confirm order, and pay securely via UPI." },
-      "4": { "title": "4. Fast Delivery", "desc": "Quick local dispatch in Bhopal or express shipping pan-India." }
+      "1": {
+        "title": "1. Choose Products",
+        "desc": "Select paper cups or Rosette soaps and candles from our catalog."
+      },
+      "2": {
+        "title": "2. Message Us",
+        "desc": "Tap 'Order on WhatsApp' or Instagram with prefilled quantities."
+      },
+      "3": {
+        "title": "3. Confirm & Pay",
+        "desc": "Receive instant quote, confirm order, and pay securely via UPI."
+      },
+      "4": {
+        "title": "4. Fast Delivery",
+        "desc": "Quick local dispatch in Bhopal or express shipping pan-India."
+      }
     }
   },
   "quote": {
