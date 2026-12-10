@@ -77,13 +77,10 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
       desc: dict.categories.soaps.desc,
       cta: dict.categories.soaps.cta,
       href: `/${locale}/products/rosette/soaps`,
+      image: '/assets/images/categories/rosette-soaps-cover.webp',
+      isCutout: true,
       icon: Droplets,
       badge: dict.catalog.comingSoonStatus,
-      banner: {
-        title: dict.catalog.soapsEmptyTitle,
-        subtitle: dict.catalog.soapsComingSoonSubtitle,
-        icon: 'droplet',
-      },
     },
   ];
 
