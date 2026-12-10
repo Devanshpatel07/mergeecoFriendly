@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Coffee, Droplets, Flame, Home } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ComingSoonBanner } from '@/components/catalog/ComingSoonBanner';
 import type { Dictionary } from '@/lib/i18n';
 
 interface CategoryCardsProps {
@@ -21,13 +20,8 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
     href: string;
     icon: React.ElementType;
     badge: string;
-    image?: string;
+    image: string;
     isCutout?: boolean;
-    banner?: {
-      title: string;
-      subtitle: string;
-      icon: 'cup' | 'droplet';
-    };
   }[] = [
     {
       id: 'paper-cups',
@@ -36,13 +30,9 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
       desc: dict.categories.cups.desc,
       cta: dict.categories.cups.cta,
       href: `/${locale}/products/paper-cups`,
+      image: '/assets/images/categories/paper-cups-cover.webp',
       icon: Coffee,
       badge: dict.nav.paperCups,
-      banner: {
-        title: dict.catalog.photoComingSoon,
-        subtitle: dict.catalog.cupBannerSubtitle,
-        icon: 'cup',
-      },
     },
     {
       id: 'candles',
@@ -101,40 +91,29 @@ export function CategoryCards({ locale, dict }: CategoryCardsProps) {
                 key={cat.id}
                 className="group relative rounded-3xl bg-cream-light border border-forest/15 overflow-hidden shadow-kraft hover:shadow-kraft-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
               >
-                {cat.banner ? (
-                  <ComingSoonBanner
-                    title={cat.banner.title}
-                    subtitle={cat.banner.subtitle}
-                    icon={cat.banner.icon}
-                    badge={cat.badge}
-                    ratio="4/3"
-                    className="rounded-none border-0 shadow-none"
+                <div
+                  className={`relative aspect-[4/3] w-full overflow-hidden ${
+                    cat.isCutout
+                      ? 'bg-[radial-gradient(circle_at_center,_#FAF6EE_35%,_#EAE2D3_100%)]'
+                      : 'bg-cream-warm'
+                  }`}
+                >
+                  <Image
+                    src={cat.image}
+                    alt={cat.title}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    className={`${
+                      cat.isCutout ? 'object-contain p-3' : 'object-cover'
+                    } group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                   />
-                ) : (
-                  <div
-                    className={`relative aspect-[4/3] w-full overflow-hidden ${
-                      cat.isCutout
-                        ? 'bg-[radial-gradient(circle_at_center,_#FAF6EE_35%,_#EAE2D3_100%)]'
-                        : 'bg-cream-warm'
-                    }`}
-                  >
-                    <Image
-                      src={cat.image!}
-                      alt={cat.title}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                      className={`${
-                        cat.isCutout ? 'object-contain p-3' : 'object-cover'
-                      } group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
-                        {cat.badge}
-                      </span>
-                    </div>
+                  <div className="absolute top-3 left-3">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
+                      {cat.badge}
+                    </span>
                   </div>
-                )}
+                </div>
 
                 <div className="p-6 flex flex-col flex-grow justify-between">
                   <div>
