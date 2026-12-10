@@ -1,0 +1,38 @@
+:root {
+  /* Fonts */
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-poppins: 'Poppins', system-ui, sans-serif;
+
+  /* Brand & Accent Colors (CSS variables referenced by Tailwind tokens & base rules) */
+  --color-forest: #7E47C2;
+  --color-forest-light: #9370DB;
+  --color-forest-dark: #5A279B;
+  --color-forest-deep: #361361;
+
+  --color-leaf: #9370DB;
+  --color-leaf-light: #B59CE8;
+  --color-leaf-dark: #6633AA;
+
+  --color-earth: #2E7D32;
+  --color-earth-light: #4CAF50;
+  --color-earth-dark: #1B5E20;
+
+  --color-gold: #B8860B;
+  --color-gold-light: #D4AF37;
+  --color-gold-dark: #8A6200;
+
+  /* Neutral Surfaces */
+  --color-cream: #FAF6EE;
+  --color-cream-light: #FFFDF9;
+  --color-cream-dark: #F0E8D7;
+  --color-cream-warm: #F7EFE0;
+
+  /* Typography */
+  --color-ink: #000000;
+  --color-ink-soft: #1A1A1A;
+
+  /* Spacing & Layout Tokens */
+  --space-section-y: 4rem;
+  --space-section-y-lg: 6rem;
+  --radius-card: 1.5rem;
+}
