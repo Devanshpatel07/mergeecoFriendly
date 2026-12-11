@@ -5,7 +5,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { FactoryGallery } from '@/components/factory/FactoryGallery';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { buildPageMetadata, getBreadcrumbJsonLd, getFactoryPageJsonLd } from '@/lib/seo';
 import { ShieldCheck, CheckCircle2, Cog } from 'lucide-react';
 
@@ -117,10 +116,6 @@ export default function FactoryPage({ params }: { params: { locale: string } }) 
       </div>
 
       <FactoryGallery locale={locale} dict={dict} />
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
-      </div>
     </div>
   );
 }

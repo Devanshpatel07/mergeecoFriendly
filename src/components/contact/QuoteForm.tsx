@@ -237,7 +237,7 @@ export function QuoteForm({ dict }: QuoteFormProps) {
                 <option value="50 - 500 units">Retail (50 - 500 units)</option>
                 <option value="1,000 - 5,000 units">1,000 - 5,000 units</option>
                 <option value="5,000 - 20,000 units">5,000 - 20,000 units</option>
-                <option value="20,000+ units">Bulk 20,000+ units (Custom Printing)</option>
+                <option value="20,000+ units">20,000+ units (Custom Printing)</option>
               </select>
             </div>
           </div>

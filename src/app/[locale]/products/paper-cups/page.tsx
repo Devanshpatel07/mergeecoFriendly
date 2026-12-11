@@ -6,7 +6,6 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { CatalogFilterChips } from '@/components/catalog/CatalogFilterChips';
 import { PaperCupCard } from '@/components/catalog/PaperCupCard';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { PAPER_CUP_PRODUCTS } from '@/data/products';
 import { buildPageMetadata, getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
 
@@ -22,7 +21,7 @@ export async function generateMetadata({
     title:
       locale === 'hi'
         ? 'डिस्पोजेबल पेपर कप (250 मिली) — मर्ज इको-फ्रेंडली भोपाल'
-        : 'Disposable Paper Cups (250 ml & Bulk Sizes) — Merge Eco-Friendly',
+        : 'Disposable Paper Cups (150 ml, 250 ml & 350 ml) — Merge Eco-Friendly',
     description:
       locale === 'hi'
         ? 'भोपाल की महिलाओं द्वारा संचालित इकाई में निर्मित पर्यावरण-अनुकूल फूड-ग्रेड 250 मिली पेपर कप।'
@@ -103,10 +102,6 @@ export default function PaperCupsPage({ params }: { params: { locale: string } }
             <PaperCupCard key={product.slug} product={product} locale={locale} dict={dict} />
           ))}
         </div>
-      </div>
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
       </div>
     </div>
   );

@@ -33,7 +33,7 @@ export async function generateMetadata({
         : [
             'contact merge eco friendly bhopal',
             'wholesale paper cup quote madhya pradesh',
-            'bulk order rosette candles india',
+            'rosette candles order india',
             'paper cup supplier phone bhopal',
           ],
   });

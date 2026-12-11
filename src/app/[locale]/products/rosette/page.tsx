@@ -8,7 +8,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { CatalogFilterChips } from '@/components/catalog/CatalogFilterChips';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog';
 import { buildPageMetadata, getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
 
@@ -208,10 +207,6 @@ export default function RosetteLandingPage({ params }: { params: { locale: strin
             );
           })}
         </div>
-      </div>
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
       </div>
     </div>
   );

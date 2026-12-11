@@ -10,7 +10,6 @@ import { CatalogFilterChips } from '@/components/catalog/CatalogFilterChips';
 import { PaperCupCard } from '@/components/catalog/PaperCupCard';
 import { CatalogProductCard } from '@/components/catalog/CatalogProductCard';
 import { ComingSoonBanner } from '@/components/catalog/ComingSoonBanner';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { PAPER_CUP_PRODUCTS } from '@/data/products';
 import { getAllCatalogProducts } from '@/lib/catalog';
 import { buildPageMetadata, getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
@@ -267,10 +266,6 @@ export default function ProductsPage({ params }: { params: { locale: string } })
             )}
           </section>
         </div>
-      </div>
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
       </div>
     </div>
   );

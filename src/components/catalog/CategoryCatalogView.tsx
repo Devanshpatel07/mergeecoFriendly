@@ -5,7 +5,6 @@ import { getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { CatalogFilterChips, FilterRosetteChild } from './CatalogFilterChips';
 import { CatalogProductCard } from './CatalogProductCard';
 
@@ -92,10 +91,6 @@ export function CategoryCatalogView({
             />
           ))}
         </div>
-      </div>
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
       </div>
     </div>
   );

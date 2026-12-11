@@ -5,7 +5,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { WomenSection } from '@/components/about/WomenSection';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { buildPageMetadata, getAboutPageJsonLd, getBreadcrumbJsonLd } from '@/lib/seo';
 import { Users, Leaf, Target, MapPin, ShieldCheck, Flame } from 'lucide-react';
 
@@ -203,10 +202,6 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
       </div>
 
       <WomenSection locale={locale} dict={dict} />
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
-      </div>
     </div>
   );
 }

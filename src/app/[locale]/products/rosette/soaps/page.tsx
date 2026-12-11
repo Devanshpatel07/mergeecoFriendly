@@ -9,7 +9,6 @@ import { JsonLd } from '@/components/layout/JsonLd';
 import { CatalogFilterChips } from '@/components/catalog/CatalogFilterChips';
 import { ComingSoonBanner } from '@/components/catalog/ComingSoonBanner';
 import { CatalogProductCard } from '@/components/catalog/CatalogProductCard';
-import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog';
 import { buildPageMetadata, getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
@@ -142,10 +141,6 @@ export default function RosetteSoapsPage({ params }: { params: { locale: string 
             </div>
           </div>
         )}
-      </div>
-
-      <div className="mt-16">
-        <BulkOrderCTA dict={dict} />
       </div>
     </div>
   );

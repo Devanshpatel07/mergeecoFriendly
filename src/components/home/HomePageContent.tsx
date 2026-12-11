@@ -5,7 +5,6 @@ import { JsonLd } from '@/components/layout/JsonLd';
 import { Hero } from './Hero';
 import { CategoryCards } from './CategoryCards';
 import { FeaturedProduct } from './FeaturedProduct';
-import { BulkOrderCTA } from './BulkOrderCTA';
 import { InstagramGrid } from './InstagramGrid';
 import { HowToOrder } from './HowToOrder';
 
@@ -25,7 +24,6 @@ export function HomePageContent({ locale }: HomePageContentProps) {
       <CategoryCards locale={locale} dict={dict} />
       <InstagramGrid dict={dict} />
       <FeaturedProduct locale={locale} dict={dict} />
-      <BulkOrderCTA dict={dict} />
       <HowToOrder dict={dict} />
     </>
   );

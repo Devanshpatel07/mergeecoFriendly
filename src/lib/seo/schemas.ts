@@ -124,7 +124,7 @@ export function getLocalBusinessJsonLd(locale: string = 'en') {
       itemListElement: [
         {
           '@type': 'OfferCatalog',
-          name: 'Disposable Paper Cups (250 ml & Bulk Sizes)',
+          name: 'Disposable Paper Cups (150 ml, 250 ml & 350 ml)',
           url: `${SITE_URL}/${lang}/products/paper-cups`,
         },
         {
