@@ -3,30 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { clampCartQuantity, MAX_CART_QTY, MIN_CART_QTY, useCart } from '@/context/CartContext';
-import type { Dictionary } from '@/lib/i18n';
-import type { AddToCartInput } from '@/types/cart';
-
-export interface AddToCartLabels {
-  addToCart: string;
-  added: string;
-  addedToast: string;
-  comingSoon: string;
-  qtyLabel: string;
-  decreaseQty: string;
-  increaseQty: string;
-}
-
-export function getAddToCartLabels(dict?: Dictionary): AddToCartLabels {
-  return {
-    addToCart: dict?.cart?.addToCart || 'Add to Cart',
-    added: dict?.cart?.added || 'Added ✓',
-    addedToast: dict?.cart?.addedToast || 'Added to cart',
-    comingSoon: dict?.cart?.comingSoon || 'Coming Soon',
-    qtyLabel: dict?.cart?.qtyLabel || 'Quantity',
-    decreaseQty: dict?.cart?.decreaseQty || 'Decrease quantity',
-    increaseQty: dict?.cart?.increaseQty || 'Increase quantity',
-  };
-}
+import type { AddToCartInput, AddToCartLabels } from '@/types/cart';
 
 export interface AddToCartControlsProps {
   item: Omit<AddToCartInput, 'quantity'>;

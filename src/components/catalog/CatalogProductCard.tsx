@@ -3,7 +3,7 @@
 import React from 'react';
 import type { CatalogProduct } from '@/data/products';
 import type { Dictionary } from '@/lib/i18n';
-import { getAddToCartLabels } from './AddToCartControls';
+import { getAddToCartLabels } from '@/types/cart';
 import { ProductCard } from './ProductCard';
 
 interface CatalogProductCardProps {

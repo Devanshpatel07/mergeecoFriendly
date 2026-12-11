@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Image, { type ImageLoader } from 'next/image';
-import { AddToCartControls, type AddToCartLabels } from './AddToCartControls';
+import { AddToCartControls } from './AddToCartControls';
+import type { AddToCartLabels } from '@/types/cart';
 
 export interface ProductCardProps {
   id: string;

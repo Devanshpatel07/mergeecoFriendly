@@ -5,7 +5,7 @@ import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
 import { MessageCircle, Instagram } from 'lucide-react';
 import { ComingSoonBanner } from './ComingSoonBanner';
-import { getAddToCartLabels } from './AddToCartControls';
+import { getAddToCartLabels } from '@/types/cart';
 import { ProductCard } from './ProductCard';
 
 interface PaperCupCardProps {
