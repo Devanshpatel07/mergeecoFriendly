@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { SizeGuide } from '@/components/home/SizeGuide';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { ComingSoonBanner } from './ComingSoonBanner';
+import { AddToCartControls, getAddToCartLabels } from './AddToCartControls';
 import { FAQAccordion } from './FAQAccordion';
 import { PaperCupCard } from './PaperCupCard';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
@@ -142,26 +143,43 @@ export function PaperCupDetailView({
               </div>
             )}
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-cream bg-[#25D366] hover:bg-[#1EBE5D] shadow-md hover:shadow-lg transition-all"
-              >
-                <MessageCircle className="w-5 h-5 fill-cream" />
-                <span>Order on WhatsApp</span>
-              </a>
+            <div className="pt-2 space-y-3">
+              <AddToCartControls
+                item={{
+                  id: product.slug,
+                  slug: product.slug,
+                  name: productName,
+                  image: product.images[0] || '/assets/images/categories/paper-cups-cover.webp',
+                  category: product.category,
+                  unit: dict.cart.unitPiece,
+                  price: null,
+                }}
+                inStock={product.inStock}
+                labels={getAddToCartLabels(dict)}
+                variant="full"
+              />
 
-              <a
-                href={getInstagramProfileUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-forest bg-cream-warm hover:bg-forest/10 border-2 border-forest/20 shadow-sm hover:shadow transition-all"
-              >
-                <Instagram className="w-5 h-5 text-earth" />
-                <span>Order on Instagram</span>
-              </a>
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-cream bg-[#25D366] hover:bg-[#1EBE5D] shadow-md hover:shadow-lg transition-all"
+                >
+                  <MessageCircle className="w-5 h-5 fill-cream" />
+                  <span>Order on WhatsApp</span>
+                </a>
+
+                <a
+                  href={getInstagramProfileUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-forest bg-cream-warm hover:bg-forest/10 border-2 border-forest/20 shadow-sm hover:shadow transition-all"
+                >
+                  <Instagram className="w-5 h-5 text-earth" />
+                  <span>Order on Instagram</span>
+                </a>
+              </div>
             </div>
 
             <div className="pt-4 grid grid-cols-3 gap-3 border-t border-forest/10 text-center">

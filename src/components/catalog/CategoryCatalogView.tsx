@@ -86,6 +86,7 @@ export function CategoryCatalogView({
               key={product.id}
               product={product}
               locale={locale}
+              dict={dict}
               priceComingSoonLabel={dict.catalog.priceComingSoon}
               comingSoonLabel={dict.catalog.comingSoon}
             />

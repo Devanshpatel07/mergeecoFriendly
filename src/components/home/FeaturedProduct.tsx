@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { SizeGuide } from './SizeGuide';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
+import { AddToCartControls, getAddToCartLabels } from '@/components/catalog/AddToCartControls';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
 import { MessageCircle, Instagram, CheckCircle2 } from 'lucide-react';
@@ -114,25 +115,42 @@ export function FeaturedProduct({ locale, dict }: FeaturedProductProps) {
               </div>
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-cream bg-[#25D366] hover:bg-[#1EBE5D] shadow-md hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
-              >
-                <MessageCircle className="w-5 h-5 fill-cream" />
-                <span>{dict.featured.orderWhatsapp}</span>
-              </a>
-              <a
-                href={getInstagramProfileUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-forest bg-cream hover:bg-forest/10 border-2 border-forest/20 shadow-sm hover:shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
-              >
-                <Instagram className="w-5 h-5 text-earth" />
-                <span>{dict.featured.orderInstagram}</span>
-              </a>
+            <div className="pt-2 space-y-3">
+              <AddToCartControls
+                item={{
+                  id: product.slug,
+                  slug: product.slug,
+                  name: product.name[lang] || product.name.en,
+                  image: product.images[0] || '/assets/images/paper-cups/paper-cup-manufacturing.webp',
+                  category: product.category,
+                  unit: dict.cart.unitPiece,
+                  price: null,
+                }}
+                inStock={product.inStock}
+                labels={getAddToCartLabels(dict)}
+                variant="full"
+              />
+
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-cream bg-[#25D366] hover:bg-[#1EBE5D] shadow-md hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+                >
+                  <MessageCircle className="w-5 h-5 fill-cream" />
+                  <span>{dict.featured.orderWhatsapp}</span>
+                </a>
+                <a
+                  href={getInstagramProfileUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-forest bg-cream hover:bg-forest/10 border-2 border-forest/20 shadow-sm hover:shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                >
+                  <Instagram className="w-5 h-5 text-earth" />
+                  <span>{dict.featured.orderInstagram}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

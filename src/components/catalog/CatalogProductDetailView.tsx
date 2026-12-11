@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { CatalogProduct } from '@/data/products';
 import type { Dictionary } from '@/lib/i18n';
 import { CatalogProductCard } from './CatalogProductCard';
+import { AddToCartControls, getAddToCartLabels } from './AddToCartControls';
 import { ProductGallery } from './ProductGallery';
 import { ProductSpecsTable } from './ProductSpecsTable';
 import { Breadcrumbs, BreadcrumbItem } from '@/components/layout/Breadcrumbs';
@@ -172,26 +173,46 @@ export function CatalogProductDetailView({
               </div>
             )}
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-cream bg-[#25D366] hover:bg-[#1EBE5D] shadow-md hover:shadow-lg transition-all"
-              >
-                <MessageCircle className="w-5 h-5 fill-cream" />
-                <span>Order / Enquire on WhatsApp</span>
-              </a>
+            <div className="pt-2 space-y-3">
+              <AddToCartControls
+                item={{
+                  id: activeVariant
+                    ? `${product.id}::${activeVariant.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+                    : product.id,
+                  slug: product.slug,
+                  name: activeVariant ? `${product.name} (${activeVariant.label})` : product.name,
+                  image: activeMainImg,
+                  category: product.category,
+                  unit: dict.cart.unitPiece,
+                  price: product.price,
+                  ...(activeVariant ? { note: activeVariant.label } : {}),
+                }}
+                inStock={true}
+                labels={getAddToCartLabels(dict)}
+                variant="full"
+              />
 
-              <a
-                href={getInstagramProfileUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-forest-dark bg-cream-warm hover:bg-forest/10 border-2 border-forest/25 shadow-sm hover:shadow transition-all"
-              >
-                <Instagram className="w-5 h-5 text-earth" />
-                <span>Order on Instagram</span>
-              </a>
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-cream bg-[#25D366] hover:bg-[#1EBE5D] shadow-md hover:shadow-lg transition-all"
+                >
+                  <MessageCircle className="w-5 h-5 fill-cream" />
+                  <span>Order / Enquire on WhatsApp</span>
+                </a>
+
+                <a
+                  href={getInstagramProfileUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full text-base font-bold text-forest-dark bg-cream-warm hover:bg-forest/10 border-2 border-forest/25 shadow-sm hover:shadow transition-all"
+                >
+                  <Instagram className="w-5 h-5 text-earth" />
+                  <span>Order on Instagram</span>
+                </a>
+              </div>
             </div>
 
             <div className="pt-4 border-t border-forest/15 flex items-center justify-between text-xs text-ink">
@@ -221,6 +242,7 @@ export function CatalogProductDetailView({
                   key={rel.id}
                   product={rel}
                   locale={locale}
+                  dict={dict}
                   priceComingSoonLabel={dict.catalog.priceComingSoon}
                   comingSoonLabel={dict.catalog.comingSoon}
                 />

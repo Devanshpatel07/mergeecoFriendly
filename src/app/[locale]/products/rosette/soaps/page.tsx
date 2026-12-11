@@ -106,6 +106,7 @@ export default function RosetteSoapsPage({ params }: { params: { locale: string 
                 key={product.id}
                 product={product}
                 locale={locale}
+                dict={dict}
                 priceComingSoonLabel={dict.catalog.priceComingSoon}
                 comingSoonLabel={dict.catalog.comingSoon}
               />
