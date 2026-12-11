@@ -105,6 +105,11 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                     ? 'मर्ज इको-फ्रेंडली प्रा. लि. की स्थापना दो मुख्य लक्ष्यों के साथ की गई: शहरी कैटरिंग और कैफे में भरोसेमंद पर्यावरण-अनुकूल पेपर कप प्रदान करना, तथा भोपाल की महिलाओं के लिए सम्मानजनक कौशल और आजीविका के अवसर तैयार करना।'
                     : 'Merge Eco-Friendly Pvt. Ltd. was founded to address two pressing challenges: replacing single-use waste across urban catering and cafés with dependable eco-friendly solutions, and building dignifying, skilled manufacturing livelihoods for women in Bhopal.'}
                 </p>
+                <p className="text-base text-ink leading-relaxed">
+                  {isHi
+                    ? 'बेहतरीन गुणवत्ता वाले पेपर कप, हस्तनिर्मित साबुन और प्राकृतिक शहद का निर्माण — साथ ही पारंपरिक फर्नीचर, हस्तशिल्प और वन उत्पादों के क्षेत्र में विस्तार की योजना।'
+                    : 'Creating quality paper cups, handmade soaps, and natural honey — with plans to expand into traditional furniture, handicrafts, and forest products.'}
+                </p>
               </div>
 
               <div className="space-y-3">
