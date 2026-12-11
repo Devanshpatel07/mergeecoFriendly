@@ -6,7 +6,7 @@ export const PAPER_CUP_PRODUCTS: PaperCupProduct[] = [
     category: 'paper-cups',
     brand: 'merge',
     brandLabel: 'Merge Eco-Friendly',
-    photoComingSoon: true,
+    photoComingSoon: false,
     name: {
       en: '250 ml Food-Grade Paper Cup',
       hi: '250 मिली फूड-ग्रेड पेपर कप',
@@ -19,7 +19,7 @@ export const PAPER_CUP_PRODUCTS: PaperCupProduct[] = [
       en: 'Our flagship paper cup engineered for cafés, corporate cafeterias, tea stalls, restaurants, and catering services across Madhya Pradesh and India. Made with certified virgin food-grade paper, ultrasonic seam sealing, and reinforced bottom curling for comfortable thermal handling.',
       hi: 'हमारा मुख्य उत्पाद, 250 मिली पेपर कप कैफे, कॉर्पोरेट कैंटीन, चाय स्टॉल, रेस्तरां और खानपान सेवाओं के लिए तैयार किया गया है।',
     },
-    images: [],
+    images: ['/assets/images/paper-cups/paper-cup-250ml.webp'],
     specs: {
       Capacity: '250 ml (approx. 8.5 oz)',
       Material: 'Certified Virgin Food-Grade Paper (ITC / Century)',
@@ -43,7 +43,7 @@ export const PAPER_CUP_PRODUCTS: PaperCupProduct[] = [
     category: 'paper-cups',
     brand: 'merge',
     brandLabel: 'Merge Eco-Friendly',
-    photoComingSoon: true,
+    photoComingSoon: false,
     name: {
       en: '150 ml Cutting Chai & Espresso Cup',
       hi: '150 मिली कटिंग चाय एवं एस्प्रेसो कप',
@@ -56,7 +56,7 @@ export const PAPER_CUP_PRODUCTS: PaperCupProduct[] = [
       en: 'Calibrated for quick-service tea vendors, kiosks, and corporate refreshment counters needing standard 150ml portions at our Bhopal manufacturing unit.',
       hi: 'हमारी भोपाल विनिर्माण इकाई में आगामी उत्पादन। चाय विक्रेताओं, कियोस्क और कॉर्पोरेट रिफ्रेशमेंट काउंटरों के लिए उपयुक्त।',
     },
-    images: [],
+    images: ['/assets/images/paper-cups/paper-cup-150ml.webp'],
     specs: {
       Capacity: '150 ml (approx. 5 oz)',
       Material: 'Virgin Food-Grade Paper',
@@ -79,7 +79,7 @@ export const PAPER_CUP_PRODUCTS: PaperCupProduct[] = [
     category: 'paper-cups',
     brand: 'merge',
     brandLabel: 'Merge Eco-Friendly',
-    photoComingSoon: true,
+    photoComingSoon: false,
     name: {
       en: '350 ml Large Beverage & Shake Cup',
       hi: '350 मिली लार्ज बेवरेज एवं शेक कप',
@@ -92,7 +92,7 @@ export const PAPER_CUP_PRODUCTS: PaperCupProduct[] = [
       en: 'Designed for beverage chains, juice bars, and cafés. Rigid paper wall provides thermal comfort for chilled and warm drinks alike.',
       hi: 'आधुनिक बेवरेज चेन और कैफे के लिए डिज़ाइन किया गया। ठंडे और गर्म दोनों पेयों के लिए उपयुक्त है।',
     },
-    images: [],
+    images: ['/assets/images/paper-cups/paper-cup-350ml.webp'],
     specs: {
       Capacity: '350 ml (approx. 12 oz)',
       Material: 'Heavy-Duty Food-Grade Paperboard',

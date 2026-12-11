@@ -8,7 +8,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { CatalogFilterChips } from '@/components/catalog/CatalogFilterChips';
-import { ComingSoonBanner } from '@/components/catalog/ComingSoonBanner';
 import { BulkOrderCTA } from '@/components/home/BulkOrderCTA';
 import { getCatalogProductsByCategory } from '@/lib/catalog';
 import { buildPageMetadata, getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
@@ -78,7 +77,17 @@ export default function RosetteLandingPage({ params }: { params: { locale: strin
     ],
   });
 
-  const childCollections = [
+  const childCollections: {
+    id: string;
+    title: string;
+    desc: string;
+    cta: string;
+    href: string;
+    countLabel: string;
+    coverImage: string;
+    isCutout?: boolean;
+    icon: React.ElementType;
+  }[] = [
     {
       id: 'candles',
       title: dict.catalog.candlesTitle,
@@ -113,10 +122,8 @@ export default function RosetteLandingPage({ params }: { params: { locale: strin
         soaps.length > 0
           ? `${soaps.length} ${dict.catalog.productCountPlural}`
           : dict.catalog.comingSoonStatus,
-      banner: {
-        title: dict.catalog.soapsEmptyTitle,
-        subtitle: dict.catalog.soapsComingSoonSubtitle,
-      },
+      coverImage: '/assets/images/categories/rosette-soaps-cover.webp',
+      isCutout: true,
       icon: Droplets,
     },
   ];
@@ -155,29 +162,26 @@ export default function RosetteLandingPage({ params }: { params: { locale: strin
                 className="group rounded-3xl bg-cream-light border-2 border-forest/15 overflow-hidden shadow-kraft hover:shadow-kraft-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  {col.banner ? (
-                    <ComingSoonBanner
-                      title={col.banner.title}
-                      subtitle={col.banner.subtitle}
-                      badge={col.countLabel}
-                      icon="droplet"
-                      ratio="4/3"
-                      className="rounded-none border-0 shadow-none"
+                  <div
+                    className={`relative aspect-[4/3] w-full overflow-hidden ${
+                      col.isCutout
+                        ? 'bg-[radial-gradient(circle_at_center,_#FAF6EE_35%,_#EAE2D3_100%)]'
+                        : 'bg-cream-warm'
+                    }`}
+                  >
+                    <Image
+                      src={col.coverImage}
+                      alt={col.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className={`${
+                        col.isCutout ? 'object-contain p-3' : 'object-cover'
+                      } group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                     />
-                  ) : (
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream-warm">
-                      <Image
-                        src={col.coverImage!}
-                        alt={col.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 380px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
-                        {col.countLabel}
-                      </span>
-                    </div>
-                  )}
+                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-cream/95 text-forest-dark border border-forest/20 shadow-sm">
+                      {col.countLabel}
+                    </span>
+                  </div>
 
                   <div className="p-6 sm:p-7 space-y-3">
                     <div className="flex items-center gap-2 text-earth text-xs font-bold uppercase tracking-wider">

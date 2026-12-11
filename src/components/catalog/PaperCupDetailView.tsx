@@ -71,7 +71,7 @@ export function PaperCupDetailView({
                 )}
               </div>
             ) : (
-              <div className="relative aspect-square w-full rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream-warm">
+              <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden border-2 border-forest/20 shadow-kraft-lg bg-cream-warm">
                 <Image
                   src={product.images[0]}
                   alt={product.name.en}
