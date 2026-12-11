@@ -5,6 +5,9 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingOrderBar } from '@/components/layout/FloatingOrderBar';
 import { JsonLd } from '@/components/layout/JsonLd';
+import { CartProvider } from '@/context/CartContext';
+import { CartDrawer } from '@/components/cart/CartDrawer';
+import { CartToast } from '@/components/cart/CartToast';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
 import { SITE_URL, getOrganizationJsonLd, getWebSiteJsonLd } from '@/lib/seo';
 import { Analytics } from '@vercel/analytics/react';
@@ -123,12 +126,16 @@ export default function LocaleLayout({
           Skip to main content
         </a>
 
-        <Header locale={locale} dict={dict} />
-        <main id="main-content" className="flex-grow">
-          {children}
-        </main>
-        <Footer locale={locale} dict={dict} />
-        <FloatingOrderBar />
+        <CartProvider>
+          <Header locale={locale} dict={dict} />
+          <main id="main-content" className="flex-grow">
+            {children}
+          </main>
+          <Footer locale={locale} dict={dict} />
+          <FloatingOrderBar dict={dict} />
+          <CartDrawer locale={locale} dict={dict} />
+          <CartToast dict={dict} />
+        </CartProvider>
 
         {Boolean(process.env.VERCEL) && (
           <>

@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/layout/JsonLd';
 import { CatalogFilterChips } from '@/components/catalog/CatalogFilterChips';
 import { ComingSoonBanner } from '@/components/catalog/ComingSoonBanner';
 import { CatalogProductCard } from '@/components/catalog/CatalogProductCard';
+import { AddToCartControls, getAddToCartLabels } from '@/components/catalog/AddToCartControls';
 import { getCatalogProductsByCategory } from '@/lib/catalog';
 import { buildPageMetadata, getBreadcrumbJsonLd, getCollectionPageJsonLd } from '@/lib/seo';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
@@ -122,6 +123,24 @@ export default function RosetteSoapsPage({ params }: { params: { locale: string 
               ratio="16/10"
               className="border-t-4 border-t-gold-light shadow-2xl"
             />
+
+            <div className="max-w-md mx-auto pt-2">
+              <AddToCartControls
+                item={{
+                  id: 'rosette-soaps-enquiry',
+                  slug: 'rosette/soaps',
+                  name: dict.categories.soaps.title,
+                  image: '/assets/images/categories/rosette-soaps-cover.webp',
+                  category: 'soaps',
+                  unit: dict.cart.unitPiece,
+                  price: null,
+                  note: dict.cart.comingSoon,
+                }}
+                inStock={true}
+                labels={getAddToCartLabels(dict)}
+                variant="full"
+              />
+            </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <a

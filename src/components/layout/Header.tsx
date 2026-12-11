@@ -8,6 +8,7 @@ import { Menu, X, PhoneCall } from 'lucide-react';
 import { LanguageToggle } from './LanguageToggle';
 import { DesktopNav } from './DesktopNav';
 import { MobileDrawer } from './MobileDrawer';
+import { CartHeaderButton } from '@/components/cart/CartHeaderButton';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 import type { Dictionary } from '@/lib/i18n';
 
@@ -150,6 +151,7 @@ export function Header({ locale, dict }: HeaderProps) {
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <LanguageToggle currentLocale={locale} />
+            <CartHeaderButton dict={dict} />
             <a
               href={orderWhatsappUrl}
               target="_blank"
@@ -162,6 +164,7 @@ export function Header({ locale, dict }: HeaderProps) {
           </div>
 
           <div className="flex items-center gap-2 lg:hidden shrink-0">
+            <CartHeaderButton dict={dict} compact />
             <LanguageToggle currentLocale={locale} />
             <button
               type="button"

@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { ChevronDown, ChevronRight, PhoneCall } from 'lucide-react';
+import { ChevronDown, ChevronRight, PhoneCall, ShoppingCart } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
 import type { Dictionary } from '@/lib/i18n';
 
 interface MobileDrawerProps {
@@ -26,6 +27,9 @@ export function MobileDrawer({
   onCloseMenu,
   whatsappUrl,
 }: MobileDrawerProps) {
+  const { hydrated, getTotalItems } = useCart();
+  const totalItems = hydrated ? getTotalItems() : 0;
+
   return (
     <div className="lg:hidden border-t border-forest/10 bg-cream px-4 pt-3 pb-6 shadow-xl">
       <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
@@ -129,6 +133,11 @@ export function MobileDrawer({
           { href: `/${locale}/about`, label: dict.nav.about },
           { href: `/${locale}/factory`, label: dict.nav.factory },
           { href: `/${locale}/contact`, label: dict.nav.contact },
+          {
+            href: `/${locale}/cart`,
+            label: totalItems > 0 ? `${dict.cart.title} (${totalItems})` : dict.cart.title,
+            isCart: true,
+          },
         ].map((link) => {
           const active = isExactPath(link.href);
           return (
@@ -142,7 +151,10 @@ export function MobileDrawer({
                   : 'text-ink active:bg-forest/10 [@media(hover:hover)]:hover:bg-forest/5'
               }`}
             >
-              <span>{link.label}</span>
+              <span className="inline-flex items-center gap-2">
+                {link.isCart && <ShoppingCart className="w-4 h-4" />}
+                <span>{link.label}</span>
+              </span>
               <ChevronRight className="w-4 h-4 opacity-70" />
             </Link>
           );
