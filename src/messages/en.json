@@ -96,33 +96,6 @@
     "videoTitle": "Watch Our Manufacturing Unit in Action",
     "videoDesc": "See how our women-led team operates our Bhopal manufacturing unit to produce eco-friendly paper cups and Rosette products."
   },
-  "why": {
-    "badge": "Why Partner With Us",
-    "title": "Why Choose Merge Eco-Friendly?",
-    "subtitle": "Reliable supply, genuine eco-friendly sustainability, and uncompromising quality for your business.",
-    "cards": {
-      "1": {
-        "title": "Eco-Friendly Products",
-        "desc": "Embrace an eco-friendly lifestyle with biodegradable paper and organic Rosette ingredients."
-      },
-      "2": {
-        "title": "Consistent Quality",
-        "desc": "Ultrasonic sealing ensures every 250ml cup delivers zero sogginess and zero leakage."
-      },
-      "3": {
-        "title": "Diverse Product Range",
-        "desc": "From daily beverage disposables to Rosette artisanal personal care and gifting candles."
-      },
-      "4": {
-        "title": "Wholesale & Bulk Supply",
-        "desc": "Flexible order slabs, reliable delivery schedules, and custom branding options."
-      },
-      "5": {
-        "title": "Customer-First Support",
-        "desc": "Direct WhatsApp assistance, transparent billing, and dedicated order tracking."
-      }
-    }
-  },
   "wholesale": {
     "badge": "B2B & Bulk Inquiries",
     "title": "Power Your Business With Eco-Friendly Disposables",
@@ -213,7 +186,7 @@
     "browseCupsCta": "Explore Paper Cups",
     "rosetteBadge": "Artisan Brand by Merge Eco-Friendly",
     "rosetteTitle": "Rosette Artisan Collection",
-    "rosetteSubtitle": "Handcrafted in Bhopal by local women artisans — sculptural soy wax candles, Jasmonite home decor trays, and natural bath care.",
+    "rosetteSubtitle": "Handcrafted in Bhopal by local women artisans - sculptural soy wax candles, Jasmonite home decor trays, and natural bath care.",
     "browseRosetteCta": "Explore Rosette",
     "candlesBadge": "Rosette Collection",
     "candlesTitle": "Rosette Handcrafted Candles",
@@ -230,7 +203,7 @@
     "notifyWhatsapp": "Notify me / Enquire on WhatsApp",
     "brandSectionBadge": "Product Families",
     "brandSectionTitle": "Merge Eco & Rosette Collections by Category",
-    "brandSectionSubtitle": "Choose a collection to explore — Merge Eco-Friendly Paper Cups or Rosette Candles, Home Decor, and upcoming Soaps.",
+    "brandSectionSubtitle": "Choose a collection to explore - Merge Eco-Friendly Paper Cups or Rosette Candles, Home Decor, and upcoming Soaps.",
     "galleryView": "Studio Gallery",
     "cutoutView": "Transparent Studio View",
     "selectVariant": "Select Color / Variant",
