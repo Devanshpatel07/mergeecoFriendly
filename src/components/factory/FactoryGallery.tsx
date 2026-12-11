@@ -183,7 +183,18 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
-                ) : null}
+                ) : (
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/assets/images/paper-cups/paper-cup-manufacturing.webp"
+                    aria-label={dict.factory.videoTitle}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  >
+                    <source src="/assets/videos/mergeeco-friendly-video.mp4" type="video/mp4" />
+                  </video>
+                )}
               </div>
             </div>
           </div>
