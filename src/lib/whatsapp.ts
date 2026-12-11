@@ -1,4 +1,5 @@
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP || '919303744922';
+export const CONTACT_EMAIL = 'mergeecofriendlypvt@gmail.com';
 
 interface WhatsAppOrderParams {
   productName: string;
@@ -62,4 +63,45 @@ export function buildWhatsAppQuoteUrl(data: {
   lines.push('Kindly provide a formal quote and delivery estimate. Thank you!');
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export interface CartOrderPayload {
+  items: { name: string; quantity: number; unit: string; price: number | null; note?: string }[];
+  customer: {
+    name: string;
+    phone: string;
+    city: string;
+    notes?: string;
+  };
+}
+
+function formatCartOrderLines(payload: CartOrderPayload): string {
+  const lines = ['Hello Merge Eco-Friendly! I would like to place an order:'];
+
+  payload.items.forEach((item, idx) => {
+    const noteSuffix = item.note ? ` (${item.note})` : '';
+    const priceSuffix =
+      item.price !== null ? ` — ₹${(item.price * item.quantity).toLocaleString('en-IN')}` : '';
+    lines.push(`${idx + 1}. ${item.name}${noteSuffix} - Qty: ${item.quantity} ${item.unit}${priceSuffix}`);
+  });
+
+  lines.push('');
+  lines.push(`Name: ${payload.customer.name}`);
+  lines.push(`Phone: ${payload.customer.phone}`);
+  lines.push(`City: ${payload.customer.city}`);
+  if (payload.customer.notes?.trim()) {
+    lines.push(`Notes: ${payload.customer.notes.trim()}`);
+  }
+
+  return lines.join('\n');
+}
+
+export function buildCartWhatsAppUrl(payload: CartOrderPayload): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formatCartOrderLines(payload))}`;
+}
+
+export function buildCartMailtoUrl(payload: CartOrderPayload): string {
+  const subject = `Order Quote Request — ${payload.customer.name} (${payload.customer.city})`;
+  const body = formatCartOrderLines(payload);
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
