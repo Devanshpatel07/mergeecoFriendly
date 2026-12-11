@@ -80,9 +80,10 @@ function formatCartOrderLines(payload: CartOrderPayload): string {
 
   payload.items.forEach((item, idx) => {
     const noteSuffix = item.note ? ` (${item.note})` : '';
+    const unitLabel = item.quantity === 1 ? item.unit : item.unit === 'unit' ? 'units' : item.unit;
     const priceSuffix =
       item.price !== null ? ` — ₹${(item.price * item.quantity).toLocaleString('en-IN')}` : '';
-    lines.push(`${idx + 1}. ${item.name}${noteSuffix} - Qty: ${item.quantity} ${item.unit}${priceSuffix}`);
+    lines.push(`${idx + 1}. ${item.name}${noteSuffix} - Qty: ${item.quantity} ${unitLabel}${priceSuffix}`);
   });
 
   lines.push('');
