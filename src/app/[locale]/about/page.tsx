@@ -28,16 +28,16 @@ export async function generateMetadata({
     keywords:
       locale === 'hi'
         ? [
-            'मर्ज इको-फ्रेंडली प्रा. लि. भोपाल',
-            'महिला संचालित विनिर्माण इकाई',
-            'रोसेट स्टूडियो भोपाल',
-          ]
+          'मर्ज इको-फ्रेंडली प्रा. लि. भोपाल',
+          'महिला संचालित विनिर्माण इकाई',
+          'रोसेट स्टूडियो भोपाल',
+        ]
         : [
-            'merge eco friendly pvt ltd bhopal',
-            'women led manufacturing company bhopal',
-            'rosette artisan studio madhya pradesh',
-            'paper cup company trilanga shahpura',
-          ],
+          'merge eco friendly pvt ltd bhopal',
+          'women led manufacturing company bhopal',
+          'rosette artisan studio madhya pradesh',
+          'paper cup company trilanga shahpura',
+        ],
   });
 }
 
@@ -79,14 +79,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
         <div className="max-w-5xl mx-auto mb-20">
           <div className="rounded-3xl bg-cream-light border-2 border-forest/20 p-8 sm:p-12 lg:p-14 shadow-kraft-lg space-y-8">
             <div className="flex flex-col items-center text-center space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest/10 text-forest-dark text-xs font-bold uppercase tracking-wider border border-forest/15">
-                <MapPin className="w-3.5 h-3.5 text-earth" />
-                <span>
-                  {isHi
-                    ? 'मुख्यालय: भोपाल, मध्य प्रदेश, भारत'
-                    : 'Headquartered in Bhopal, Madhya Pradesh, India'}
-                </span>
-              </div>
+
               <h2 className="text-3xl sm:text-4xl font-serif font-black text-forest-dark leading-tight max-w-3xl">
                 {isHi
                   ? 'पर्यावरण-अनुकूल (Eco-Friendly) विकल्प और रोसेट हस्तशिल्प'
@@ -107,7 +100,19 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                 <p className="text-base text-ink leading-relaxed">
                   {isHi
                     ? 'बेहतरीन गुणवत्ता वाले पेपर कप, हस्तनिर्मित साबुन और प्राकृतिक शहद का निर्माण — साथ ही पारंपरिक फर्नीचर, हस्तशिल्प और वन उत्पादों के क्षेत्र में विस्तार की योजना।'
-                    : 'Creating quality paper cups, handmade soaps, and natural honey — with plans to expand into traditional furniture, handicrafts, and forest products.'}
+                    : 'Make quality paper cups, handmade soaps and natural honey - then grow into traditional furniture, handicrafts and forest products'}
+                </p>
+              </div>
+
+              {/*vision */}
+              <div className="space-y-3">
+                <h3 className="font-serif font-bold text-xl text-forest-dark">
+                  {isHi ? 'हमारा संस्थापक दृष्टिकोण' : 'Our Founding Vision'}
+                </h3>
+                <p className="text-base text-ink leading-relaxed">
+                  {isHi
+                    ? 'एक समावेशी पर्यावरण-अनुकूल उद्यम, जहाँ महिलाएँ और जनजातीय समुदाय अपने कौशल और पारंपरिक ज्ञान के माध्यम से आजीविका अर्जित करते हैं।'
+                    : 'An inclusive eco-enterprise where women and tribal communities earn from their skills and traditional knowledge. '}
                 </p>
               </div>
 

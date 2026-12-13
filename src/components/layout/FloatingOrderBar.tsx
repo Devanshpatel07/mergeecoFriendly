@@ -24,7 +24,7 @@ export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
 
   return (
     <>
-      <div className="hidden md:flex items-center gap-3 fixed bottom-6 right-6 z-40">
+      <div className="hidden md:flex items-center gap-3 fixed bottom-5 right-5 z-30">
         {totalItems > 0 && (
           <button
             type="button"
@@ -55,7 +55,7 @@ export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
         <button
           type="button"
           onClick={openDrawer}
-          className="md:hidden fixed bottom-16 right-3 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest text-cream text-xs font-extrabold shadow-xl border border-gold-light/50 active:scale-95 transition-all"
+          className="md:hidden fixed bottom-16 right-3 z-30 flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest text-cream text-xs font-extrabold shadow-xl border border-gold-light/50 active:scale-95 transition-all"
           aria-label={`${dict.cart.openCartLabel} (${totalItems} ${countSuffix})`}
         >
           <ShoppingBag className="w-4 h-4 text-gold-light" />
@@ -65,7 +65,7 @@ export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
         </button>
       )}
 
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-t border-forest/15 px-3 py-2.5 shadow-2xl">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-cream/95 backdrop-blur-md border-t border-forest/15 px-3 py-2.5 shadow-2xl">
         <div className="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
           <a
             href={whatsappUrl}
