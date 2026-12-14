@@ -19,10 +19,10 @@
     "shopBtn": "Explore Products",
     "instaBtn": "Order on Instagram",
     "stats": {
-      "cups": "100% Food-Grade",
-      "plasticFree": "Eco-Friendly Products",
-      "local": "Handmade in Bhopal",
-      "community": "Women-Operated"
+      "cups": "Paper Cups",
+      "plasticFree": "Handmade Soaps",
+      "local": "Natural Honey",
+      "community": "Tribal Crafts"
     }
   },
   "badges": {
@@ -94,7 +94,121 @@
       }
     },
     "videoTitle": "Watch Our Manufacturing Unit in Action",
-    "videoDesc": "See how our women-led team operates our Bhopal manufacturing unit to produce eco-friendly paper cups and Rosette products."
+    "videoDesc": "See how our women-led team operates our Bhopal manufacturing unit to produce eco-friendly paper cups and Rosette products.",
+    "heroSection": {
+      "eyebrow": "MANUFACTURING UNIT · BHOPAL",
+      "h1": "Everyday eco-products. Livelihoods that last.",
+      "subtitle": "Paper cups and handmade soaps today, natural honey and tribal products next.",
+      "whatsappBtn": "Chat on WhatsApp",
+      "exploreCupsBtn": "Explore Paper Cups",
+      "chips": {
+        "cups": "Paper cups (Live)",
+        "soaps": "Handmade soaps (Next)",
+        "honey": "Natural honey (Next)",
+        "crafts": "Tribal crafts (Later)"
+      },
+      "cupsPhotoAlt": "Stack of kraft paper cups crafted at Merge Eco-Friendly Bhopal",
+      "teamPhotoAlt": "Merge Eco-Friendly women team",
+      "teamPhotoCaption": "Merge Eco-Friendly women team",
+      "features": {
+        "formingTitle": "Automated Forming",
+        "formingDesc": "High-speed forming machines ensuring accurate rim curling and uniform wall thickness.",
+        "testingTitle": "Thermal Leak Testing",
+        "testingDesc": "Random batch boiling water stress tests at 95°C to guarantee zero bottom or side leaks.",
+        "packingTitle": "Hygienic Packing",
+        "packingDesc": "Dust-proof, moisture-barrier cartons packed under strict hygienic sanitization protocols."
+      }
+    }
+  },
+  "factorySections": {
+    "enquireWhatsapp": "Enquire on WhatsApp",
+    "cupsExtra": "7 sizes (35 to 250 ml), food-grade kraft paper, bulk packs, leak-tested, hygienically packed.",
+    "soapsExtra": "4 types (Glycerine, De-Tan, Ubtan, Rose), every ingredient listed on the label, made in small batches.",
+    "specialty": {
+      "candles": {
+        "badge": "Rosette • Candles",
+        "status": "Bhopal Studio",
+        "title": "Candles",
+        "desc": "Handcrafted decorative candles, made by hand in Bhopal.",
+        "alt": "Handcrafted Rosette Blush Pink Rose Pillar Candle"
+      },
+      "decor": {
+        "badge": "Rosette • Home Decor / Jesmonite",
+        "status": "Bhopal Studio",
+        "title": "Home Decor / Jesmonite",
+        "desc": "Handmade Jesmonite trays, holders and decor accents, each piece shaped by hand.",
+        "alt": "Handmade Rosette Starfish Jesmonite trinket tray"
+      },
+      "womensTeam": {
+        "badge": "Bhopal Manufacturing Unit",
+        "status": "ONGOING",
+        "title": "Women's Team",
+        "desc": "Women hold the production roles in our unit. Skills training and a regular income. Our aim: every cup, soap and candle puts income in a woman's hands.",
+        "teamAlt": "Merge Eco-Friendly women team",
+        "soapAlt": "Women artisans preparing handmade soap"
+      }
+    },
+    "soapShowcase": {
+      "badge": "Somya Sundar Handmade Soaps",
+      "title": "Handmade Soaps & Herbal Varieties",
+      "subtitle": "Glycerine, De-Tan, Ubtan, and our upcoming Rose Soap — crafted in small batches with full ingredient transparency.",
+      "cardEyebrow": "Handmade Soaps • 4 Types",
+      "cardHeading": "Somya Sundar Herbal Soap Line",
+      "cardDesc": "4 types (Glycerine, De-Tan, Ubtan, Rose), every ingredient listed on the label, made in small batches in Bhopal.",
+      "cardImgAlt": "Rosette handcrafted herbal soap bar with rose petals and jasmine blossoms",
+      "tableHeading": "Soap Varieties & Key Benefits",
+      "colVariety": "Soap Type",
+      "colStatus": "Status",
+      "colBenefit": "Description",
+      "statusNext": "Next / Coming Soon",
+      "ingredientsTitle": "Full Ingredient List (Listed on Label)",
+      "ingredientsIntro": "Every natural ingredient across our Somya Sundar soap line is clearly listed:"
+    },
+    "candlesShowcase": {
+      "badge": "Rosette Handcrafted Studio",
+      "title": "Decorative Candles Crafted by Hand",
+      "subtitle": "Small-batch sculpted floral, pillar, and tray candles made by women artisans in Bhopal.",
+      "cardEyebrow": "Rosette • Candles",
+      "cardHeading": "Handcrafted Decorative Candles",
+      "cardDesc": "Handcrafted decorative candles, made by hand in Bhopal.",
+      "cardCta": "Explore Candles Catalog",
+      "cardImgAlt": "Rosette handcrafted knitted-boot decorative candles",
+      "tableHeading": "Featured Candle Designs",
+      "colProduct": "Candle Design",
+      "colCategory": "Format",
+      "calloutTitle": "Crafted in Bhopal",
+      "calloutText": "Prepared in small studio batches for home interiors, festive decor, and direct gifting enquiries."
+    },
+    "decorShowcase": {
+      "badge": "Rosette Jasmonite Home Decor",
+      "title": "Hand-Cast Jesmonite Trays & Accents",
+      "subtitle": "Trinket trays, fluted platters, and storage boxes shaped by hand at our Bhopal workshop.",
+      "cardEyebrow": "Rosette • Home Decor / Jesmonite",
+      "cardHeading": "Handmade Jesmonite Decor",
+      "cardDesc": "Handmade Jesmonite trays, holders and decor accents, each piece shaped by hand.",
+      "cardCta": "Explore Home Decor Catalog",
+      "cardImgAlt": "Rosette Starfish Jesmonite trinket tray and jewellery holder",
+      "tableHeading": "Signature Pieces & Verified Dimensions",
+      "colPiece": "Decor Piece",
+      "colUse": "Usage",
+      "colSize": "Dimensions",
+      "calloutTitle": "Finished by Hand",
+      "calloutText": "Available in cream, white-green, blush pink, caramel, and terracotta combinations on order enquiry."
+    },
+    "communityShowcase": {
+      "badge": "Traditional Skills in Our Making",
+      "title": "Traditional skills, made by hand",
+      "subtitle": "Artisan-made chairs and handicrafts using the traditional skills of women and tribal producers.",
+      "cardEyebrow": "Coming Soon (Phase 3 – Later)",
+      "cardHeading": "Artisan Chairs, Crafts & Community Honey",
+      "cardDesc": "Women hold the production roles in our unit. Skills training and a regular income. Our aim: every cup, soap and candle puts income in a woman's hands.",
+      "tableHeading": "Women-Led & Tribal Livelihood Roadmap",
+      "colInitiative": "Line / Role",
+      "colStage": "Stage",
+      "colDetail": "Details",
+      "calloutTitle": "Our Core Commitment",
+      "calloutText": "Women hold the production roles in our unit. Skills training and a regular income. Our aim: every cup, soap and candle puts income in a woman's hands."
+    }
   },
   "reviews": {
     "badge": "Customer Testimonials",

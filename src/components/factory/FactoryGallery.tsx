@@ -1,14 +1,16 @@
 import React from 'react';
+import Image from 'next/image';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { FactoryAutoPlayVideo } from '@/components/factory/FactoryAutoPlayVideo';
 import {
-  Cog,
+  Home,
+  BadgeCheck,
+  Star,
+  Users,
   CheckCircle2,
+  Clock,
   ShieldCheck,
   PlayCircle,
-  Layers,
-  Factory,
-  Flame,
-  Camera,
 } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 
@@ -22,53 +24,71 @@ const FACTORY_VIDEO_EMBED_URL = process.env.NEXT_PUBLIC_FACTORY_VIDEO_URL || '';
 export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
   const isHi = locale === 'hi';
 
-  const stations = [
+  const businesses = [
     {
-      icon: Cog,
-      badge: isHi ? 'मुख्य फॉर्मिंग यूनिट' : 'Main Forming Unit',
-      status: isHi ? 'फोटो जल्द उपलब्ध' : 'Unit Photo Soon',
-      photoPending: true,
-      title: isHi ? 'ऑटोमैटिक पेपर कप फॉर्मिंग' : 'Paper Cup Forming Unit',
+      icon: Home,
+      badge: isHi ? 'पेपर कप' : 'Paper Cups',
+      status: isHi ? '01 · सक्रिय' : '01 · Live',
+      isLive: true,
+      title: isHi ? 'विश्वसनीय कप आपूर्ति' : 'Reliable cup supply',
       desc: isHi
-        ? '250 मिली कप के किनारों की सटीक कर्लिंग और अल्ट्रासोनिक सीलिंग प्रणाली।'
-        : 'Precision rim curling and ultrasonic seam-sealing calibrated for leak-proof 250 ml cups.',
+        ? 'छोटे व्यवसायों के ऑर्डर के अनुसार 35 मिली से 250 मिली तक क्राफ्ट पेपर कप।'
+        : 'Kraft paper cups, 35 ml to 250 ml, in the quantities small businesses order.',
+      extra: dict.factorySections.cupsExtra,
     },
     {
-      icon: Factory,
-      badge: isHi ? 'भोपाल उत्पादन तल' : 'Bhopal Shopfloor',
-      status: isHi ? 'फोटो जल्द उपलब्ध' : 'Unit Photo Soon',
-      photoPending: true,
-      title: isHi ? 'उच्च-क्षमता उत्पादन लाइन' : 'High-Capacity Shopfloor',
+      icon: BadgeCheck,
+      badge: isHi ? 'हस्तनिर्मित साबुन' : 'Handmade Soaps',
+      status: isHi ? '02 · अगला चरण' : '02 · Next',
+      isLive: false,
+      title: isHi ? 'शुद्ध हस्तनिर्मित साबुन' : 'Honest handmade soap',
       desc: isHi
-        ? 'कैटरिंग, ऑफिस और थोक ऑर्डर के लिए निरंतर फूड-ग्रेड पेपर कप निर्माण।'
-        : 'Organized production lines delivering consistent batch output for catering and wholesale supply.',
+        ? 'सौम्या सुंदर साबुन, जिसमें हर प्राकृतिक सामग्री स्पष्ट रूप से लिखी हो।'
+        : 'Somya Sundar soaps with every natural ingredient clearly listed.',
+      extra: dict.factorySections.soapsExtra,
     },
     {
-      icon: Layers,
-      badge: isHi ? 'सटीक डाई-कटिंग' : 'Die-Cut & Sizing',
-      status: isHi ? 'फोटो जल्द उपलब्ध' : 'Unit Photo Soon',
-      photoPending: true,
-      title: isHi ? 'फूड-ग्रेड रील एवं ब्लैंक स्टेशन' : 'Paper Reel & Blank Prep',
+      icon: Star,
+      badge: isHi ? 'प्राकृतिक शहद' : 'Natural Honey',
+      status: isHi ? '03 · अगला चरण' : '03 · Next',
+      isLive: false,
+      title: isHi ? 'प्राकृतिक शहद' : 'Natural honey',
       desc: isHi
-        ? 'वर्जिन फूड-ग्रेड पेपर रील की स्वच्छ कटिंग और कस्टम प्रिंटिंग तैयारी।'
-        : 'Virgin food-grade paperboard slitting and blank preparation under hygienic controls.',
+        ? 'स्पष्ट लेबल के साथ जनजातीय समुदायों द्वारा एकत्रित शुद्ध वन शहद।'
+        : 'Pure forest honey collected with tribal communities, with a clear label.',
     },
     {
-      icon: Flame,
-      badge: isHi ? 'रोसेट कारीगर स्टूडियो' : 'Rosette Collective',
-      status: isHi ? 'महिला-संचालित' : 'Women-Led Studio',
-      photoPending: false,
-      title: isHi ? 'रोसेट मोमबत्ती एवं डेकोर स्टूडियो' : 'Rosette Artisan Studio',
+      icon: Users,
+      badge: isHi ? 'जनजातीय शिल्प' : 'Tribal Crafts',
+      status: isHi ? '04 · आगामी' : '04 · Later',
+      isLive: false,
+      title: isHi ? 'जनजातीय शिल्प बाज़ार' : 'Tribal craft market',
       desc: isHi
-        ? 'भोपाल की महिला कारीगरों द्वारा छोटे बैचों में हस्तनिर्मित सोया मोमबत्तियां और जैस्मोनाइट डेकोर।'
-        : 'Small-batch hand-poured Rosette candles and sculpted Jasmonite home decor crafted by local women artisans.',
+        ? 'महिलाओं और जनजातीय उत्पादकों के साथ बनाई गई पारंपरिक कुर्सियाँ और हस्तशिल्प।'
+        : 'Traditional chairs and handicrafts made with women and tribal producers.',
+    },
+  ];
+
+  const manufacturingPhotos = [
+    {
+      id: 'women-soap-table',
+      src: '/assets/images/factory/women-making-soap.webp',
+      alt: 'Women artisans preparing handmade soap',
+      caption: isHi ? 'कार्य तालिका पर हस्तनिर्मित साबुन बनाती महिला कारीगर' : 'Women artisans preparing handmade soap',
+    },
+    {
+      id: 'women-team',
+      src: '/assets/images/factory/women-team.webp',
+      alt: 'Merge Eco-Friendly women team',
+      caption: isHi ? 'रंग-बिरंगी साड़ियों में मर्ज इको-फ्रेंडली महिला टीम' : 'Merge Eco-Friendly women team',
     },
   ];
 
   return (
-    <section id="process" className="py-16 md:py-24 bg-cream-warm/40 border-b border-forest/10">
+    <section id="process" className="pt-8 pb-16 md:pt-12 md:pb-24 bg-cream-warm/40 border-b border-forest/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           badge={dict.factory.badge}
           title={dict.factory.title}
           subtitle={dict.factory.subtitle}
@@ -100,9 +120,9 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
           </div>
         </div>
 
-        {/* 4 Unit & Studio Station Cards */}
+        {/* Connected Business Lines Cards (01 - 04) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {stations.map((item) => {
+          {businesses.map((item) => {
             const Icon = item.icon;
             return (
               <div
@@ -115,10 +135,10 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cream-warm text-forest-dark border border-forest/15">
-                      {item.photoPending ? (
-                        <Camera className="w-3 h-3 text-earth shrink-0" />
-                      ) : (
+                      {item.isLive ? (
                         <CheckCircle2 className="w-3 h-3 text-leaf-dark shrink-0" />
+                      ) : (
+                        <Clock className="w-3 h-3 text-earth shrink-0" />
                       )}
                       {item.status}
                     </span>
@@ -132,6 +152,11 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                       {item.title}
                     </h4>
                     <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{item.desc}</p>
+                    {'extra' in item && item.extra && (
+                      <p className="text-xs font-medium text-forest-dark leading-relaxed mt-2.5 pt-2.5 border-t border-forest/10">
+                        {item.extra}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -184,20 +209,39 @@ export function FactoryGallery({ locale, dict }: FactoryGalleryProps) {
                     allowFullScreen
                   />
                 ) : (
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
+                  <FactoryAutoPlayVideo
+                    src="/assets/videos/mergeeco-friendly-video.mp4"
                     poster="/assets/images/paper-cups/paper-cup-manufacturing.webp"
-                    aria-label={dict.factory.videoTitle}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  >
-                    <source src="/assets/videos/mergeeco-friendly-video.mp4" type="video/mp4" />
-                  </video>
+                    ariaLabel={dict.factory.videoTitle}
+                  />
                 )}
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Slide 7 - Women Artisans & Team Photos Row */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {manufacturingPhotos.map((photo) => (
+            <figure
+              key={photo.id}
+              className="rounded-2xl bg-cream border border-forest/15 overflow-hidden shadow-kraft-lg flex flex-col"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream-warm">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="px-4 py-3 text-xs sm:text-sm font-medium text-forest-dark text-center bg-cream-warm/70 border-t border-forest/10">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
