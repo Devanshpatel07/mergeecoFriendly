@@ -270,6 +270,21 @@
     "hoursTitle": "Operating Hours",
     "hours": "Monday - Sunday: 10:00 AM - 8:00 PM"
   },
+  "contactForm": {
+    "badge": "Send Us a Message",
+    "title": "Quick Contact Form",
+    "subtitle": "Have a question about our paper cups or Rosette collection? Send us a message directly.",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "e.g. Aarti Sharma",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "name@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell us which products you need, quantity, or city...",
+    "submit": "Submit",
+    "sending": "Submitting...",
+    "success": "Success! Your message has been sent.",
+    "error": "Error sending message. Please try again or contact us on WhatsApp."
+  },
   "footer": {
     "description": "Merge Eco-Friendly Pvt. Ltd. is a women-led manufacturing unit in Bhopal, MP, delivering eco-friendly paper cups alongside Rosette handmade natural soaps and Rosette candles.",
     "quickLinks": "Quick Links",

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { buildWhatsAppQuoteUrl } from '@/lib/whatsapp';
+import { submitWeb3Form } from '@/lib/web3forms';
 import { Send, CheckCircle2, AlertCircle, MessageCircle, Loader2 } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 import { quoteFormSchema, QuoteFormValues } from './quote-form-schema';
@@ -47,15 +48,19 @@ export function QuoteForm({ dict }: QuoteFormProps) {
     setWhatsappFallbackUrl(waUrl);
 
     try {
-      const res = await fetch('/api/quote', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
+      const formData = new FormData();
+      formData.append('subject', `New Quote Request from ${data.name} (${data.category})`);
+      formData.append('name', data.name);
+      if (data.businessName) formData.append('business', data.businessName);
+      formData.append('phone', data.phone);
+      if (data.email) formData.append('email', data.email);
+      formData.append('category', data.category);
+      formData.append('quantityRange', data.quantityRange);
+      formData.append('message', data.message || 'No additional notes provided');
 
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Failed to submit quote request');
+      const res = await submitWeb3Form(formData);
+      if (!res.success) {
+        throw new Error(res.message || 'Failed to submit quote request');
       }
 
       setSuccess(true);
