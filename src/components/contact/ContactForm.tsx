@@ -57,7 +57,7 @@ export function ContactForm({ dict }: ContactFormProps) {
       onSubmit={handleFormSubmit}
       className="rounded-3xl bg-cream-light border-2 border-forest/15 p-6 sm:p-8 lg:p-10 shadow-kraft-lg space-y-5"
     >
-      <input type="hidden" name="access_key" value={a5eeae47 - 997c-4b2f-a3d1-1622a20ba6aa} />
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
       <input
         type="hidden"
         name="subject"
@@ -142,8 +142,8 @@ export function ContactForm({ dict }: ContactFormProps) {
           role="status"
           aria-live="polite"
           className={`flex items-center justify-center gap-2 text-sm font-semibold rounded-xl px-4 py-3 border ${status === 'success'
-              ? 'bg-leaf/10 text-leaf-dark border-leaf/30'
-              : 'bg-red-50 text-red-700 border-red-200'
+            ? 'bg-leaf/10 text-leaf-dark border-leaf/30'
+            : 'bg-red-50 text-red-700 border-red-200'
             }`}
         >
           {status === 'success' ? (
