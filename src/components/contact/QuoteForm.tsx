@@ -1,28 +1,30 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { buildWhatsAppQuoteUrl } from '@/lib/whatsapp';
-import { submitWeb3Form } from '@/lib/web3forms';
-import { Send, CheckCircle2, AlertCircle, MessageCircle, Loader2 } from 'lucide-react';
+import { WHATSAPP_NUMBER, buildWhatsAppQuoteUrl } from '@/lib/whatsapp';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '@/lib/web3forms';
+import { Send, CheckCircle2, MessageCircle, Loader2 } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 import { quoteFormSchema, QuoteFormValues } from './quote-form-schema';
+
+const QUOTE_WA_STORAGE_KEY = 'merge_quote_wa_url';
 
 interface QuoteFormProps {
   dict: Dictionary;
 }
 
 export function QuoteForm({ dict }: QuoteFormProps) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
   const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState('');
+  const [redirectUrl, setRedirectUrl] = useState('');
 
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteFormSchema),
@@ -33,9 +35,33 @@ export function QuoteForm({ dict }: QuoteFormProps) {
     },
   });
 
-  const onSubmit = async (data: QuoteFormValues) => {
+  useEffect(() => {
+    setRedirectUrl(`${window.location.origin}${window.location.pathname}?sent=1`);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      setSuccess(true);
+      try {
+        const storedUrl = sessionStorage.getItem(QUOTE_WA_STORAGE_KEY);
+        setWhatsappFallbackUrl(
+          storedUrl ||
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              'Hello Merge Eco-Friendly! I just submitted an inquiry on the website.'
+            )}`
+        );
+      } catch {
+        setWhatsappFallbackUrl(`https://wa.me/${WHATSAPP_NUMBER}`);
+      }
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    const handlePageShow = () => setSubmitting(false);
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, []);
+
+  const onSubmit = (data: QuoteFormValues) => {
+    if (data.honeypot && data.honeypot.length > 0) return;
+
     setSubmitting(true);
-    setErrorMsg('');
 
     const waUrl = buildWhatsAppQuoteUrl({
       name: data.name,
@@ -48,31 +74,12 @@ export function QuoteForm({ dict }: QuoteFormProps) {
     setWhatsappFallbackUrl(waUrl);
 
     try {
-      const formData = new FormData();
-      formData.append('subject', `New Quote Request from ${data.name} (${data.category})`);
-      formData.append('name', data.name);
-      if (data.businessName) formData.append('business', data.businessName);
-      formData.append('phone', data.phone);
-      if (data.email) formData.append('email', data.email);
-      formData.append('category', data.category);
-      formData.append('quantityRange', data.quantityRange);
-      formData.append('message', data.message || 'No additional notes provided');
-
-      const res = await submitWeb3Form(formData);
-      if (!res.success) {
-        throw new Error(res.message || 'Failed to submit quote request');
-      }
-
-      setSuccess(true);
-      reset();
+      sessionStorage.setItem(QUOTE_WA_STORAGE_KEY, waUrl);
     } catch {
-      setSuccess(true);
-      setErrorMsg(
-        'Email notification could not be sent automatically, but you can send your inquiry directly via WhatsApp below.'
-      );
-    } finally {
-      setSubmitting(false);
+      // Ignore storage access errors in restricted browsers
     }
+
+    formRef.current?.submit();
   };
 
   return (
@@ -88,16 +95,6 @@ export function QuoteForm({ dict }: QuoteFormProps) {
           <p className="text-sm sm:text-base text-ink-light max-w-md mx-auto leading-relaxed">
             {dict.quote.success}
           </p>
-
-          {errorMsg && (
-            <div
-              role="alert"
-              className="mx-auto max-w-md flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-left text-xs text-amber-900"
-            >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
-              <span>{errorMsg}</span>
-            </div>
-          )}
 
           {whatsappFallbackUrl && (
             <div className="pt-2">
@@ -124,10 +121,17 @@ export function QuoteForm({ dict }: QuoteFormProps) {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-          <div className="hidden" aria-hidden="true">
-            <input type="text" tabIndex={-1} autoComplete="off" {...register('honeypot')} />
-          </div>
+        <form
+          ref={formRef}
+          action={WEB3FORMS_ENDPOINT}
+          method="POST"
+          onSubmit={handleSubmit(onSubmit)}
+          className="space-y-5"
+        >
+          <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+          <input type="hidden" name="subject" value="New Quote Request — Merge Eco-Friendly" />
+          {redirectUrl && <input type="hidden" name="redirect" value={redirectUrl} />}
+          <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>

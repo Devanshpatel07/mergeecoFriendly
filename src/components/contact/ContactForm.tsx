@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
-import { submitWeb3Form } from '@/lib/web3forms';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '@/lib/web3forms';
 import type { Dictionary } from '@/lib/i18n';
 
 interface ContactFormProps {
@@ -13,6 +13,7 @@ export function ContactForm({ dict }: ContactFormProps) {
   const [result, setResult] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitting, setSubmitting] = useState(false);
+  const [redirectUrl, setRedirectUrl] = useState('');
 
   const labels = dict?.contactForm ?? {
     nameLabel: 'Your Name',
@@ -27,39 +28,42 @@ export function ContactForm({ dict }: ContactFormProps) {
     error: 'Error sending message. Please try again or reach us on WhatsApp.',
   };
 
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setSubmitting(true);
-    setResult('');
-    setStatus('idle');
-
-    try {
-      const formData = new FormData(form);
-      formData.append('subject', 'New Contact Inquiry — Merge Eco-Friendly Website');
-      const data = await submitWeb3Form(formData);
-
-      if (data.success) {
-        setStatus('success');
-        setResult(labels.success);
-        form.reset();
-      } else {
-        setStatus('error');
-        setResult(data.message || labels.error);
-      }
-    } catch {
-      setStatus('error');
-      setResult(labels.error);
-    } finally {
-      setSubmitting(false);
+  useEffect(() => {
+    setRedirectUrl(`${window.location.origin}${window.location.pathname}?sent=1#contact-form`);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      setStatus('success');
+      setResult(labels.success);
+      window.history.replaceState(null, '', `${window.location.pathname}#contact-form`);
     }
+    const handlePageShow = () => setSubmitting(false);
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [labels.success]);
+
+  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    if (!event.currentTarget.checkValidity()) {
+      event.preventDefault();
+      event.currentTarget.reportValidity();
+      return;
+    }
+    setSubmitting(true);
   };
 
   return (
     <form
-      onSubmit={onSubmit}
+      action={WEB3FORMS_ENDPOINT}
+      method="POST"
+      onSubmit={handleFormSubmit}
       className="rounded-3xl bg-cream-light border-2 border-forest/15 p-6 sm:p-8 lg:p-10 shadow-kraft-lg space-y-5"
     >
+      <input type="hidden" name="access_key" value={a5eeae47 - 997c-4b2f-a3d1-1622a20ba6aa} />
+      <input
+        type="hidden"
+        name="subject"
+        value="New Contact Inquiry — Merge Eco-Friendly Website"
+      />
+      {redirectUrl && <input type="hidden" name="redirect" value={redirectUrl} />}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -137,11 +141,10 @@ export function ContactForm({ dict }: ContactFormProps) {
         <p
           role="status"
           aria-live="polite"
-          className={`flex items-center justify-center gap-2 text-sm font-semibold rounded-xl px-4 py-3 border ${
-            status === 'success'
+          className={`flex items-center justify-center gap-2 text-sm font-semibold rounded-xl px-4 py-3 border ${status === 'success'
               ? 'bg-leaf/10 text-leaf-dark border-leaf/30'
               : 'bg-red-50 text-red-700 border-red-200'
-          }`}
+            }`}
         >
           {status === 'success' ? (
             <CheckCircle2 className="w-4 h-4 shrink-0" />
