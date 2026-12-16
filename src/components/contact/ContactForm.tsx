@@ -29,9 +29,9 @@ export function ContactForm({ dict }: ContactFormProps) {
   };
 
   useEffect(() => {
-    setRedirectUrl(`${window.location.origin}${window.location.pathname}?sent=1#contact-form`);
+    setRedirectUrl(`${window.location.origin}${window.location.pathname}?sent=contact#contact-form`);
     const params = new URLSearchParams(window.location.search);
-    if (params.get('sent') === '1') {
+    if (params.get('sent') === 'contact') {
       setStatus('success');
       setResult(labels.success);
       window.history.replaceState(null, '', `${window.location.pathname}#contact-form`);

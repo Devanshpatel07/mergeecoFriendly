@@ -36,9 +36,9 @@ export function QuoteForm({ dict }: QuoteFormProps) {
   });
 
   useEffect(() => {
-    setRedirectUrl(`${window.location.origin}${window.location.pathname}?sent=1`);
+    setRedirectUrl(`${window.location.origin}${window.location.pathname}?sent=quote`);
     const params = new URLSearchParams(window.location.search);
-    if (params.get('sent') === '1') {
+    if (params.get('sent') === 'quote') {
       setSuccess(true);
       try {
         const storedUrl = sessionStorage.getItem(QUOTE_WA_STORAGE_KEY);

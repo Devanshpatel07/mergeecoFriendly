@@ -7,7 +7,6 @@ import { CategoryCards } from './CategoryCards';
 import { FeaturedProduct } from './FeaturedProduct';
 import { InstagramGrid } from './InstagramGrid';
 import { HowToOrder } from './HowToOrder';
-import { HomeContactSection } from './HomeContactSection';
 
 interface HomePageContentProps {
   locale: string;
@@ -26,7 +25,6 @@ export function HomePageContent({ locale }: HomePageContentProps) {
       <InstagramGrid dict={dict} />
       <FeaturedProduct locale={locale} dict={dict} />
       <HowToOrder dict={dict} />
-      <HomeContactSection dict={dict} />
     </>
   );
 }
