@@ -1,8 +1,19 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://mergeecofriendly.vercel.app'
-).replace(/\/+$/, '');
+const DEFAULT_SITE_URL = 'https://mergeecofriendly.vercel.app';
+
+function normalizeSiteUrl(rawUrl?: string): string {
+  const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return DEFAULT_SITE_URL;
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    return new URL(withProtocol).origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
+export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/brand/logo-square.png`;
 
