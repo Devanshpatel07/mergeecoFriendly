@@ -218,7 +218,7 @@
   "instagram": {
     "badge": "Connect on Social Media",
     "title": "Follow Our Daily Journey",
-    "handle": "@mergeecofriendlypvtltd",
+    "handle": "@mergeecofriendlypvt",
     "subtitle": "Behind-the-scenes at our manufacturing unit, Rosette artisan creations, and customer stories.",
     "followBtn": "View Profile on Instagram"
   },
@@ -291,9 +291,14 @@
     "products": "Products",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
+    "refundPolicy": "Refund Policy",
     "rights": "All Rights Reserved."
   },
   "catalog": {
+    "productPolicy": {
+      "title": "Product & Refund Policy",
+      "summary": "Opened food-contact paper cups and personal-care soaps cannot be returned for hygiene reasons, and custom prints cannot be cancelled once started. If an order arrives damaged or defective, message us on WhatsApp (+91 93037 44922) within 48 hours with unboxing photos for replacement or refund review."
+    },
     "priceComingSoon": "Price coming soon",
     "comingSoon": "Coming soon",
     "comingSoonUpper": "COMING SOON",

@@ -194,7 +194,10 @@ export function Footer({ locale, dict }: FooterProps) {
               Made with <Heart className="w-3 h-3 text-earth fill-earth" /> in Bhopal
             </span>
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link href={`/${locale}/refund-policy`} className="hover:text-cream transition-colors">
+              {dict.footer.refundPolicy}
+            </Link>
             <Link href={`/${locale}/privacy`} className="hover:text-cream transition-colors">
               {dict.footer.privacy}
             </Link>

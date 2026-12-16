@@ -110,7 +110,7 @@ export default function PrivacyPage() {
             </h2>
             <p>
               Our website provides deep-links to WhatsApp (+91 93037 44922) and Instagram
-              (@mergeecofriendlypvtltd). When communicating via WhatsApp or Instagram, data is
+              (@mergeecofriendlypvt). When communicating via WhatsApp or Instagram, data is
               processed in accordance with Meta’s respective privacy policies and end-to-end
               encryption frameworks.
             </p>

@@ -9,6 +9,7 @@ import { AddToCartControls } from './AddToCartControls';
 import { getAddToCartLabels } from '@/types/cart';
 import { ProductGallery } from './ProductGallery';
 import { ProductSpecsTable } from './ProductSpecsTable';
+import { ProductPolicyNote } from './ProductPolicyNote';
 import { Breadcrumbs, BreadcrumbItem } from '@/components/layout/Breadcrumbs';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
@@ -229,6 +230,8 @@ export function CatalogProductDetailView({
                 <span>{dict.catalog.backToCollection}</span>
               </Link>
             </div>
+
+            <ProductPolicyNote locale={locale} dict={dict} />
           </div>
         </div>
 

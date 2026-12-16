@@ -1,4 +1,5 @@
 import type { CatalogProduct, FAQItem, PaperCupProduct } from '@/data/products';
+import { getInstagramCanonicalUrl, getYouTubeUrl } from '@/lib/instagram';
 import { DEFAULT_OG_IMAGE, SITE_URL, resolveSiteImage } from './metadata';
 
 export function getOrganizationJsonLd() {
@@ -58,8 +59,8 @@ export function getOrganizationJsonLd() {
       },
     ],
     sameAs: [
-      'https://www.instagram.com/mergeecofriendlypvtltd/',
-      'https://www.youtube.com/@MergeEcoFriendlyPvtLtd',
+      getInstagramCanonicalUrl(),
+      getYouTubeUrl(),
     ],
   };
 }
@@ -145,8 +146,8 @@ export function getLocalBusinessJsonLd(locale: string = 'en') {
       ],
     },
     sameAs: [
-      'https://www.instagram.com/mergeecofriendlypvtltd/',
-      'https://www.youtube.com/@MergeEcoFriendlyPvtLtd',
+      getInstagramCanonicalUrl(),
+      getYouTubeUrl(),
     ],
   };
 }

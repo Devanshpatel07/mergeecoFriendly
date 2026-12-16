@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/factory',
     '/contact',
+    '/refund-policy',
     '/privacy',
     '/terms',
   ];

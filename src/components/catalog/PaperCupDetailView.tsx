@@ -10,6 +10,7 @@ import { AddToCartControls } from './AddToCartControls';
 import { getAddToCartLabels } from '@/types/cart';
 import { FAQAccordion } from './FAQAccordion';
 import { PaperCupCard } from './PaperCupCard';
+import { ProductPolicyNote } from './ProductPolicyNote';
 import { buildWhatsAppOrderUrl } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
 import { MessageCircle, Instagram, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
@@ -197,6 +198,8 @@ export function PaperCupDetailView({
                 <span className="text-[10px] font-bold text-forest-dark">Eco-Friendly Packing</span>
               </div>
             </div>
+
+            <ProductPolicyNote locale={locale} dict={dict} />
           </div>
         </div>
 
