@@ -5,7 +5,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { QuoteForm } from '@/components/contact/QuoteForm';
-import { ContactForm } from '@/components/contact/ContactForm';
 import { buildPageMetadata, getBreadcrumbJsonLd, getContactPageJsonLd } from '@/lib/seo';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Youtube } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
@@ -54,29 +53,28 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
   );
 
   return (
-    <div className="bg-cream">
+    <div className="py-12 md:py-20 bg-cream">
       <JsonLd data={contactJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <section className="py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs
-            items={[
-              { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
-              { label: dict.nav.contact },
-            ]}
-          />
-          <SectionHeading
-            as="h1"
-            badge={isHi ? 'सीधी पूछताछ' : 'Direct Inquiries'}
-            title={dict.nav.contact}
-            subtitle={
-              isHi
-                ? 'थोक कोटेशन, कस्टम पेपर कप प्रिंटिंग और भोपाल डिलीवरी समय के लिए संपर्क करें।'
-                : 'Reach out for wholesale quotes, customized paper cup printing, or local Bhopal delivery schedules.'
-            }
-          />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: dict.catalog.breadcrumbs.home, href: `/${locale}` },
+            { label: dict.nav.contact },
+          ]}
+        />
+        <SectionHeading
+          as="h1"
+          badge={isHi ? 'सीधी पूछताछ' : 'Direct Inquiries'}
+          title={dict.nav.contact}
+          subtitle={
+            isHi
+              ? 'थोक कोटेशन, कस्टम पेपर कप प्रिंटिंग और भोपाल डिलीवरी समय के लिए संपर्क करें।'
+              : 'Reach out for wholesale quotes, customized paper cup printing, or local Bhopal delivery schedules.'
+          }
+        />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
           <div className="lg:col-span-7">
             <QuoteForm dict={dict} />
           </div>
@@ -185,22 +183,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
             </div>
           </div>
         </div>
-        </div>
-      </section>
-
-      <section
-        id="contact-form"
-        className="py-12 md:py-20 bg-cream-warm/40 border-t border-forest/10"
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            badge={dict.contactForm.badge}
-            title={dict.contactForm.title}
-            subtitle={dict.contactForm.subtitle}
-          />
-          <ContactForm dict={dict} />
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
