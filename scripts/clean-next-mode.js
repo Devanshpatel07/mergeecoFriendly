@@ -36,4 +36,19 @@ if (mode === 'build') {
       safeRemove(path.join(devDir, rel));
     }
   }
+} else if (mode === 'postbuild') {
+  const standaloneDir = path.join(prodDir, 'standalone');
+  if (fs.existsSync(standaloneDir)) {
+    const srcStatic = path.join(prodDir, 'static');
+    const destStatic = path.join(standaloneDir, '.next', 'static');
+    const srcPublic = path.join(process.cwd(), 'public');
+    const destPublic = path.join(standaloneDir, 'public');
+
+    if (fs.existsSync(srcStatic)) {
+      fs.cpSync(srcStatic, destStatic, { recursive: true, force: true });
+    }
+    if (fs.existsSync(srcPublic)) {
+      fs.cpSync(srcPublic, destPublic, { recursive: true, force: true });
+    }
+  }
 }

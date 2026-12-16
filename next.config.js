@@ -7,6 +7,7 @@ const nextConfig = (phase) => {
 
   return {
     distDir: process.env.NEXT_DIST_DIR || (isDev ? '.next-dev' : '.next'),
+    ...(process.env.VERCEL || isDev ? {} : { output: 'standalone' }),
     reactStrictMode: true,
     webpack: (config, { dev }) => {
       if (dev) {

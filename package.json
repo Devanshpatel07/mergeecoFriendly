@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/clean-next-mode.js build",
     "build": "next build",
+    "postbuild": "node scripts/clean-next-mode.js postbuild",
     "start": "next start",
     "lint": "next lint"
   },
