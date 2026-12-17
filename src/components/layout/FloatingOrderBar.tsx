@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { MessageCircle, Instagram, ShoppingBag } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 import { getInstagramProfileUrl } from '@/lib/instagram';
@@ -12,8 +13,11 @@ interface FloatingOrderBarProps {
 }
 
 export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
-  const { hydrated, getTotalItems, openDrawer } = useCart();
+  const pathname = usePathname();
+  const { hydrated, getTotalItems, openDrawer, isDrawerOpen } = useCart();
   const totalItems = hydrated ? getTotalItems() : 0;
+  const isCartPage = /^\/(?:en|hi)\/cart\/?$/.test(pathname || '');
+  const showFloatingCart = totalItems > 0 && !isCartPage && !isDrawerOpen;
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     'Hello Merge Eco-Friendly! I am interested in ordering paper cups / handmade products.'
@@ -25,7 +29,7 @@ export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
   return (
     <>
       <div className="hidden md:flex items-center gap-3 fixed bottom-5 right-5 z-30">
-        {totalItems > 0 && (
+        {showFloatingCart && (
           <button
             type="button"
             onClick={openDrawer}
@@ -51,7 +55,7 @@ export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
         </a>
       </div>
 
-      {totalItems > 0 && (
+      {showFloatingCart && (
         <button
           type="button"
           onClick={openDrawer}
@@ -65,31 +69,33 @@ export function FloatingOrderBar({ dict }: FloatingOrderBarProps) {
         </button>
       )}
 
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-cream/95 backdrop-blur-md border-t border-forest/15 px-3 py-2.5 shadow-2xl">
-        <div className="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-full text-xs font-extrabold text-cream bg-[#25D366] shadow-sm active:scale-95 transition-all"
-            aria-label="Order on WhatsApp"
-          >
-            <MessageCircle className="w-4 h-4 fill-cream shrink-0" />
-            <span className="truncate">Order on WhatsApp</span>
-          </a>
+      {!isDrawerOpen && (
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-cream/95 backdrop-blur-md border-t border-forest/15 px-3 py-2.5 shadow-2xl">
+          <div className="grid grid-cols-2 gap-2 max-w-md mx-auto">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-full text-[11px] sm:text-xs font-extrabold text-cream bg-[#25D366] shadow-sm active:scale-95 transition-all whitespace-nowrap"
+              aria-label="Order on WhatsApp"
+            >
+              <MessageCircle className="w-3.5 h-3.5 fill-cream shrink-0" />
+              <span>Order on WhatsApp</span>
+            </a>
 
-          <a
-            href={getInstagramProfileUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-full text-xs font-extrabold text-forest bg-cream-warm border border-forest/20 shadow-sm active:scale-95 transition-all"
-            aria-label="Order on Instagram"
-          >
-            <Instagram className="w-4 h-4 text-earth shrink-0" />
-            <span className="truncate">Instagram DM</span>
-          </a>
+            <a
+              href={getInstagramProfileUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-full text-[11px] sm:text-xs font-extrabold text-forest bg-cream-warm border border-forest/20 shadow-sm active:scale-95 transition-all whitespace-nowrap"
+              aria-label="Order on Instagram"
+            >
+              <Instagram className="w-3.5 h-3.5 text-earth shrink-0" />
+              <span>Instagram DM</span>
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

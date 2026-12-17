@@ -172,7 +172,12 @@ export function FactoryProductShowcaseSection({
             </h3>
 
             <div className="overflow-x-auto rounded-2xl border border-forest/15 shadow-kraft">
-              <table className="w-full min-w-[460px] text-left border-collapse">
+              <table
+                className={cn(
+                  'w-full text-left border-collapse',
+                  table.columns.length > 3 ? 'min-w-[460px]' : ''
+                )}
+              >
                 <thead>
                   <tr className="bg-earth-dark text-white">
                     {table.columns.map((col) => (
@@ -180,8 +185,8 @@ export function FactoryProductShowcaseSection({
                         key={col.label}
                         scope="col"
                         className={cn(
-                          'px-4 sm:px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider',
-                          col.narrow ? 'w-16' : ''
+                          'px-3 sm:px-6 py-3 sm:py-3.5 text-[11px] sm:text-sm font-bold uppercase tracking-wider',
+                          col.narrow ? 'w-11 sm:w-16' : ''
                         )}
                       >
                         {col.label}
@@ -193,13 +198,13 @@ export function FactoryProductShowcaseSection({
                   {table.rows.map((row) => (
                     <tr
                       key={row.key}
-                      className="odd:bg-cream even:bg-cream-warm border-t border-forest/10 text-sm text-ink"
+                      className="odd:bg-cream even:bg-cream-warm border-t border-forest/10 text-xs sm:text-sm text-ink"
                     >
                       {row.cells.map((cell, idx) => (
                         <td
                           key={`${row.key}-${idx}`}
                           className={cn(
-                            'px-4 sm:px-6 py-3.5',
+                            'px-3 sm:px-6 py-3 sm:py-3.5',
                             idx < row.cells.length - 1
                               ? 'font-semibold text-forest-dark'
                               : 'text-ink-muted',

@@ -10,9 +10,9 @@ interface CartToastProps {
 }
 
 export function CartToast({ dict }: CartToastProps) {
-  const { toastMessage, dismissToast, openDrawer, getTotalItems } = useCart();
+  const { toastMessage, dismissToast, openDrawer, getTotalItems, isDrawerOpen } = useCart();
 
-  if (!toastMessage) return null;
+  if (!toastMessage || isDrawerOpen) return null;
 
   const totalItems = getTotalItems();
 
@@ -20,7 +20,7 @@ export function CartToast({ dict }: CartToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 md:bottom-24 right-4 md:right-6 z-50 max-w-xs w-auto rounded-2xl bg-forest-deep text-cream px-4 py-3 shadow-2xl border border-gold-light/40 flex items-center gap-3"
+      className="fixed bottom-28 md:bottom-24 right-3 md:right-6 z-40 max-w-xs w-auto rounded-2xl bg-forest-deep text-cream px-4 py-3 shadow-2xl border border-gold-light/40 flex items-center gap-3"
     >
       <CheckCircle2 className="w-5 h-5 text-earth-light shrink-0" />
       <div className="text-xs sm:text-sm font-semibold leading-tight">{toastMessage}</div>

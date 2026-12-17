@@ -8,7 +8,7 @@ interface SizeGuideProps {
 export function SizeGuide({ cupCapacity = '250 ml', className = '' }: SizeGuideProps) {
   return (
     <div className={`p-6 rounded-2xl bg-cream-warm border border-earth/20 shadow-sm ${className}`}>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h4 className="font-serif font-bold text-forest-dark text-base sm:text-lg">
             True Size Visual Guide (1:1 Proportions)
@@ -82,7 +82,7 @@ export function SizeGuide({ cupCapacity = '250 ml', className = '' }: SizeGuideP
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-xs text-ink-muted">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-muted">
         <span>
           • Top Diameter: <strong>75 mm</strong>
         </span>

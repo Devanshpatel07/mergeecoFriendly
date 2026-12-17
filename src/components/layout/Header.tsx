@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -9,6 +9,8 @@ import { LanguageToggle } from './LanguageToggle';
 import { DesktopNav } from './DesktopNav';
 import { MobileDrawer } from './MobileDrawer';
 import { CartHeaderButton } from '@/components/cart/CartHeaderButton';
+import { useCart } from '@/context/CartContext';
+import { recordInAppNavigation, useMobileOverlayBack } from '@/lib/useMobileOverlayBack';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 import type { Dictionary } from '@/lib/i18n';
 
@@ -26,9 +28,17 @@ export function Header({ locale, dict }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastRecordedPathRef = useRef<string | null>(null);
   const pathname = usePathname();
+  const { isDrawerOpen } = useCart();
 
   const normalizedPath = (pathname || '').replace(/\/+$/, '') || '/';
+  const closeMobileMenuState = useCallback(() => setMobileMenuOpen(false), []);
+  const { requestClose: requestCloseMobileMenu } = useMobileOverlayBack({
+    isOpen: mobileMenuOpen,
+    onClose: closeMobileMenuState,
+    overlayId: 'mobile-menu',
+  });
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -37,6 +47,10 @@ export function Header({ locale, dict }: HeaderProps) {
   }, []);
 
   useEffect(() => {
+    if (lastRecordedPathRef.current !== normalizedPath) {
+      lastRecordedPathRef.current = normalizedPath;
+      recordInAppNavigation();
+    }
     setMobileMenuOpen(false);
     setHoverOpen(false);
     setClickOpen(false);
@@ -44,11 +58,17 @@ export function Header({ locale, dict }: HeaderProps) {
   }, [normalizedPath, locale]);
 
   useEffect(() => {
+    if (isDrawerOpen && mobileMenuOpen) {
+      setMobileMenuOpen(false);
+    }
+  }, [isDrawerOpen, mobileMenuOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setHoverOpen(false);
         setClickOpen(false);
-        setMobileMenuOpen(false);
+        if (mobileMenuOpen) requestCloseMobileMenu();
       }
     };
     const handlePointerDown = (e: MouseEvent) => {
@@ -63,7 +83,7 @@ export function Header({ locale, dict }: HeaderProps) {
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handlePointerDown);
     };
-  }, []);
+  }, [mobileMenuOpen, requestCloseMobileMenu]);
 
   const isExactPath = (href: string) => normalizedPath === href.replace(/\/+$/, '');
   const isHomePath = isExactPath(`/${locale}`) || isExactPath(`/${locale}/home`);
@@ -163,12 +183,12 @@ export function Header({ locale, dict }: HeaderProps) {
             </a>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
             <CartHeaderButton dict={dict} compact />
             <LanguageToggle currentLocale={locale} />
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              onClick={() => (mobileMenuOpen ? requestCloseMobileMenu() : setMobileMenuOpen(true))}
               className="p-2 rounded-xl text-ink active:bg-forest/15 [@media(hover:hover)]:hover:text-forest [@media(hover:hover)]:hover:bg-forest/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={mobileMenuOpen}
@@ -188,7 +208,8 @@ export function Header({ locale, dict }: HeaderProps) {
           rosetteChildren={rosetteChildren}
           mobileProductsOpen={mobileProductsOpen}
           onToggleProducts={() => setMobileProductsOpen((prev) => !prev)}
-          onCloseMenu={() => setMobileMenuOpen(false)}
+          onCloseMenu={() => requestCloseMobileMenu()}
+          onNavigate={(href) => requestCloseMobileMenu(href)}
           whatsappUrl={orderWhatsappUrl}
         />
       )}

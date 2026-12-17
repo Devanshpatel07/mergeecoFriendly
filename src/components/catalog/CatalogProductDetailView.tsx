@@ -217,14 +217,14 @@ export function CatalogProductDetailView({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-forest/15 flex items-center justify-between text-xs text-ink">
+            <div className="pt-4 border-t border-forest/15 flex flex-wrap items-center justify-between gap-3 text-xs text-ink">
               <span className="inline-flex items-center gap-1.5 font-semibold text-forest-dark">
-                <ShieldCheck className="w-4 h-4 text-earth" />
+                <ShieldCheck className="w-4 h-4 text-earth shrink-0" />
                 Eco-Friendly Packaging • Bhopal, India
               </span>
               <Link
                 href={categoryBackHref}
-                className="inline-flex items-center gap-1 font-bold text-forest hover:underline"
+                className="inline-flex items-center gap-1 font-bold text-forest hover:underline whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{dict.catalog.backToCollection}</span>

@@ -20,13 +20,14 @@ import {
   useCart,
 } from '@/context/CartContext';
 import { buildCartMailtoUrl, buildCartWhatsAppUrl } from '@/lib/whatsapp';
+import { isPlainLeftClick } from '@/lib/useMobileOverlayBack';
 import type { Dictionary } from '@/lib/i18n';
 
 interface CartViewProps {
   locale: string;
   dict: Dictionary;
   mode: 'drawer' | 'page';
-  onNavigate?: () => void;
+  onNavigate?: (href?: string) => void;
 }
 
 interface CheckoutFormErrors {
@@ -98,6 +99,12 @@ export function CartView({ locale, dict, mode, onNavigate }: CartViewProps) {
     );
   }
 
+  const handleDrawerLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!onNavigate || !isPlainLeftClick(e)) return;
+    e.preventDefault();
+    onNavigate(href);
+  };
+
   if (items.length === 0) {
     return (
       <div className="py-12 px-4 text-center space-y-5 max-w-md mx-auto">
@@ -112,7 +119,7 @@ export function CartView({ locale, dict, mode, onNavigate }: CartViewProps) {
         </div>
         <Link
           href={`/${locale}/products`}
-          onClick={onNavigate}
+          onClick={(e) => handleDrawerLink(e, `/${locale}/products`)}
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-cream bg-forest hover:bg-forest-dark shadow-kraft transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
         >
           <span>{dict.cart.browseProducts}</span>
@@ -157,7 +164,7 @@ export function CartView({ locale, dict, mode, onNavigate }: CartViewProps) {
             >
               <Link
                 href={`/${locale}/products/${item.slug}`}
-                onClick={onNavigate}
+                onClick={(e) => handleDrawerLink(e, `/${locale}/products/${item.slug}`)}
                 className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-cream-warm border border-forest/10 shrink-0"
               >
                 <Image
@@ -173,7 +180,7 @@ export function CartView({ locale, dict, mode, onNavigate }: CartViewProps) {
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     href={`/${locale}/products/${item.slug}`}
-                    onClick={onNavigate}
+                    onClick={(e) => handleDrawerLink(e, `/${locale}/products/${item.slug}`)}
                     className="font-serif font-bold text-sm sm:text-base text-forest-dark hover:text-forest transition-colors line-clamp-2 leading-snug"
                   >
                     {item.name}
