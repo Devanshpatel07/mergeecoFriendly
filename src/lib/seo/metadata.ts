@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-const DEFAULT_SITE_URL = 'https://mergeecofriendly.vercel.app';
+const DEFAULT_SITE_URL = 'https://mergeecofriendlypvtltd.com';
 
 function normalizeSiteUrl(rawUrl?: string): string {
   const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
