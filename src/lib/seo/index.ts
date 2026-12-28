@@ -1,4 +1,4 @@
-export { SITE_URL, buildPageMetadata } from './metadata';
+export { SITE_URL, SITE_ICONS, buildPageMetadata } from './metadata';
 export {
   getOrganizationJsonLd,
   getWebSiteJsonLd,

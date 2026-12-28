@@ -17,6 +17,16 @@ export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/brand/logo-square.png`;
 
+export const SITE_ICONS: Metadata['icons'] = {
+  icon: [
+    { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+    { url: '/assets/images/brand/favicon-192.png', sizes: '192x192', type: 'image/png' },
+    { url: '/assets/images/brand/logo-square.png', sizes: '512x512', type: 'image/png' },
+  ],
+  shortcut: '/favicon.ico',
+  apple: [{ url: '/assets/images/brand/logo-180.png', sizes: '180x180', type: 'image/png' }],
+};
+
 interface PageMetadataInput {
   locale: string;
   /** Route path relative to locale root, e.g. '', '/products', '/products/rosette/candles' */

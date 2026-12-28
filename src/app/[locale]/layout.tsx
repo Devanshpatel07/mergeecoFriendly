@@ -9,7 +9,7 @@ import { CartProvider } from '@/context/CartContext';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { CartToast } from '@/components/cart/CartToast';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
-import { SITE_URL, getOrganizationJsonLd, getWebSiteJsonLd } from '@/lib/seo';
+import { SITE_URL, SITE_ICONS, getOrganizationJsonLd, getWebSiteJsonLd } from '@/lib/seo';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -88,14 +88,7 @@ export async function generateMetadata({
     twitter: {
       card: 'summary_large_image',
     },
-    icons: {
-      icon: [
-        { url: '/favicon.ico' },
-        { url: '/favicon.svg', type: 'image/svg+xml' },
-        { url: '/assets/images/brand/logo-square.png' },
-      ],
-      apple: '/assets/images/brand/logo-180.png',
-    },
+    icons: SITE_ICONS,
   };
 }
 
